@@ -60,7 +60,7 @@ git commit -m "Adding feature 1" file_names_to_commit
 ```
 and push to your forked repository
 ```
-git push origin feature`
+git push origin feature
 ```
   
 You can look at the changes online and if everything looks good 
