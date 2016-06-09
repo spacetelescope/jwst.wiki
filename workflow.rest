@@ -28,8 +28,8 @@ git remote add jwst https://github.com/STScI-JWST/jwst.git
 You should be able to look at all remotes now and see something like
 ```
 % git remote -v
-jwst   git://github.com/jwst/jwst.git (fetch)
-jwst   git://github.com/jwst/jwst.git (push)
+jwst   git://github.com/STScI-JWST/jwst.git (fetch)
+jwst   git://github.com/STScI-JWST/jwst.git (push)
 origin     git@github.com:your-user-name/jwst.git (fetch)
 origin     git@github.com:your-user-name/jwst.git (push)
 ```
