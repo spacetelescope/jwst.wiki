@@ -41,7 +41,7 @@ First, always update the jwst/master branch to get the latest changes.
 ```
 git fetch jwst
 ```
-Make a new branch ``feature`` off jwst/master.
+Make a new branch called ``feature1`` off jwst/master.
 
 ```
 git checkout -b feature1 jwst/master
