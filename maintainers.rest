@@ -43,4 +43,6 @@ timeconversion      @perrygreenfield   @philhodge
 tweakreg            @mcara             @larrybradley
 tweakreg_catalog    @larrybradley      @jdavies-st
 wfs_combine         grumm              @perrygreenfield
+datamodels          @bernie-simon      @bernie-simon
+stpipe              @bernie-simon      @bernie-simon
 =================   ================   ================
