@@ -28,10 +28,10 @@ git remote add jwst https://github.com/STScI-JWST/jwst.git
 You should be able to look at all remotes now and see something like
 ```
 % git remote -v
-jwst   git://github.com/STScI-JWST/jwst.git (fetch)
-jwst   git://github.com/STScI-JWST/jwst.git (push)
-origin     git@github.com:<your-user-name>/jwst.git (fetch)
-origin     git@github.com:<your-user-name>/jwst.git (push)
+jwst   https://github.com/STScI-JWST/jwst.git (fetch)
+jwst   https://github.com/STScI-JWST/jwst.git (push)
+origin     https://github.com:<your-user-name>/jwst.git (fetch)
+origin     https://github.com:<your-user-name>/jwst.git (push)
 ```
 
 The above operations are normally performed once.
