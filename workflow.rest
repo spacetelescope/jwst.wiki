@@ -17,8 +17,13 @@ Steps which depend on other steps should have some sanity unit tests if possible
 Caching your GitHub Password
 ++++++++++++++++++++++++++++
 
+If you're cloning GitHub repositories using HTTPS, you can use a credential helper to tell Git to remember your GitHub username and password every time it talks to GitHub:
+
 https://help.github.com/articles/caching-your-github-password-in-git/
 
+If you clone GitHub repositories using SSH, then you authenticate using SSH keys instead of a username and password:
+
+https://help.github.com/articles/generating-an-ssh-key/
 
 Example Workflow
 ++++++++++++++++
