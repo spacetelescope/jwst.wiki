@@ -14,8 +14,8 @@ of the two step maintainers. If nothing else simply adding a ``LGTM`` comment sh
 Travis tests will run on the repository and PRs performing as a minimum a PEP8 check.
 Steps which depend on other steps should have some sanity unit tests if possible as well.
 
-Caching your GitHub Password
-++++++++++++++++++++++++++++
+GitHub Authentication
++++++++++++++++++++++
 
 If you're cloning GitHub repositories using HTTPS, you can use a credential helper to tell Git to remember your GitHub username and password every time it talks to GitHub:
 
