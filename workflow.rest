@@ -1,7 +1,7 @@
 General Notes
 +++++++++++++
 
-All changes to the repository are made in branches on developer's fork of this rerpository
+All changes to the repository are made in branches on developer's fork of this repository
 and submitted via a pull request (PR).
 
 Each PR should be labeled with a step label (e.g. a PR to refpix should have a label ``refpix``)
@@ -25,7 +25,7 @@ git clone http://github.com/nden/jwst.git
 git remote add jwst http://github.com/jwst/jwst.git
 ```
 
-You should be able to look at all remotes now and see somthing like
+You should be able to look at all remotes now and see something like
 ```
 % git remote -v
 jwst   git://github.com/jwst/jwst.git (fetch)
@@ -63,8 +63,8 @@ and push to your forked repository
 git push origin feature`
 ```
   
-You can look at the changes online and if everyhting looks good 
-create a PR againts jwst/master. 
+You can look at the changes online and if everything looks good 
+create a PR against jwst/master. 
   
 - Add relevant labels and milestones and ask for a review.
   
