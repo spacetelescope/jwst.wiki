@@ -27,8 +27,8 @@ cd jwst
 git remote add jwst https://github.com/STScI-JWST/jwst.git
 ```
 
-GitHub Authentication
----------------------
+An Aside About GitHub Authentication
+------------------------------------
 
 If you're cloning GitHub repositories using HTTPS, you can use a credential helper to tell Git to remember your GitHub username and password every time it talks to GitHub:
 
@@ -38,6 +38,8 @@ If you clone GitHub repositories using SSH, then you authenticate using SSH keys
 
 https://help.github.com/articles/generating-an-ssh-key/
 
+Back to the Workflow
+++++++++++++++++++++
 
 You should be able to look at all remotes now and see something like
 ```
