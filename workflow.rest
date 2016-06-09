@@ -74,7 +74,14 @@ Branch feature1 set to track jwst/master
 git add file_names_to_commmit
 git commit -m "Adding feature 1" file_names_to_commit
 ```
-and push to your forked repository
+It's not a bad idea to test that the changes actually work. 
+It's easiest to do this by installing in ``develop`` mode (assuming the dependencies are already installed):
+
+```
+python setup.py develop
+```
+
+When all changes are made push to your forked repository:
 ```
 git push origin feature
 ```
