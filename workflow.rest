@@ -22,7 +22,7 @@ Example Workflow
 
 ```
 git clone http://github.com/nden/jwst.git
-git remote add jwst http://github.com/jwst/jwst.git
+git remote add jwst http://github.com/STScI-JWST/jwst.git
 ```
 
 You should be able to look at all remotes now and see something like
