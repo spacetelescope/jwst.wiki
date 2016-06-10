@@ -107,6 +107,16 @@ One way to run a PEP8 check on the code and save the output to a file, called ``
 cd <step_directory>
 pep8 --max-line-length=100 --select=E101,W191,W291,W292,W93,E111,E112,E113,E901,E902 . > log
 ```
+
+Another option is to run autopep8_ . It modifies the code (there's an option for in-place modification),
+but the result needs to be checked for correctness as on some occasions it does this incorrectly.
+
+.. _autopep8: https://pypi.python.org/pypi/autopep8
+
+```
+ autopep8 --max-line-length=100 --select=E101,W191,W291,W292,W93,E111,E112,E113,E901,E902 file.py
+```
+
 The selected error codes are:
 ```
 E101 - mix of tabs and spaces
