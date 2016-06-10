@@ -92,3 +92,26 @@ create a PR against jwst/master.
 - Add relevant labels and milestones and ask for a review.
   
 - After the review and when Travis tests pass merge using the web interface.
+
+PEP8
+----
+
+One way to run a PEP8 check on the code and save the output to a file, called ``log``, is:
+
+```
+pep8 --max-line-length=100 --select=E101,W191,W291,W292,W93,E111,E112,E113,E901,E902 . > log
+```
+The selected error codes are:
+```
+E101 - mix of tabs and spaces
+W191 - use of tabs
+W291 - trailing whitespace
+W292 - no newline at end of file
+W293 - trailing whitespace
+W391 - blank line at end of file
+E111 - 4 spaces per indentation level
+E112 - 4 spaces per indentation level
+E113 - 4 spaces per indentation level
+E901 - SyntaxError or IndentationError
+E902 - IOError
+```
