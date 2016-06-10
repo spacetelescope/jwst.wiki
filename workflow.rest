@@ -10,6 +10,8 @@ Each PR should be assigned a milestone (a build number or a future release versi
 
 A PR is merged after someone other than the submitter had looked at it. Usually this is one
 of the two step maintainers. If nothing else simply adding a ``LGTM`` comment should be present.
+Trivial changes can be merged by the submitter of the PR (use your best judgement).
+If the changes may affect another step consider asking that step maintainer to review them.
 
 Travis tests will run on the repository and PRs performing as a minimum a PEP8 check.
 Steps which depend on other steps should have some sanity unit tests if possible as well.
@@ -81,15 +83,23 @@ It's easiest to do this by installing in ``develop`` mode (assuming the dependen
 python setup.py develop
 ```
 
-When all changes are made push to your forked repository:
+When all changes are made push to your forked repository (note: you are pushing the new branch 
+to your own forked copy of the main repository):
+
 ```
-git push origin feature
+git push origin feature1
 ```
   
+Now go to your forked copy (``http://github.com/<your_github_username>/jwst.git``) to find the branch you just pushed.
+(There's a link to your github account in the upper right corner of any github page. Clicking on it will take you to your github profile and you can find the repository under the tab ``repositories``.)
+
+If it's a new branch you will see ``Compare and pull`` tab next to the branch name.
+
 You can look at the changes online and if everything looks good 
-create a PR against jwst/master. 
-  
-- Add relevant labels and milestones and ask for a review.
+create a PR against jwst/master by clicking on ``Create pull request`` button.
+This will take you to the main JWST repository on github.
+
+- Add relevant labels, milestones and link to issues (#issue number) and ask for a review.
   
 - After the review and when Travis tests pass merge using the web interface.
 
