@@ -94,11 +94,17 @@ create a PR against jwst/master.
 - After the review and when Travis tests pass merge using the web interface.
 
 PEP8
-----
+++++
+
+Notes_ on how to configure Emacs to conform to PEP8.
+
+.. _Notes: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html/
+
 
 One way to run a PEP8 check on the code and save the output to a file, called ``log``, is:
 
 ```
+cd <step_directory>
 pep8 --max-line-length=100 --select=E101,W191,W291,W292,W93,E111,E112,E113,E901,E902 . > log
 ```
 The selected error codes are:
