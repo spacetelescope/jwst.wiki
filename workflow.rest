@@ -108,7 +108,7 @@ PEP8
 
 Notes_ on how to configure Emacs to conform to PEP8.
 
-.. _Notes: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html/
+.. _Notes: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html
 
 
 One way to run a PEP8 check on the code and save the output to a file, called ``log``, is:
