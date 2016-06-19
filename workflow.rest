@@ -106,10 +106,11 @@ This will take you to the main JWST repository on github.
 PEP8
 ++++
 
-Notes_ on how to configure Emacs to conform to PEP8.
+Notes on how to configure Emacs_ and Vim_ to conform to PEP8.
 
-.. _Notes: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html
+.. _Emacs: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html
 
+.. _Vim: https://realpython.com/blog/python/vim-and-python-a-match-made-in-heaven
 
 One way to run a PEP8 check on the code and save the output to a file, called ``log``, is:
 
