@@ -15,6 +15,7 @@ cube_build          @jemorrison        @stsci-hack
 dark_current        @dmggh             @hbushouse
 dq_init             @stscirij          @philhodge
 emission            @dmggh             @stscirij
+engdb_tools         @stscieisenhamer
 extract_1d          @philhodge         @mcara
 extract_2d          @nden              @philhodge
 fits_generator      @stscirij          @philhodge
@@ -35,6 +36,8 @@ resample            @stsci-hack        @jdavies-st
 reset               @jemorrison        @philhodge
 rscd                @jemorrison        @philhodge
 saturation          @dmggh             @hbushouse
+set_bary_helio      @perrygreenfield   @stscieisenhamer
+set_tel_point       @perrygreenfield   @stscieisenhamer
 skymatch            @mcara             @stsci-hack
 source_catalog      @larrybradley      @jdavies-st
 straylight          @jemorrison        @sosey
