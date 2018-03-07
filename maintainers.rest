@@ -28,8 +28,8 @@ lastframe           @jemorrison        @dmggh
 linearity           @hbushouse         @stscirij
 outlier_detection   @stsci-hack        @jdavies-st
 persistence         @philhodge         @stscirij
-photom              @dmggh             @hbushouse
-pipeline            @hbushouse         @stsci-hack
+photom              @hbushouse         @dmggh
+pipeline            @stscieisenhamer   @stsci-hack
 ramp_fitting        @dmggh             @philhodge
 refpix              @stscirij          @philhodge
 resample            @stsci-hack        @jdavies-st
@@ -41,7 +41,7 @@ set_tel_point       @perrygreenfield   @stscieisenhamer
 skymatch            @mcara             @stsci-hack
 source_catalog      @larrybradley      @jdavies-st
 straylight          @jemorrison        @sosey
-superbias           @hbushouse         @sosey
+superbias           @hbushouse         @dmggh
 timeconversion      @perrygreenfield   @philhodge
 tweakreg            @mcara             @larrybradley
 tweakreg_catalog    @larrybradley      @jdavies-st
