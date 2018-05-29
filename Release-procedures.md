@@ -1,6 +1,6 @@
 ## Releasing JWST to DMS (no public releases yet) ## 
 
-(These instructions will have to be updated when we start releasing the software publicly.)
+_(These instructions will have to be updated when we start releasing the software publicly.)_
 
 Releases are prepared on release branches. When done the branch is merged with the **stable** branch via a Pull Request (PR).
 
