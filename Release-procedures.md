@@ -8,7 +8,7 @@ The example below creates a hypothetical release version _0.9.4_.
 
 Clone the main jwst (this) repository.
 
-  `git clone git@github.com:STScI-JWST/jwst.git`
+  `git clone git@github.com:spacetelescope/jwst.git`
 
 ### Prepare the release branch ### 
 
@@ -16,8 +16,8 @@ Clone the main jwst (this) repository.
 
 ```
 $ git remote -v
-origin	git@github.com:STScI-JWST/jwst.git (fetch)
-origin	git@github.com:STScI-JWST/jwst.git (push)
+origin	git@github.com:spacetelescope/jwst.git (fetch)
+origin	git@github.com:spacetelescope/jwst.git (push)
 
 
 $ git status # should show you are on master.
@@ -29,7 +29,9 @@ git branch 0.9.4x
 git checkout 0.9.4x
 ```
 
-2. Push the **0.9.4x** branch to **STScI-JWST** and create a PR to the **stable** branch. Note, that **origin** below refers to the **STScI-JWST** repository.
+2. Edit the change log file to include the release date and push to the release branch.
+
+3. Push the **0.9.4x** branch to **STScI-JWST** and create a PR to the **stable** branch. Note, that **origin** below refers to the **STScI-JWST** repository.
 
 ```
 git push origin 0.9.4x
@@ -49,7 +51,14 @@ git push origin 0.9.4
 
 ### Prepare master for further development ### 
 
-Checkout **master** and tag it for further development. The suggested tag is the next version, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
+1. Switch to the master branch
+
+```
+git checkout master
+```
+Make a new entry in the change log for the next release and push it to master.
+
+2. Tag **master** for further development. The suggested tag is the next version, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
 This allows the nightly build scripts to pick up the latest version from **master**.
 
 ```
