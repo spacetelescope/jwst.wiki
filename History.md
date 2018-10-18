@@ -8,4 +8,4 @@
 
 * History of the repo before being moved to Github
 
-    https://aeon.stsci.edu/ssb/trac/jwst/browser/trunk
+    https://aeon.stsci.edu/ssb/trac/jwst/browser/trunk (internal STScI only)
