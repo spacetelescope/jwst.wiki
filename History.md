@@ -6,6 +6,6 @@
 
     https://github.com/fpierfed/owl_pipe
 
-* History of the repo before being moved to Github
+* The commit history of the `jwst` repo before being moved to Github
 
     https://aeon.stsci.edu/ssb/trac/jwst/browser/trunk (internal STScI only)
