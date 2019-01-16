@@ -71,7 +71,7 @@ git tag -a "0.10.0a" -m "tagging for further development"
 git push origin 0.10.0a
 ```
 
-### Do a bug-fix (patch) release 
+### Bug-fix (patch) release 
 
 A bug needs to be fixed in 0.9.4. It is also present on master. i.e. in the future 0.10.0. 
 
