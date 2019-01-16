@@ -67,8 +67,48 @@ This allows the nightly build scripts to pick up the latest version from **maste
 
 ```
 git checkout master
-git tag -a "0.9.5a" -m "tagging for further development"
-git push origin 0.9.5a
+git tag -a "0.10.0a" -m "tagging for further development"
+git push origin 0.10.0a
 ```
 
+### Do a bug-fix (patch) release 
 
+A bug needs to be fixed in 0.9.4. It is also present on master. i.e. in the future 0.10.0. 
+
+Fix the bug on "master" through a PR and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
+
+1. Start by creating a branch for the bug fix from the release branch.
+
+```
+git checkout -b 0.9.5_patch origin/0.9.4x
+```
+2. Cherry pick all commits that need to be included in the patch release.
+
+```
+git cherry-pick -x f41120e
+
+```
+
+If there are conflicts resolve them before you continue with other commits. In general start with the oldest commit so that conflicts are minimized.
+
+Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
+
+```
+error: Commit f41120e is a merge but no -m option was given.
+fatal: cherry-pick failed
+```
+This discussion is helpful:
+
+https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches
+
+In this case look at the parents and choose which one is the ancestor. The command then is
+
+```
+git cherry-pick -x -m 1 f41120e
+```
+
+This tells git to use the first parent.
+
+Use `git show` to verify what changes are going in the branch.
+
+After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.4x branch. Then make a PR and merge 0.9.4x into "stable" and tag stable with the new tag - "0.9.5"
