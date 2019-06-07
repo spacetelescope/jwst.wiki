@@ -123,8 +123,8 @@ Notes on how to configure Emacs_ and Vim_ to conform to PEP8.
 
 .. _Vim: https://realpython.com/blog/python/vim-and-python-a-match-made-in-heaven
 
-We use ``flake8`` to help us maintain PEP8 standards.  The `flake8` codes checked are in `setup.cfg` in this repo.  They will automatically be used with no user intervention needed.  Before committing to this repo, simply run
+We use ``flake8`` to help us maintain PEP8 standards.  The ``flake8`` codes checked are in ``setup.cfg`` in this repo.  Before committing to this repo, simply run
 ```
 flake8
 ```
-and it will check the same codes that get checked in our CI checks.
+and it will do the same checks as our per-PR CI checks.
