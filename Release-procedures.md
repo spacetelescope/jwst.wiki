@@ -31,7 +31,7 @@ git checkout 0.9.4x
 
 2. Edit the change log file to include the release date and push to the release branch.
 
-3. Push the **0.9.4x** branch to **STScI-JWST** and create a PR to the **stable** branch. Note, that **origin** below refers to the **STScI-JWST** repository.
+3. Push the **0.9.4x** branch to **spacetelescope** and create a PR to the **stable** branch. Note, that **origin** below refers to the **spacetelescope** repository.
 
 ```
 git push origin 0.9.4x
