@@ -52,6 +52,14 @@ git push origin 0.9.4
 
 7. Once the email is received from Matt announcing the release, update the README to the new release date.
 
+8. Copy the _passing_ test input and truth data from
+
+        https://bytesalad.stsci.edu/artifactory/jwst-pipeline/dev
+
+   to a new directory named the same as the release tag under `jwst-pipeline` repo
+
+        https://bytesalad.stsci.edu/artifactory/jwst-pipeline/0.9.4
+
 ### Prepare master for further development ### 
 
 1. Create a new branch for updating change log for the next release and push it to master.
