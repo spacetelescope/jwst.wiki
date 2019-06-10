@@ -42,7 +42,7 @@ This is how we are currently updating truth files on our regression tests since 
 
    But no guarantees when that area was last updated from Artifactory.
 
-   Let's say we want to update the PATTSIZE keyword on all files that have it.  ``cd dev`` and
+   Let's say we want to update the PATTSIZE keyword on all files that have it to the string "SMALL".  ``cd dev`` and
 
        from astropy.io import fits
        from jwst import datamodels
@@ -61,9 +61,12 @@ This is how we are currently updating truth files on our regression tests since 
 
    Verify they're updated and then upload them back to Artifactory using ``jfrog`` CLI as a subprocess
 
-       for file in files: 
-           h = fits.getheader(file) 
-           if 'PATTSIZE' in h: 
-               subprocess.check_call(['jfrog', 'rt', 'u', file, 'jwst-pipeline/dev/'+file])
+       import subprocess
+
+       for file in files:
+           h = fits.getheader(file)
+           if 'PATTSIZE' in h:
+               artifactory_path = os.path.join('jwst-pipeline', 'dev', file)
+               subprocess.check_call(['jfrog', 'rt', 'u', file, artifactory_path])
 
    You can use the ``--dry-run`` at any time if you want to verify that ``jfrog`` is not doing something unexpected.  Verify via the web interface on bytesalad that your upload worked.  I.e. make sure the update time of your file(s) are what you expect.
