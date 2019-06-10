@@ -11,7 +11,7 @@
 | LINEARITY | NO_LIN_CORR                 | grouped: SATURATED | propagate NO_LIN_CORR to pixels (no linearity correction apply to these pixels)  |
 | DARK_CURRENT |    NA                    |   none   |  none  |
 | RSCD      | NA                          | groupdq: SATURATED |  none |
-| PERSISTENCE |                           |      |        |
+| PERSISTENCE |  trapdensity: pixeldq: DO_NOT_USE (traps =0) |  groupdq:JUMP_DET & SATURATED  |pixeldq: DO_NOT_USE for pixels with large persistence |
 | JUMP   | NO_GAIN_VALUE                  | groupdq: SATURATED, DO_NOT_USE | groupdq: JUMP_DET |
 | RAMP_FIT |    NA                        | groupdq: DO_NOT_USE, SATURATED, JUMP_DET, **pixeldq: UNRELIABLE_SLOPE (SHOULD this be changed to DO_NOT_USE**                               |      Flags set in Rate files: propagate pixeldq (only ?)              |
 | GAIN_SCALE | NA                         |       none                     | none |
@@ -26,12 +26,12 @@
 | BACKGROUND  |   NA      |    noen  |   none  |
 | IMPRINT_SUBTRACT |  NA  |     none |   none  |
 | MSA_FLAGGING |    NA    |    pixeldq: MSA_FAILED_OPEN       |     none   |
-| STRAYLIGHT|   NA      | pixeldq: HOT, DEAD  | none |
+| STRAYLIGHT|   NA      | pixeldq: HOT, DEAD **(need to add pixels: DO_NOT_USE)**   | none |
 | FRINGE |       NA     | none       |  none  |
 | PATHLOSS |     NA     | none       |  none  |
 | BARSHADOW |   NA      | none       |  none  |
 | RESAMPLE_SPEC |       |            |        |
-| CUBE_BUILD |    NA |  pixeldq of DO_NOT_USE, NON_SCIENCE not used in cube_building | TBD | 
+| CUBE_BUILD |    NA |  pixeldq of DO_NOT_USE, NON_SCIENCE not used in cube_building (**need to add JUMP_DET from OUTLIER rejection)** | TBD | 
 | EXTRACT_1D |    NA    |   pixeldq: DO_NOT_USE (not used in extraction)        |   none     |
 | EXTRACT_2D |    NA    |    none        |    none    |
 
@@ -43,5 +43,6 @@
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set |
 | ---- | -------------------------------- | -------------------------------------------- | ----------- |
 | MASTER BACKGROUND | NA  |  pixels: DO_NOT_USE      |  **set pixels: DO_NOT_USE but we need to add a flag NO_BACKGROUND instead** |
-| MRS_IMATCH |          |        |   | 
+| MRS_IMATCH |    NA      | none       | none  | 
 | TWEAKREG   |          |  pixeldq NON_SCIENCE      |  |
+| OUTLIER_DETECTION | NA | | pixeldq: JUMP_DET|  
