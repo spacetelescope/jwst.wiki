@@ -23,7 +23,7 @@
 | FLAT_FIELD |  pixeldq: NO_FLAT_FIELD or UNRELIABLE_FLAT |  | propagate NO_FLAT_FIELD, UNRELIABLE_FLAT to pixeldq (flat of 1 applied to pixels) |     
 | PHOTOM | pixeldq: NON_SCIENCE | pixeldq: DO_NOT_USE | propagate NON_SCIENCE to pixels (no conversion done)|
 | RESAMPLE |            |            |        |
-| BACKGROUND  |   NA      |    noen  |   none  |
+| BACKGROUND  |   NA      |    none  |   none  |
 | IMPRINT_SUBTRACT |  NA  |     none |   none  |
 | MSA_FLAGGING |    NA    |    pixeldq: MSA_FAILED_OPEN       |     none   |
 | STRAYLIGHT|   NA      | pixeldq: HOT, DEAD **(need to add pixels: DO_NOT_USE)**   | none |
