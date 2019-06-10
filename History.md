@@ -2,7 +2,7 @@
 
     https://aeon.stsci.edu/ssb/trac/jwst/wiki/PipelineStepRequirementsAndDesign
 
-* The subpackage `jwst.stpipe` started life as `owl_pipe`.  Here's an old snapshot:
+* The subpackage `jwst.stpipe` early on was forked as `owl_pipe`.  Here's an old snapshot:
 
     https://github.com/fpierfed/owl_pipe
 
