@@ -69,4 +69,4 @@ This is how we are currently updating truth files on our regression tests since 
                artifactory_path = os.path.join('jwst-pipeline', 'dev', file)
                subprocess.check_call(['jfrog', 'rt', 'u', file, artifactory_path])
 
-   You can use the ``--dry-run`` at any time if you want to verify that ``jfrog`` is not doing something unexpected.  Verify via the web interface on bytesalad that your upload worked.  I.e. make sure the update time of your file(s) are what you expect.
+   You can use the ``--dry-run`` arg at any time if you want to verify that ``jfrog`` is not doing something unexpected.  Verify via the web interface on bytesalad that your upload worked.  I.e. make sure the update time of your file(s) are what you expect.
