@@ -8,9 +8,9 @@
 | REFPIX |       NA                       | pixeldq: REFERENCE_PIXEL (use only these pixels for correction) , DO_NOT_USE (do not use these reference pixel) | none |
 | FIRSTFRAME |   NA                       |  none    | groupdq: DO_NOT_USE |                  
 | LASTFRAME |    NA                       |   none   | groupdq: DO_NOT_USE |                  
-| LINEARITY | NO_LIN_CORR                 | grouped: SATURATED | propagate NO_LIN_CORR to pixels (no linearity correction apply to these pixels)  |
+| LINEARITY | NO_LIN_CORR                 | groupdq: SATURATED (correct up to saturation)  | propagate NO_LIN_CORR to pixels (no linearity correction apply to these pixels)  |
 | DARK_CURRENT |    NA                    |   none   |  none  |
-| RSCD      | NA                          | groupdq: SATURATED |  none |
+| RSCD      | NA                          | groupdq: SATURATED (algorithm needs to know if saturated uses difference correction |  none |
 | PERSISTENCE |  trapdensity: pixeldq: DO_NOT_USE (traps =0) |  groupdq:JUMP_DET & SATURATED  |pixeldq: DO_NOT_USE for pixels with large persistence |
 | JUMP   | NO_GAIN_VALUE                  | groupdq: SATURATED, DO_NOT_USE | groupdq: JUMP_DET |
 | RAMP_FIT |    NA                        | groupdq: DO_NOT_USE, SATURATED, JUMP_DET, **pixeldq: UNRELIABLE_SLOPE (SHOULD this be changed to DO_NOT_USE**                               |      Flags set in Rate files: propagate pixeldq (only ?)              |
@@ -31,7 +31,7 @@
 | PATHLOSS |     NA     | none       |  none  |
 | BARSHADOW |   NA      | none       |  none  |
 | RESAMPLE_SPEC |       |            |        |
-| CUBE_BUILD |    NA |  pixeldq of DO_NOT_USE, NON_SCIENCE not used in cube_building (**need to add JUMP_DET from OUTLIER rejection)** | TBD | 
+| CUBE_BUILD |    NA |  pixeldq of DO_NOT_USE, NON_SCIENCE not used in cube_building (**need to add JUMP_DET from OUTLIER rejection and NO_FLAT_FIELD and UNRELIABLE_FLAT)** | TBD | 
 | EXTRACT_1D |    NA    |   pixeldq: DO_NOT_USE (not used in extraction)        |   none     |
 | EXTRACT_2D |    NA    |    none        |    none    |
 
