@@ -19,6 +19,7 @@
 | GAIN_SCALE | NA                         |                                | none |
 
 # DQ FLAGS for LEVEL2  Pipeline
+
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set|
 | FLAT_FIELD |  NO_FLAT_FIELD, UNRELIABLE_FLAT | propagate NO_FLAT_FIELD, UNRELIABLE_FLAT to pixeldq (flat of 1 applied to pixels) |     
 | PHOTOM | NON_SCIENCE | DO_NOT_USE | propagate NON_SCIENCE to pixels (no conversion done)|
@@ -39,6 +40,7 @@
 
 
 # DQ FLAGS for LEVEL3  Pipeline
+
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set|
 | MASTER BACKGROUND |   |        |   |
 | MRS_IMATCH |          |        |   | 
