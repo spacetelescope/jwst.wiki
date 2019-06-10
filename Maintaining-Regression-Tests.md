@@ -34,7 +34,13 @@ This is how we are currently updating truth files on our regression tests since 
 
        jfrog rt dl jwst-pipeline/dev/ ./
 
-   This will download the whole repo (~100GB) to a local directory ``dev``.
+   This will download the whole repo (~100GB) to a local directory ``dev``.  It may take a long time.  That said, once you've done it once, subsequent downloads of the whole repo will only grab files where the hash is different.
+
+   A common area that we have used in the past to download these files is
+
+       /grp/jwst/ssb/jwst_test_data/jwst-pipeline/
+
+   But no guarantees when that area was last updated from Artifactory.
 
    Let's say we want to update the PATTSIZE keyword on all files that have it.  ``cd dev`` and
 
