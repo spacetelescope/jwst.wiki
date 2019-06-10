@@ -13,8 +13,8 @@
 | RSCD      | NA                          | groupdq: SATURATED |  none |
 | PERSISTENCE |                           |      |        |
 | JUMP   | NO_GAIN_VALUE                  | groupdq: SATURATED, DO_NOT_USE | groupdq: JUMP_DET |
-| RAMP_FIT |                              |                                |                   |
-| GAIN_SCALE | NA                         |                                | none |
+| RAMP_FIT |    NA                        | groupdq: DO_NOT_USE, SATURATED, JUMP_DET, **pixeldq: UNRELIABLE_SLOPE**                               |                   |
+| GAIN_SCALE | NA                         |       none                     | none |
 
 # DQ FLAGS for LEVEL2  Pipeline
 
@@ -42,6 +42,6 @@
 
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set |
 | ---- | -------------------------------- | -------------------------------------------- | ----------- |
-| MASTER BACKGROUND | NA  |  pixels: DO_NOT_USE      |  set pixels: DO_NOT_USE but we need to add a flag NO_BACKGROUND instead |
+| MASTER BACKGROUND | NA  |  pixels: DO_NOT_USE      |  **set pixels: DO_NOT_USE but we need to add a flag NO_BACKGROUND instead** |
 | MRS_IMATCH |          |        |   | 
 | TWEAKREG   |          |  pixeldq NON_SCIENCE      |  |
