@@ -13,7 +13,7 @@
 | RSCD      | NA                          | groupdq: SATURATED |  none |
 | PERSISTENCE |                           |      |        |
 | JUMP   | NO_GAIN_VALUE                  | groupdq: SATURATED, DO_NOT_USE | groupdq: JUMP_DET |
-| RAMP_FIT |    NA                        | groupdq: DO_NOT_USE, SATURATED, JUMP_DET, **pixeldq: UNRELIABLE_SLOPE**                               |      Flags set in Rate files: propagate pixeldq (only ?)              |
+| RAMP_FIT |    NA                        | groupdq: DO_NOT_USE, SATURATED, JUMP_DET, **pixeldq: UNRELIABLE_SLOPE (SHOULD this be changed to DO_NOT_USE**                               |      Flags set in Rate files: propagate pixeldq (only ?)              |
 | GAIN_SCALE | NA                         |       none                     | none |
 
 # DQ FLAGS for LEVEL2  Pipeline
