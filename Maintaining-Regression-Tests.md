@@ -1,3 +1,5 @@
+### Basic test input/truth updates
+
 This is how we are currently updating truth files on our regression tests since we started using Artifactory.
 
 1) You need JFROG CLI to talk to Artifactory.  Get it here via cURL:
@@ -25,3 +27,35 @@ This is how we are currently updating truth files on our regression tests since 
    There is a directory with test results for each build ordered by date.  Only the most recent builds are retained.
 
 4) Copy these files from ``jwst-pipeline-results`` to ``jwst-pipeline/dev``, using the dropdown menu in the upper right, making sure the the correct path and file names are used.
+
+### Batch test input/truth updates
+
+1) Download the whole repo locally using ``jfrog`` CLI.
+
+       jfrog rt dl jwst-pipeline/dev/ ./
+
+   This will download the whole repo (~100GB) to a local directory ``dev``.
+
+   Let's say we want to update the PATTSIZE keyword on all files that have it.  ``cd dev`` and
+
+       from astropy.io import fits
+       from jwst import datamodels
+       from glob import glob
+
+       files = glob('**/*.fits', recursive=True)
+       for file in files:
+           h = fits.getheader(file)
+           if 'PATTSIZE' in h:
+               fits.setval(file, 'PATTSIZE', value='SMALL')
+           try: 
+               model = datamodels.open(file) 
+               model.save(file) 
+           except Exception as err: 
+               print(file, str(err)) 
+
+   And then upload them back to Artifactory using ``jfrog`` CLI as a subprocess
+
+       for file in files: 
+           h = fits.getheader(file) 
+           if 'PATTSIZE' in h: 
+               subprocess.check_call(['jfrog', 'rt', 'u', file, 'jwst-pipeline/dev/'+file])
