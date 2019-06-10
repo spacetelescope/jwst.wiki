@@ -44,5 +44,5 @@
 | ---- | -------------------------------- | -------------------------------------------- | ----------- |
 | MASTER BACKGROUND | NA  |  pixels: DO_NOT_USE      |  **set pixels: DO_NOT_USE but we need to add a flag NO_BACKGROUND instead** |
 | MRS_IMATCH |    NA      | none       | none  | 
-| TWEAKREG   |          |  pixeldq NON_SCIENCE      |  |
+| TWEAKREG   |          |  pixeldq: NON_SCIENCE (pixels excluded from catalog)      |  |
 | OUTLIER_DETECTION | NA | | pixeldq: JUMP_DET|  
