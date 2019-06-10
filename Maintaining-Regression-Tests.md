@@ -53,9 +53,11 @@ This is how we are currently updating truth files on our regression tests since 
            except Exception as err: 
                print(file, str(err)) 
 
-   And then upload them back to Artifactory using ``jfrog`` CLI as a subprocess
+   Verify they're updated and then upload them back to Artifactory using ``jfrog`` CLI as a subprocess
 
        for file in files: 
            h = fits.getheader(file) 
            if 'PATTSIZE' in h: 
                subprocess.check_call(['jfrog', 'rt', 'u', file, 'jwst-pipeline/dev/'+file])
+
+   You can use the ``--dry-run`` at any time if you want to verify that ``jfrog`` is not doing something unexpected.  Verify via the web interface on bytesalad that your upload worked.  I.e. make sure the update time of your file(s) are what you expect.
