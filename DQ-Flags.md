@@ -2,8 +2,7 @@
 
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set|
 | ---- | -------------------------------- | -------------------------------------------- | ---------- |
-| DQ Init | All Flags set in Mask Ref File |     | pixeldq: DO_NOT_USE, REFERENCE_PIXEL, HOT, DEAD, RC, WARM |
-|      |                                  |      | TELEGRAPH, UNRELIABLE_SLOPE, OPEN, OPEN_ADJ, MSA_FAILED_OPEN|
+| DQ Init | All Flags set in Mask Ref File |     | pixeldq: DO_NOT_USE, REFERENCE_PIXEL, HOT, DEAD, RC, WARM,  TELEGRAPH, UNRELIALBE_SLOPE, OPEN, OPEN_ADJ, MSA_FAILED_OPEN |
 | SATURATION | NO_SAT_CHECK               |      | For all groups saturated groupdq set to SATURATED |
 |            |                            |      | propagate NO_SAT_CHECK to pixeldq (no saturation check on these pixels)|
 | Super Bias | NA                         |      | none |
