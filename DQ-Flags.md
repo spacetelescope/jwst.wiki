@@ -22,16 +22,16 @@
 
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set |
 | ---- | -------------------------------- | -------------------------------------------- | ----------- |
-| FLAT_FIELD |  NO_FLAT_FIELD, UNRELIABLE_FLAT | propagate NO_FLAT_FIELD, UNRELIABLE_FLAT to pixeldq (flat of 1 applied to pixels) |     
+| FLAT_FIELD |  NO_FLAT_FIELD, UNRELIABLE_FLAT |  | propagate NO_FLAT_FIELD, UNRELIABLE_FLAT to pixeldq (flat of 1 applied to pixels) |     
 | PHOTOM | NON_SCIENCE | DO_NOT_USE | propagate NON_SCIENCE to pixels (no conversion done)|
 | RESAMPLE |            |            |        |
-| BKG_SUBTRACT |        |            |        |
-| IMPRINT_SUBTRACT |    |            |        |
-| MSA_FLAGGING |        |            |        |
-| STRAYLIGHT|           |            |        |
-| FRINGE |              |            |        |
-| PATHLOSS |            |            |        |
-| BARSHADOW |           |            |        |
+| BACKGROUND  |   NA      |    noen  |   none  |
+| IMPRINT_SUBTRACT |  NA  |     none |   none  |
+| MSA_FLAGGING |    NA    |    pixeldq: MSA_FAILED_OPEN       |     none   |
+| STRAYLIGHT|   NA      | pixeldq: HOT, DEAD  | none |
+| FRINGE |       NA     | none       |  none  |
+| PATHLOSS |     NA     | none       |  none  |
+| BARSHADOW |   NA      | none       |  none  |
 | RESAMPLE_SPEC |       |            |        |
 | CUBE_BUILD |    NA |  pixeldq of DO_NOT_USE, NON_SCIENCE not used in cube_building | TBD | 
 | EXTRACT_1D |          |            |        |
@@ -44,6 +44,6 @@
 
 | Step | DQ Flag read from Reference File | DQ flag used that was set in a previous step | DQ flag set |
 | ---- | -------------------------------- | -------------------------------------------- | ----------- |
-| MASTER BACKGROUND |   |        |   |
+| MASTER BACKGROUND | NA  |  pixels: DO_NOT_USE      |  set pixels: DO_NOT_USE but we need to add a flag NO_BACKGROUND instead |
 | MRS_IMATCH |          |        |   | 
-
+| TWEAKREG   |          |  pixeldq NON_SCIENCE      |  |
