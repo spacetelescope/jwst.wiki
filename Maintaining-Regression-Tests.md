@@ -70,3 +70,46 @@ This is how we are currently updating truth files on our regression tests since 
                subprocess.check_call(['jfrog', 'rt', 'u', file, artifactory_path])
 
    You can use the ``--dry-run`` arg at any time if you want to verify that ``jfrog`` is not doing something unexpected.  Verify via the web interface on bytesalad that your upload worked.  I.e. make sure the update time of your file(s) are what you expect.
+
+### Interactive okifying
+
+The `scripts/okify_regression_tests.py` script parses a raw Jenkins output file and prompts the user to okify or skip files for which there is fitsdiff output in the logs.  The script relies on JFrog CLI (see [above](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
+
+You can download the Jenkins output by right clicking "View as plain text" and saving the content.  Run the script like so:
+
+```bash
+$ script/okify_regression_tests.py /path/to/jenkins/output.txt
+```
+
+The script will provide fitsdiff output and request a decision:
+
+```
+Fitsdiff output:
+
+E            fitsdiff: 3.2.1
+E            a: jw86600004001_gs-id_1_stacked-cal.fits
+E            b: jw86600004001_gs-id_1_stacked-cal_ref.fits
+E            HDU(s) not to be compared:
+E             ASDF
+E            Keyword(s) not to be compared:
+E             CAL_VCS CAL_VER CRDS_CTX CRDS_VER DATE FILENAME
+E            Maximum number of different data values to be reported: 10
+E            Relative tolerance: 1e-06, Absolute tolerance: 0
+E
+E           Primary HDU:
+E
+E              Headers contain differences:
+E                Keyword DATE-END has different comments:
+E                   a> Date-time end of data acquisition
+E                   b> [yyyy-mm-dd] UTC date at end of exposure
+
+Artifactory result path: jwst-pipeline-results/2019-07-08_jenkins-RT-JWST-314_0/test_guider_pipeline30/jw86600004001_gs-id_1_stacked-cal.fits
+Artifactory truth path: jwst-pipeline/dev/fgs/test_guiderpipeline/truth/jw86600004001_gs-id_1_stacked-cal_ref.fits
+
+Enter 'o' to okify, 's' to skip:
+```
+
+Choosing 'o' will cause the script to overwrite the artifactory truth file with the result file from this test run.  's' will ignore this fitsdiff output and move on to the next.
+
+Note that this script is only able to capture failures due to fitsdiff; other types of failures will still need to be investigated manually.
+
