@@ -84,7 +84,7 @@ $ script/okify_regression_tests.py /path/to/jenkins/output.txt
 The script will provide diff output and request a decision:
 
 ```
-Fitsdiff output:
+Diff output:
 
 E            fitsdiff: 3.2.1
 E            a: jw86600004001_gs-id_1_stacked-cal.fits
