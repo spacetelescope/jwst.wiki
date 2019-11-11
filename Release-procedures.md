@@ -14,39 +14,39 @@ Clone the main jwst (this) repository.
 
 1. Make sure you are on the **master** branch. Make a branch for the release. Name the branch **0.9.4x**. Always use a letter at the end of the branch name so that the version number (0.9.4) can be used later as a tag.
 
-```
-$ git remote -v
-origin	git@github.com:spacetelescope/jwst.git (fetch)
-origin	git@github.com:spacetelescope/jwst.git (push)
+
+       $ git remote -v
+       origin	git@github.com:spacetelescope/jwst.git (fetch)
+       origin	git@github.com:spacetelescope/jwst.git (push)
 
 
-$ git status # should show you are on master.
-On branch master
-Your branch is up-to-date with 'origin/master'.
-nothing to commit, working tree clean
+       $ git status # should show you are on master.
+       On branch master
+       Your branch is up-to-date with 'origin/master'.
+       nothing to commit, working tree clean
 
-git branch 0.9.4x
-git checkout 0.9.4x
-```
+       $ git branch 0.9.4x
+       $ git checkout 0.9.4x
 
-2. Edit the change log file to include the release date and push to the release branch.
 
-3. Push the **0.9.4x** branch to **spacetelescope** and create a PR to the **stable** branch. Note, that **origin** below refers to the **spacetelescope** repository.
+2. Edit `CHANGES.rst` to include the release date and add as a commit.
 
-```
-git push origin 0.9.4x
-```
+3. Push the **0.9.4x** branch to **spacetelescope**
+
+
+       git push origin 0.9.4x
+
+
+   and create a PR to the **stable** branch. Note, that **origin** above refers to the **spacetelescope** repository.
 
 3. After Travis and Jenkins tests pass merge the PR into **stable**. 
 
 5. Checkout and update the **stable** branch and tag it with the new release.
 
-```
-git checkout stable
-git pull origin stable
-git tag -a "0.9.4" -m "tagging release 0.9.4"
-git push origin 0.9.4
-```
+       git checkout stable
+       git pull origin stable
+       git tag -a "0.9.4" -m "tagging release 0.9.4"
+       git push origin 0.9.4
 
 6. Send email to Matt to notify him the release is ready for delivery to DMS.
 
@@ -66,18 +66,14 @@ git push origin 0.9.4
 
 2. Switch to the master branch
 
-```
-git checkout master
-```
+       git checkout master
 
 3. Tag **master** for further development. The suggested tag is the next version, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
 This allows the nightly build scripts to pick up the latest version from **master**.
 
-```
-git checkout master
-git tag -a "0.10.0a" -m "tagging for further development"
-git push origin 0.10.0a
-```
+       git checkout master
+       git tag -a "0.10.0a" -m "tagging for further development"
+       git push origin 0.10.0a
 
 ### Bug-fix (patch) release 
 
@@ -87,15 +83,12 @@ Fix the bug on "master" through a PR and get the hash of the commit. As an examp
 
 1. Start by creating a branch for the bug fix from the release branch.
 
-```
-git checkout -b 0.9.5_patch origin/0.9.4x
-```
+       git checkout -b 0.9.5_patch origin/0.9.4x
+
 2. Cherry pick all commits that need to be included in the patch release.
 
-```
-git cherry-pick -x f41120e
+       git cherry-pick -x f41120e
 
-```
 
 If there are conflicts resolve them before you continue with other commits. In general start with the oldest commit so that conflicts are minimized.
 
