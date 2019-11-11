@@ -39,7 +39,7 @@ Clone the main jwst (this) repository.
 
    and create a PR to the **stable** branch. Note, that **origin** above refers to the **spacetelescope** repository.
 
-3. After Travis and Jenkins tests pass merge the PR into **stable**. 
+3. After Travis and Jenkins tests pass rebase-merge the PR into **stable**. 
 
 5. Checkout and update the **stable** branch and tag it with the new release.
 
