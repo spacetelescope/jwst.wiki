@@ -56,7 +56,9 @@ Clone the main jwst (this) repository.
        git tag -a "0.9.4" -m "tagging release 0.9.4"
        git push origin 0.9.4
 
-7. Send email to Matt to notify him the release is ready for delivery to DMS.
+7. Send email to Matt Rendina to notify him the release is ready for delivery to DMS.  Attach to the email the 4 build artifacts from the regression test run that passed.  These can be found on artifactory here
+
+       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/<FILES>.txt
 
 8. Once the email is received from Matt announcing the release, update the README to the new release date.
 
