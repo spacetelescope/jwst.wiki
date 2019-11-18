@@ -50,7 +50,7 @@ or
 
    and create a PR to the **stable** branch. _Note, that **origin** above refers to the **spacetelescope** repository._
 
-5. After CI chekcs pass, merge-commit the PR into **stable**. 
+5. After CI checks pass, merge-commit the PR into **stable**. 
 
 6. Checkout and update the **stable** branch and tag it with the new release.
 
