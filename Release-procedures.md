@@ -61,7 +61,12 @@ or
 
 7. Send email to Matt Rendina to notify him the release is ready for delivery to DMS.  Attach to the email the 4 build artifacts from the regression test run that passed.  These can be found on artifactory here
 
-       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/<FILES>.txt
+       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
+
+   If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
+
+       jwcalibdev:/data1/jenkins/workspace/RT/JWST/clone/*stable*.txt
+       boyle:/users/iraf/build/boyle/workspace/RT/JWST/clone/*stable*.txt
 
 8. Once the email is received from Matt announcing the release, update the README to the new release date.
 
@@ -84,7 +89,7 @@ or
         0.9.4 (2019-11-11)
         ==================
 
-   and make a PR.
+   and make a PR.  Merge.
 
 2. Switch to the master branch
 
