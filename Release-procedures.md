@@ -48,9 +48,9 @@ or
 
        git push origin
 
-   and create a PR to the **stable** branch. Note, that **origin** above refers to the **spacetelescope** repository.
+   and create a PR to the **stable** branch. _Note, that **origin** above refers to the **spacetelescope** repository._
 
-5. After Travis and Jenkins tests pass, merge-commit the PR into **stable**. 
+5. After CI chekcs pass, merge-commit the PR into **stable**. 
 
 6. Checkout and update the **stable** branch and tag it with the new release.
 
