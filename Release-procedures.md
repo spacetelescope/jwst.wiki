@@ -10,6 +10,10 @@ Clone the main jwst (this) repository.
 
     git clone git@github.com:spacetelescope/jwst.git
 
+or
+
+    git clone https://github.com/spacetelescope/jwst
+
 ### Prepare the release branch ### 
 
 1. Make sure you are on the **master** branch.
