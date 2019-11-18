@@ -84,6 +84,8 @@ or
         0.9.4 (2019-11-11)
         ==================
 
+   and make a PR.
+
 2. Switch to the master branch
 
        git checkout master
