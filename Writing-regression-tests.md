@@ -26,3 +26,28 @@ RegtestData.get_asn()
 #### JSON breadcrumbs get left behind on failure
 - As in our current system, if a test fails, a JSON specfile gets left behind, and Jenkins slurps these up and uploads the failed outputs to Artifactory
 - Additionally, a JSON specfile that allows OKification gets left behind.  We will have to write a small script to utilize these to allow okifying.
+
+#### An example test using the `rtdata` fixture:
+
+```python
+import pytest
+from astropy.io.fits.diff import FITSDiff
+
+from jwst.pipeline.collect_pipeline_cfgs import collect_pipeline_cfgs
+from jwst.stpipe import Step
+
+@pytest.mark.bigdata
+def test_miri_image2_cal(_jail, rtdata, fitsdiff_default_kwargs):
+    rtdata.get_data("miri/image/jw00001001001_01101_00001_mirimage_rate.fits")
+
+    collect_pipeline_cfgs("config")
+    args = ["config/calwebb_image2.cfg", rtdata.input]
+    Step.from_cmdline(args)
+    rtdata.output = "jw00001001001_01101_00001_mirimage_cal.fits"
+
+    rtdata.get_truth("truth/test_miri_image2_cal/jw00001001001_01101_00001_mirimage_cal.fits")
+
+    fitsdiff_default_kwargs["rtol"] = 0.0001
+    diff = FITSDiff(rtdata.output, rtdata.truth, **fitsdiff_default_kwargs)
+    assert diff.identical, diff.report()
+```
