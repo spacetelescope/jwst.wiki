@@ -2,9 +2,11 @@
 
 This is how we are currently updating truth files on our regression tests.
 
-The `scripts/okify_regression_tests.py` script parses a raw Jenkins output file and prompts the user to okify or skip files for which there is diff output in the logs.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
+The `okify_regression_tests.py` script parses a raw Jenkins output file and prompts the user to okify or skip files for which there is diff output in the logs.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
 
-You can download the Jenkins output by right clicking "View as plain text" and saving the content.  Run the script like so:
+To OKify test(s), download the Jenkins Console Output for a build by clicking on the build number from the main screen and then right click and save as "View as plain text" at the upper left.
+
+Run the script like so:
 
 ```bash
 $ okify_regression_tests.py path/to/jenkins/consoleText.txt
