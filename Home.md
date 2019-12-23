@@ -1,6 +1,6 @@
 JWST Pipeline team pages!
 
-These pages contain information about contributing to and maintaining 
+These pages contain information about contributing to and maintaining the JWST calibration software.
 
 ## Contributors
 * How to make a contribution
