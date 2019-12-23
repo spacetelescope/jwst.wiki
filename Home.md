@@ -2,12 +2,12 @@ JWST Pipeline team pages!
 
 These pages contain information about contributing to and maintaining 
 
-Contributors
+## Contributors
 * How to make a contribution
   * [[Workflow for contributors| https://github.com/spacetelescope/jwst/wiki/Workflow]]
   * [[Writing regression tests]]
 
-Maintainers
+## Maintainers
 * [[Maintaining Regression Tests]]
 * [[Release procedures]]
 * [[Reviewing a Pull request]]
