@@ -68,6 +68,6 @@ Note: For running new regression, the argument '--dev=newdev' needs to be added 
 
 5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs. 
 
-6. Test the test locally.   This can be done by running `pytest --env=newdev --bigdata jwst/regtest/ -k [name of test]
+6. Test the test locally.   This can be done by running `pytest --env=newdev --bigdata jwst/regtest/ -k [name of test]`
 
 7.  Make a pull request to the main repository. 
