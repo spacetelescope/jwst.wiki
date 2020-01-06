@@ -66,7 +66,7 @@ Note: For running new regression, the argument '--dev=newdev' needs to be added 
 
 4. Upload the data to artifactory.  The input data should be uploaded to a directory under `jwst-pipeline/newdev/[ins]/[exp_type]`.   The truth files should be uploaded to a directory under `jwst-pipeline/newdev/truth/[name of test]`.
 
-5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of 'test_[ins]_[exp_type].py'.  Additional information can be added after the exposure type if it helps to clarify what the test is for. 
+5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of `test_[ins]_[exp_type].py`.  Additional information can be added after the exposure type if it helps to clarify what the test is for. 
 
 6. Test the test locally.   This can be done by running `pytest --env=newdev --bigdata jwst/regtest/ -k [name of test]`
 
