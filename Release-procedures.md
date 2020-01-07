@@ -152,3 +152,32 @@ This tells git to use the first parent.
 Use `git show` to verify what changes are going in the branch.
 
 After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.4x branch. Then make a PR and merge 0.9.4x into "stable" and tag stable with the new tag - "0.9.5"
+
+## Releasing JWST on PyPi (when the time comes)
+
+To release a package on PyPi:
+
+1. Checkout the release using the release tag and clean the directory
+
+```
+git checkout 0.9.4
+git clean -fxd
+```
+
+Create the package
+
+```
+python setup.py sdist --format=gztar
+```
+
+Use twine to upload to PyPi
+
+```
+twine upload dist/*
+```
+
+**Note (optional)**: Before uploading to PyPi you may want to test the package by uploading to the testpypi server.
+```
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+Both `pypi` and `test.pypi` require a maintainer account.
