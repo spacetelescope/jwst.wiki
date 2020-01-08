@@ -1,5 +1,5 @@
 #### `RegtestData`
-A class that holds state information that allows a test to communicate with bytesalad (Artifactory).  Attributes point to were input and truth data files live locally and on Artifactory, and where outputs from the test live locally.
+A class that holds state information that allows a test to communicate with bytesalad (Artifactory).  Attributes point to where input and truth data files live locally and on Artifactory, and where outputs from the test live locally.
 
 ```
 RegtestData.input
