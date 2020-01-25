@@ -56,18 +56,16 @@ def test_miri_image2_cal(_jail, rtdata, fitsdiff_default_kwargs):
 
 These are instructions for writing regression tests for the new regression test software. 
 
-Note: For running new regression, the argument '--dev=newdev' needs to be added to the `pytest` command. 
-
 1. Identify the test that needs to be created.  If a Jira ticket in the JP project does not exist, then create one.
 
 2. If necessary, determine the data that is needed to create the test.  This could be data that already exists in the older regression tests, data that exists in SDP testing suite, or data that needs to be simulated. 
 
 3. If it is obtained at the same time, run the input data through the code to produce the expected outcome data.  Check to make sure that the output data is as expected.  
 
-4. Upload the data to artifactory.  The input data should be uploaded to a directory under `jwst-pipeline/newdev/[ins]/[exp_type]`.   The truth files should be uploaded to a directory under `jwst-pipeline/newdev/truth/[name of test]`.
+4. Upload the data to artifactory.  The input data should be uploaded to a directory under `jwst-pipeline/dev/[instrument]/[exp_type]`.   The truth files should be uploaded to a directory under `jwst-pipeline/dev/truth/[name of test]`.
 
-5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of `test_[ins]_[exp_type].py`.  Additional information can be added after the exposure type if it helps to clarify what the test is for. 
+5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of `test_[instrument]_[exp_type].py`.  Additional information can be added after the exposure type if it helps to clarify what the test is for. 
 
-6. Test the test locally.   This can be done by running `pytest --env=newdev --bigdata jwst/regtest/ -k [name of test]`
+6. Test the test locally.   This can be done by running `pytest --bigdata jwst/regtest/ -k [name of test]`
 
 7.  Make a pull request to the main repository. 
