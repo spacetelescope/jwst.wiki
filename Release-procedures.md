@@ -70,7 +70,7 @@ or
 
 8. Once the email is received from Matt announcing the release, update the README to the new release date.
 
-9. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office. 
+9. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
 
 ### Prepare master for further development ### 
