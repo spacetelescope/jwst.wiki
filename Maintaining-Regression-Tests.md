@@ -1,4 +1,4 @@
-### Interactive okifying
+### Okify via interactive script
 
 This is how we are currently updating truth files on our regression tests.
 
@@ -68,7 +68,7 @@ Enter 'o' to okify, 's' to skip:
 
 Choosing 'o' will cause the script to overwrite the artifactory truth file with the result file from the failed test run.  's' will ignore this diff output and move on to the next.
 
-### Basic test input/truth updates
+### Okify by hand on Artifactory
 
 If the OKify script above does not work for you, then you may have to use the following method.
 
