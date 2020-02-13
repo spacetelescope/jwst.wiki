@@ -2,47 +2,71 @@
 
 This is how we are currently updating truth files on our regression tests.
 
-The `okify_regression_tests.py` script parses a raw Jenkins output file and prompts the user to okify or skip files for which there is diff output in the logs.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
+The `okify_regtests` script prompts the user to okify or skip failed tests.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
 
-To OKify test(s), download the Jenkins Console Output for a build by clicking on the build number from the main screen and then right click and save as "View as plain text" at the upper left.
-
-Run the script like so:
+To OKify test(s), run the script like so:
 
 ```bash
-$ okify_regression_tests.py path/to/jenkins/consoleText.txt
+$ okify_regtests <build number>
 ```
 
-The script will provide diff output and request a decision:
+The script will provide the assertion error, traceback, and request a decision:
 
 ```
-Diff output:
+Downloading test okify artifacts to local directory /var/folders/jg/by5st33j7ps356dgb4kn8w900001n5/T/tmpd5rxjrx0
+24 failed tests to okify
+----------------------------------------------------------------- test_name -----------------------------------------------------------------
+run_pipelines = {'input': '/data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/jw0072101...h_remote': 'jwst-pipeline/dev/truth/test_nircam_tsgrism_stages/jw00721012001_03103_00001-seg001_nrcalong_calints.fits'}
+fitsdiff_default_kwargs = {'atol': 1e-07, 'ignore_fields': ['DATE', 'CAL_VER', 'CAL_VCS', 'CRDS_VER', 'CRDS_CTX', 'NAXIS1', ...], 'ignore_hdus': ['ASDF'], 'ignore_keywords': ['DATE', 'CAL_VER', 'CAL_VCS', 'CRDS_VER', 'CRDS_CTX', 'NAXIS1', ...], ...}
+suffix = 'calints'
 
-E            fitsdiff: 3.2.1
-E            a: jw86600004001_gs-id_1_stacked-cal.fits
-E            b: jw86600004001_gs-id_1_stacked-cal_ref.fits
-E            HDU(s) not to be compared:
-E             ASDF
-E            Keyword(s) not to be compared:
-E             CAL_VCS CAL_VER CRDS_CTX CRDS_VER DATE FILENAME
-E            Maximum number of different data values to be reported: 10
-E            Relative tolerance: 1e-06, Absolute tolerance: 0
-E
-E           Primary HDU:
-E
-E              Headers contain differences:
-E                Keyword DATE-END has different comments:
-E                   a> Date-time end of data acquisition
-E                   b> [yyyy-mm-dd] UTC date at end of exposure
+    @pytest.mark.bigdata
+    @pytest.mark.parametrize("suffix", ["calints", "extract_2d", "flat_field",
+        "o012_crfints", "srctype", "x1dints"])
+    def test_nircam_tsgrism_stage2(run_pipelines, fitsdiff_default_kwargs, suffix):
+        """Regression test of tso-spec2 pipeline performed on NIRCam TSO grism data."""
+        rtdata = run_pipelines
+        rtdata.input = "jw00721012001_03103_00001-seg001_nrcalong_rateints.fits"
+        output = "jw00721012001_03103_00001-seg001_nrcalong_" + suffix + ".fits"
+        rtdata.output = output
+    
+        rtdata.get_truth("truth/test_nircam_tsgrism_stages/" + output)
+    
+        diff = FITSDiff(rtdata.output, rtdata.truth, **fitsdiff_default_kwargs)
+>       assert diff.identical, diff.report()
+E       AssertionError: 
+E          fitsdiff: 4.0
+E          a: /data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+E          b: /data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/truth/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+E          HDU(s) not to be compared:
+E           ASDF
+E          Keyword(s) not to be compared:
+E           CAL_VCS CAL_VER CRDS_CTX CRDS_VER DATE NAXIS1 TFORM*
+E          Table column(s) not to be compared:
+E           CAL_VCS CAL_VER CRDS_CTX CRDS_VER DATE NAXIS1 TFORM*
+E          Maximum number of different data values to be reported: 10
+E          Relative tolerance: 1e-05, Absolute tolerance: 1e-07
+E         
+E         Extension HDU 1:
+E         
+E            Headers contain differences:
+E              Headers have different number of cards:
+E               a: 49
+E               b: 48
+E              Extra keyword 'SRCTYPE' in a: 'POINT'
+E         
+E       assert False
+E        +  where False = <astropy.io.fits.diff.FITSDiff object at 0x7fb1d9ed2950>.identical
 
-Artifactory result path: jwst-pipeline-results/2019-07-08_jenkins-RT-JWST-314_0/test_guider_pipeline30/jw86600004001_gs-id_1_stacked-cal.fits
-Artifactory truth path: jwst-pipeline/dev/fgs/test_guiderpipeline/truth/jw86600004001_gs-id_1_stacked-cal_ref.fits
-
+../../../jwst/regtest/test_nircam_tsgrism.py:48: AssertionError
+---------------------------------------------------------------------------------------------------------------------------------------------
+OK: jwst-pipeline-results/2020-02-11_jenkins-RT-JWST-540_0/test_nircam_tsgrism_stage2/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+--> jwst-pipeline/dev/truth/test_nircam_tsgrism_stages/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+---------------------------------------------------------------------------------------------------------------------------------------------
 Enter 'o' to okify, 's' to skip:
 ```
 
 Choosing 'o' will cause the script to overwrite the artifactory truth file with the result file from the failed test run.  's' will ignore this diff output and move on to the next.
-
-Note that this script is only able to capture failures due to fitsdiff and unified_diff; other types of failures will still need to be investigated manually.
 
 ### Basic test input/truth updates
 
