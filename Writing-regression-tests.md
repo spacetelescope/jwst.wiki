@@ -21,11 +21,11 @@ RegtestData.get_asn()
 
 - `rtdata` returns an instance of `RegtestData` to a test for use.
 
-- `rtdata_module` returns an instance of `RegtestData` to another fixture that can be scoped at function or module level, and then that fixture in turn runs a pipeline or step, and then those results get supplied to individual tests that can test the results of the pipeline or step in various ways.
+- `rtdata_module` returns an instance of `RegtestData` that is module-scoped.  Fixtures can mutate it in the module, but only one instance of it exists for all the tests in the module.
 
 #### JSON breadcrumbs get left behind on failure
-- As in our current system, if a test fails, a JSON specfile gets left behind, and Jenkins slurps these up and uploads the failed outputs to Artifactory
-- Additionally, a JSON specfile that allows OKification gets left behind.  We will have to write a small script to utilize these to allow okifying.
+- If a tests fails, a `_results.json` JSON specfile gets left behind for each test, which Jenkins uses to upload the test outputs to Artifactory.
+- Additionally, a JSON specfile that allows OKification and an ASDF file serializingthe test's `RegtestData` instance get left behind and uploaded to Artifactory in our Jenkins builds.  The `okify_regtest` script uses these to interactively OKify tests.
 
 #### An example test using the `rtdata` fixture:
 
@@ -37,7 +37,7 @@ from jwst.pipeline.collect_pipeline_cfgs import collect_pipeline_cfgs
 from jwst.stpipe import Step
 
 @pytest.mark.bigdata
-def test_miri_image2_cal(_jail, rtdata, fitsdiff_default_kwargs):
+def test_miri_image2_cal(rtdata, fitsdiff_default_kwargs):
     rtdata.get_data("miri/image/jw00001001001_01101_00001_mirimage_rate.fits")
 
     collect_pipeline_cfgs("config")
