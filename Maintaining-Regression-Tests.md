@@ -76,7 +76,15 @@ If the OKify script above does not work for you, then you may have to use the fo
 
     https://jfrog.com/getcli/
 
-    Install it and do the initial setup.  Our artifactory server is https://bytesalad.stsci.edu/artifactory/ and it accepts your AD credentials. It will save these to a profile so you don't have to enter them every time you use it.  When you update your AD password, you will need to run **jfrog rt config** again, and just update the password, which it will cache (encrypted).
+    Install it and do the initial setup.  Our artifactory server is
+
+    https://bytesalad.stsci.edu/artifactory/
+
+    and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  When you update your AD password, you will need to run
+
+       $ jfrog rt config
+
+    again, and just update the password, which it will cache (encrypted).
 
 2) Find out what truth files need updating by looking at the test results.  So this failed result:
 
