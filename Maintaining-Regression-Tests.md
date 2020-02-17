@@ -76,7 +76,7 @@ If the OKify script above does not work for you, then you may have to use the fo
 
     https://jfrog.com/getcli/
 
-    Install it in `$HOME/bin`, making sure to `chmod x+u` on it and making sure `$HOME/bin` is in your `$PATH` in your `.bash_profile`.  The first time you run it it will ask for configuration.  Our artifactory server is
+    Install it in `$HOME/bin`, making sure to `chmod u+x` on it and making sure `$HOME/bin` is in your `$PATH` in your `.bash_profile`.  The first time you run it it will ask for configuration.  Our artifactory server is
 
     https://bytesalad.stsci.edu/artifactory/
 
