@@ -84,7 +84,7 @@ If the OKify script above does not work for you, then you may have to use the fo
 
        $ jfrog rt config
 
-    again, and just update the password, which it will cache (encrypted).
+    again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
 2) Find out what truth files need updating by looking at the test results.  So this failed result:
 
