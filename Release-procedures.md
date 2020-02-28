@@ -141,7 +141,7 @@ Fix the bug on "master" through a PR and get the hash of the commit. As an examp
 
 1. Start by creating a branch for the bug fix from the release branch.
 
-       git checkout -b 0.9.5_patch origin/0.9.4x
+       git checkout -b 0.9.5_patch origin/0.9.x
 
 2. Cherry pick all commits that need to be included in the patch release.
 
@@ -170,26 +170,28 @@ This tells git to use the first parent.
 
 Use `git show` to verify what changes are going in the branch.
 
-After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.4x branch. Then make a PR and merge 0.9.4x into "stable" and tag stable with the new tag - "0.9.5"
+After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.x branch. Then make a PR and merge 0.9.x into "stable" and tag stable with the new tag - "0.9.5"
 
-## Releasing JWST on PyPi (when the time comes)
+## Releasing JWST on PyPi (when the time comes) ##
 
 To release a package on PyPi:
 
-1. Checkout the release using the release tag and clean the directory
+1. Checkout the release using the release tag, clean the directory, make sure umask and permissions are set correctly:
 
 ```
 git checkout 0.9.4
-git clean -fxd
+git clean -xdf
+umask 0022
+chmod -R a+Xr .
 ```
 
-Create the package
+Create the package wheel
 
 ```
-python setup.py sdist --format=gztar
+python -m pep517.build --binary .
 ```
 
-Use twine to upload to PyPi
+Use twine to upload to PyPi (make sure credentials are correct)
 
 ```
 twine upload dist/*
