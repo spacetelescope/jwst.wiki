@@ -59,16 +59,32 @@ or
        git tag -a "0.9.4" -m "tagging release 0.9.4"
        git push origin 0.9.4
 
-7. Send email to Matt Rendina to notify him the release is ready for delivery to DMS.  Attach to the email the 4 build artifacts from the regression test run that passed.  These can be found on artifactory here
+7. If the 4 build artifacts from the regression test run that passed are here
 
        https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
+
+   then one can do the delivery by running this Jenkins JWSTDP release job
+
+       https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build?delay=0sec
+
+   Just put the tag in the top box and hit the BUILD button.  If there are any problems, contact Matt Rendina.
 
    If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
 
        jwcalibdev:/data1/jenkins/workspace/RT/JWST/clone/*stable*.txt
        boyle:/users/iraf/build/boyle/workspace/RT/JWST/clone/*stable*.txt
 
-8. Once the email is received from Matt announcing the release, update the README to the new release date.
+   And push these up to Artifactory at
+
+       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/
+
+   And then run the Jenkins JWSTDP release job as above.
+
+   The release job will edit the requirements files so that `jwst` will have the specified tag (instead of the git hash from the regression tests run), and it will populate the new release at
+
+       https://github.com/astroconda/astroconda-releases/tree/master/jwstdp
+
+8. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
 
 9. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
@@ -97,12 +113,11 @@ or
 
        git checkout master
 
-3. Tag **master** for further development. The suggested tag is the next version, followed by **a**. The tag name should be chosen in such a way that conda would resolve it as the latest tag. 
-This allows the nightly build scripts to pick up the latest version from **master**.
+3. Tag **master** for further development. The suggested tag is the next version, followed by `.dev`.
 
        git checkout master
-       git tag -a "0.10.0a" -m "tagging for further development"
-       git push origin 0.10.0a
+       git tag -a "0.9.5.dev" -m "tagging for further development"
+       git push origin 0.9.5.dev
 
 
 ### Update artifactory regression test data ###
