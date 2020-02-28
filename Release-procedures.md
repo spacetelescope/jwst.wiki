@@ -59,7 +59,7 @@ or
        git tag -a "0.9.4" -m "tagging release 0.9.4"
        git push origin 0.9.4
 
-7. If the 4 build artifacts from the regression test run that passed are here
+7. If the build artifacts from the passing regression tests have been produced here
 
        https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
 
