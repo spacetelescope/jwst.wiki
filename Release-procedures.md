@@ -42,9 +42,9 @@ or
 
 3. Once the date change PR above is merged into `master`, make a branch for the release. Name the branch **0.9.4x**. Always use a letter at the end of the branch name so that the version number (0.9.4) can be used later as a tag.
 
-       git checkout -b 0.9.4x origin/master
+       git checkout -b 0.9.x origin/master
 
-4. Push the **0.9.4x** branch to **spacetelescope**
+4. Push the **0.9.x** branch to **spacetelescope**
 
        git push origin
 
