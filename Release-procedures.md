@@ -185,10 +185,10 @@ umask 0022
 chmod -R a+Xr .
 ```
 
-Create the package wheel
+Create the package sdist and wheel
 
 ```
-python -m pep517.build --binary .
+python -m pep517.build .
 ```
 
 Use twine to upload to PyPi (make sure credentials are correct)
