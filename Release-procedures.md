@@ -67,7 +67,7 @@ or
 
        https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build?delay=0sec
 
-   Just put the tag in the top box and hit the BUILD button.  If there are any problems, contact Matt Rendina.
+   Just put the tag in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
 
    If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
 
@@ -83,6 +83,8 @@ or
    The release job will edit the requirements files so that `jwst` will have the specified tag (instead of the git hash from the regression tests run), and it will populate the new release at
 
        https://github.com/astroconda/astroconda-releases/tree/master/jwstdp
+
+   And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
 8. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
 
