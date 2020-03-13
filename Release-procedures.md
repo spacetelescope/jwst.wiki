@@ -172,6 +172,13 @@ Use `git show` to verify what changes are going in the branch.
 
 After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.x branch. Then make a PR and merge 0.9.x into "stable" and tag stable with the new tag - "0.9.5"
 
+## CRDS-related Updates ##
+
+CRDS maintains a reference file, CALVER, and metadata that are tied to JWST software releases. Review the two substeps that are part of the [CRDS S/W Release Process](https://innerspace.stsci.edu/pages/viewpage.action?pageId=186183604). If either require updates due to a JWST release, file a CCD issue to update CRDS as needed.  The two subseps are:
+
+- [Update SYSTEM CALVER reference file / AUI web service](https://innerspace.stsci.edu/pages/viewpage.action?pageId=155585055)
+- [Update SYSTEM CRDSCFG CRDS repro metadata](https://innerspace.stsci.edu/display/CRDS/Updating+the+SYSTEM+CRDSCFG+repro+metadata)
+
 ## Releasing JWST on PyPi (when the time comes) ##
 
 To release a package on PyPi:
