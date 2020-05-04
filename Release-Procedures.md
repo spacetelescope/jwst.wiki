@@ -1,28 +1,24 @@
-## Releasing JWST to DMS (no public releases yet) ## 
+## Releasing JWST to DMS ## 
 
-_(These instructions will have to be updated when we start releasing the software publicly.)_
+_(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
 
-Releases are prepared on release branches. When done the branch is merged with the **stable** branch via a Pull Request (PR) and a merge commit.
+The example below creates a hypothetical release version `0.16.0`.
 
-The example below creates a hypothetical release version _0.9.4_.
+It assumes you have a local clone of your fork of `https://github.com/spacetelescope/jwst` and that the `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
-Clone the main jwst (this) repository.
-
-    git clone git@github.com:spacetelescope/jwst.git
-
-or
-
-    git clone https://github.com/spacetelescope/jwst
+```
+$ git remote -v
+origin	        https://github.com/jdavies-st/jwst.git (fetch)
+origin	        https://github.com/jdavies-st/jwst.git (push)
+upstream	https://github.com/spacetelescope/jwst.git (fetch)
+upstream	https://github.com/spacetelescope/jwst.git (push)
+```
 
 ### Prepare the release branch ### 
 
-1. Make sure you are on the **master** branch.
+1. Make sure you are on the `master` branch and that is is up-to-date with `upstream/master`.
 
-       $ git remote -v
-       origin	git@github.com:spacetelescope/jwst.git (fetch)
-       origin	git@github.com:spacetelescope/jwst.git (push)
-
-       $ git status # should show you are on master.
+       $ git status
        On branch master
        Your branch is up-to-date with 'origin/master'.
        nothing to commit, working tree clean
@@ -31,16 +27,18 @@ or
 
        $ git diff
        diff --git a/CHANGES.rst b/CHANGES.rst
-       index e8771c7b..b7c5de99 100644
+       index b587e63e..562b7e78 100644
        --- a/CHANGES.rst
        +++ b/CHANGES.rst
-       @@ -1,4 +1,4 @@
-       -0.9.4 (2019-11-11)
-       +0.9.4 (Unreleased)
-        ===================
+       @@ -1,5 +1,5 @@
+       -0.15.2 (unreleased)
+       -==================
+       +0.16.0 (2020-05-04)
+       +===================
 
+   Create a PR against `upstream/master` and merge it.
 
-3. Once the date change PR above is merged into `master`, make a branch for the release. Name the branch **0.9.4x**. Always use a letter at the end of the branch name so that the version number (0.9.4) can be used later as a tag.
+3. make a branch for the release. Name the branch **0.9.4x**. Always use a letter at the end of the branch name so that the version number (0.9.4) can be used later as a tag.
 
        git checkout -b 0.9.x origin/master
 
