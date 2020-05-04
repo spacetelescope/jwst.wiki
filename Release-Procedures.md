@@ -174,12 +174,16 @@ $ git push upstream stable --force
 
        git checkout master
 
-3. Tag **master** for further development. The suggested tag is the next version, followed by `.dev`.
+## Tag master for further development (if necessary)
 
-       git checkout master
-       git tag -a "0.9.5.dev" -m "tagging for further development"
-       git push origin 0.9.5.dev
+If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.
 
+```
+$ git fetch upstream
+$ git checkout upstream/master
+$ git tag -a a.b.d-dev -m "Tagging a.b.d-dev"
+$ git push upstream a.b.d-dev
+```
 
 ## Update artifactory regression test data
 
