@@ -2,8 +2,6 @@
 
 _(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
 
-The example below creates release version `0.16.0`.
-
 It assumes you have a local clone of your fork of `https://github.com/spacetelescope/jwst` and that the `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
 ```
@@ -23,28 +21,21 @@ upstream	https://github.com/spacetelescope/jwst.git (push)
        Your branch is up-to-date with 'origin/master'.
        nothing to commit, working tree clean
 
-2. Edit `CHANGES.rst` to include the release date and add as a commit via PR.  The diff should look something like
+2. Edit `CHANGES.rst` to change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.  Create a PR against `upstream/master` and merge it.
 
-       $ git diff
-       diff --git a/CHANGES.rst b/CHANGES.rst
-       index b587e63e..562b7e78 100644
-       --- a/CHANGES.rst
-       +++ b/CHANGES.rst
-       @@ -1,5 +1,5 @@
-       -0.15.2 (unreleased)
-       -==================
-       +0.16.0 (2020-05-04)
-       +===================
+3. Update your pointer to `upstream/master`
 
-   Create a PR against `upstream/master` and merge it.
+       $ git fetch upstream
 
 ## Prepare the release branch ##
 
 If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above.
 
+### Major or minor version release ###
+
 1. Make a branch for the release. Name the branch `0.16.x`. Always use a letter at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
 
-       git checkout -b 0.16.x upstream/master
+       $ git checkout -b 0.16.x upstream/master
 
 2. Push the `0.16.x` branch to `spacetelescope`.
 
