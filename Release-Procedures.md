@@ -34,7 +34,7 @@ If you're making a major or minor version release, then the release branch will 
 
        $ git log
 
-3. Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `0.15.0`, name the branch `0.`5.x`.
+3. Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `0.16.0`, name the branch `0.16.x`.
 
        $ git checkout -b a.b.x upstream/master
 
@@ -46,9 +46,9 @@ If you're making a major or minor version release, then the release branch will 
 
 ### Patch release
 
-In the case of a patch release, the release branch will already exist.
+In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
 
-1. Checkout and freshen release branch (this assumes that your local branch is already tracking upstream/a.b.x):
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
 
        $ git checkout a.b.x
        $ git pull
@@ -63,19 +63,15 @@ In the case of a patch release, the release branch will already exist.
 
 Travis should notice the updated branch and run the tests. Wait until the build passes before proceeding.
 
+#### Cherry-picking tips
 
-A bug needs to be fixed in 0.9.4. It is also present on master. i.e. in the future 0.10.0. 
+A bug needs to be fixed in 0.16.0. It is also present on master.
 
-Fix the bug on "master" through a PR and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
+Fix the bug on `master` through a PR.  Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
 
-1. Start by creating a branch for the bug fix from the release branch.
+Cherry pick all commits that need to be included in the patch release.
 
-       git checkout -b 0.9.5_patch origin/0.9.x
-
-2. Cherry pick all commits that need to be included in the patch release.
-
-       git cherry-pick -x f41120e
-
+    $ git cherry-pick -x f41120e
 
 If there are conflicts resolve them before you continue with other commits. In general start with the oldest commit so that conflicts are minimized.
 
@@ -85,9 +81,7 @@ Sometimes a commit is a merge commit with more than one parent. The above comman
 error: Commit f41120e is a merge but no -m option was given.
 fatal: cherry-pick failed
 ```
-This discussion is helpful:
-
-https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches
+This [discussion](https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches) is helpful:
 
 In this case look at the parents and choose which one is the ancestor. The command then is
 
@@ -98,8 +92,6 @@ git cherry-pick -x -m 1 f41120e
 This tells git to use the first parent.
 
 Use `git show` to verify what changes are going in the branch.
-
-After all commits are cherry-picked on the patch branch follow the usual procedure to merge the 0.9.5_patch branch into the release 0.9.x branch. Then make a PR and merge 0.9.x into "stable" and tag stable with the new tag - "0.9.5"
 
 
 ## Create the release tag
