@@ -2,7 +2,7 @@
 
 _(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
 
-The example below creates a hypothetical release version `0.16.0`.
+The example below creates release version `0.16.0`.
 
 It assumes you have a local clone of your fork of `https://github.com/spacetelescope/jwst` and that the `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
@@ -40,26 +40,28 @@ upstream	https://github.com/spacetelescope/jwst.git (push)
 
 ## Prepare the release branch ##
 
-3. Make a branch for the release. Name the branch `0.16.x`. Always use a letter at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above.
+
+1. Make a branch for the release. Name the branch `0.16.x`. Always use a letter at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
 
        git checkout -b 0.16.x upstream/master
 
-4. Push the `0.16.x` branch to `spacetelescope`.
+2. Push the `0.16.x` branch to `spacetelescope`.
 
        git push upstream
 
    and create a PR to the **stable** branch. _Note, that **origin** above refers to the **spacetelescope** repository._
 
-5. After CI checks pass, merge-commit the PR into **stable**. 
+3. After CI checks pass, merge-commit the PR into **stable**. 
 
-6. Checkout and update the **stable** branch and tag it with the new release.
+4. Checkout and update the **stable** branch and tag it with the new release.
 
        git checkout stable
        git pull origin stable
        git tag -a "0.9.4" -m "tagging release 0.9.4"
        git push origin 0.9.4
 
-7. If the build artifacts from the passing regression tests have been produced here
+5. If the build artifacts from the passing regression tests have been produced here
 
        https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
 
@@ -86,9 +88,9 @@ upstream	https://github.com/spacetelescope/jwst.git (push)
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
-8. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
+6. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
 
-9. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
+7. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
 
 ### Prepare master for further development ### 
