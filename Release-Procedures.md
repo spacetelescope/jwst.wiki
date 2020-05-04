@@ -14,18 +14,11 @@ upstream	https://github.com/spacetelescope/jwst.git (push)
 
 ## Prepare `master` branch for release ##
 
-1. Make sure you are on the `master` branch and that is is up-to-date with `upstream/master`.
+These steps should be undertaken on the master branch:
 
-       $ git status
-       On branch master
-       Your branch is up-to-date with 'origin/master'.
-       nothing to commit, working tree clean
+1. Update `CHANGES.rst` to have the correct release version and date.  Change "unreleased" next to the intended release to the current date in YYYY-MM-DD format.
 
-2. Edit `CHANGES.rst` to change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.  Create a PR against `upstream/master` and merge it.
-
-3. Update your pointer to `upstream/master`
-
-       $ git fetch upstream
+2. Create a PR against `upstream/master` and merge it.
 
 ## Prepare the release branch ##
 
@@ -33,26 +26,38 @@ If you're making a major or minor version release, then the release branch will 
 
 ### Major or minor version release ###
 
-1. Make a branch for the release. Name the branch `0.16.x`. Always use a letter at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
+1. Update pointer to `master` and verify that the last commit in the log is as expected.
 
-       $ git checkout -b 0.16.x upstream/master
+       $ git fetch upstream
+       $ git checkout master
+       $ git pull upstream master
+       $ git log
 
-2. Push the `0.16.x` branch to `spacetelescope`.
+2. Make a branch for the release. Name the branch `0.16.x`. Use the letter `x` at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
 
-       git push upstream
+       $ git checkout -b a.b.x upstream/master
 
-   and create a PR to the **stable** branch. _Note, that **origin** above refers to the **spacetelescope** repository._
+3. Push the branch to the upstream remote.
 
-3. After CI checks pass, merge-commit the PR into **stable**. 
+       $ git push -u upstream HEAD
 
-4. Checkout and update the **stable** branch and tag it with the new release.
+4. Travis should notice the new branch and run the tests [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
+
+
+### Update `stable` branch ###
+
+1. After CI checks pass, merge-commit the PR into **stable**. 
+
+2. Checkout and update the **stable** branch and tag it with the new release.
 
        git checkout stable
        git pull origin stable
        git tag -a "0.9.4" -m "tagging release 0.9.4"
        git push origin 0.9.4
 
-5. If the build artifacts from the passing regression tests have been produced here
+### Make the official release to DMS ###
+
+1. If the build artifacts from the passing regression tests have been produced here
 
        https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
 
@@ -79,9 +84,9 @@ If you're making a major or minor version release, then the release branch will 
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
-6. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
+2. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
 
-7. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
+3. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
 
 ### Prepare master for further development ### 
@@ -123,7 +128,9 @@ Copy the _passing_ test input and truth data from
 
 to a new directory named the same as the release tag under `jwst-pipeline` repo
 
-     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/0.9.4
+     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/0.16.0
+
+
 
 
 ### Bug-fix (patch) release ###
