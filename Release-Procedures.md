@@ -1,11 +1,11 @@
 _(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
 
-We assume you have a local clone of your fork of `https://github.com/spacetelescope/jwst` and that `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
+We assume you have a local clone of your fork of https://github.com/spacetelescope/jwst and that `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
 ```
 $ git remote -v
-origin	        https://github.com/jdavies-st/jwst.git (fetch)
-origin	        https://github.com/jdavies-st/jwst.git (push)
+origin	https://github.com/jdavies-st/jwst.git (fetch)
+origin	https://github.com/jdavies-st/jwst.git (push)
 upstream	https://github.com/spacetelescope/jwst.git (fetch)
 upstream	https://github.com/spacetelescope/jwst.git (push)
 ```
