@@ -180,8 +180,9 @@ to a new directory named the same as the release tag under `jwst-pipeline` repo
 
      https://bytesalad.stsci.edu/artifactory/jwst-pipeline/0.16.0
 
+[[images/bytesalad_copy_dev.png]]
 
-
+[[images/bytesalad_copy_dev2.png]]
 
 ## CRDS-related Updates ##
 
