@@ -10,7 +10,7 @@ upstream	https://github.com/spacetelescope/jwst.git (fetch)
 upstream	https://github.com/spacetelescope/jwst.git (push)
 ```
 
-## Prepare `master` branch for release
+## Prepare master branch for release
 
 These steps should be undertaken on the master branch:
 
@@ -24,18 +24,21 @@ If you're making a major or minor version release, then the release branch will 
 
 ### Major or minor version release
 
-1. Update pointer to `master` and verify that the last commit in the log is as expected.
+1. Update pointer to `master`:
 
        $ git fetch upstream
        $ git checkout master
        $ git pull upstream master
+
+2. Verify that the last commit in the log is as expected:
+
        $ git log
 
-2. Make a branch for the release. Name the branch `0.16.x`. Use the letter `x` at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
+3. Create a new release branch. The name of the release branch should share the major and minor version of your release version, but the patch version should be x. For example, when releasing `0.15.0`, name the branch `0.`5.x`.
 
        $ git checkout -b a.b.x upstream/master
 
-3. Push the branch to the upstream remote.
+4. Push the branch to the upstream remote.
 
        $ git push -u upstream HEAD
 
@@ -44,6 +47,22 @@ If you're making a major or minor version release, then the release branch will 
 ### Patch release
 
 In the case of a patch release, the release branch will already exist.
+
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking upstream/a.b.x):
+
+       $ git checkout a.b.x
+       $ git pull
+
+2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
+
+       $ git cherry-pick ...
+
+3. Push updates to the upstream remote:
+
+       $ git push upstream HEAD
+
+Travis should notice the updated branch and run the tests. Wait until the build passes before proceeding.
+
 
 A bug needs to be fixed in 0.9.4. It is also present on master. i.e. in the future 0.10.0. 
 
