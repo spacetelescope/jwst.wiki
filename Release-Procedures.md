@@ -1,4 +1,4 @@
-## Releasing JWST to DMS ## 
+# Releasing JWST to DMS #
 
 _(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
 
@@ -14,7 +14,7 @@ upstream	https://github.com/spacetelescope/jwst.git (fetch)
 upstream	https://github.com/spacetelescope/jwst.git (push)
 ```
 
-### Prepare the release branch ### 
+## Prepare `master` branch for release ##
 
 1. Make sure you are on the `master` branch and that is is up-to-date with `upstream/master`.
 
@@ -38,13 +38,15 @@ upstream	https://github.com/spacetelescope/jwst.git (push)
 
    Create a PR against `upstream/master` and merge it.
 
-3. make a branch for the release. Name the branch **0.9.4x**. Always use a letter at the end of the branch name so that the version number (0.9.4) can be used later as a tag.
+## Prepare the release branch ##
 
-       git checkout -b 0.9.x origin/master
+3. Make a branch for the release. Name the branch `0.16.x`. Always use a letter at the end of the branch name so that the version number (0.16.0) can be used later as a tag.  Otherwise they will conflict.
 
-4. Push the **0.9.x** branch to **spacetelescope**
+       git checkout -b 0.16.x upstream/master
 
-       git push origin
+4. Push the `0.16.x` branch to `spacetelescope`.
+
+       git push upstream
 
    and create a PR to the **stable** branch. _Note, that **origin** above refers to the **spacetelescope** repository._
 
