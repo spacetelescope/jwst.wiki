@@ -208,29 +208,24 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
 
-```
-git checkout 0.16.0
-git clean -xdf
-umask 0022
-chmod -R a+Xr .
-```
+       $ git checkout 0.16.0
+       $ git clean -xdf
+       $ umask 0022
+       $ chmod -R a+Xr .
 
 2. Create the package sdist and wheel
 
-```
-python -m pep517.build .
-```
+       $ python -m pep517.build .
 
 3. Upload the package to PyPi's test server:
-```
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-```
 
-4. Use twine to upload to PyPi (make sure credentials are correct)
+       $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 
-```
-twine upload dist/*
-```
+4. Check that it look good on the test server.  And try installing it and run the tests.
+
+5. Use twine to upload to PyPi (make sure credentials are correct)
+
+       $ twine upload dist/*
 
 
 Both `pypi` and `test.pypi` require a maintainer account.
