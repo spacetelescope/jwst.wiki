@@ -65,6 +65,7 @@ Travis should notice the updated branch and run the tests. Wait until the build 
 
 #### Cherry-picking tips
 
+
 A bug needs to be fixed in 0.16.0. It is also present on master.
 
 Fix the bug on `master` through a PR.  Merge it and get the hash of the commit. As an example, let's say the commit hash is `f41120e`.
@@ -92,7 +93,6 @@ git cherry-pick -x -m 1 f41120e
 This tells git to use the first parent.
 
 Use `git show` to verify what changes are going in the branch.
-
 
 ## Create the release tag
 
@@ -124,9 +124,9 @@ $ git push upstream stable --force
 
    then one can do the delivery by running this Jenkins JWSTDP release job
 
-       https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build?delay=0sec
+       https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build
 
-   Just put the tag in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
+   Just put the tag `a.b.c` in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
 
    If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
 
@@ -145,34 +145,30 @@ $ git push upstream stable --force
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
-2. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo README.rst.
+2. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo `CHANGES.rst`.
 
 3. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
 
 ## Prepare master for further development
 
-1. Create a new branch for updating change log for the next release and push it to master.  The diff should look like this
+Create and merge a PR to `master` updating `CHANGES.md`, opening it up for new features and bugfixes.  The diff should look something like this
 
-       $ git diff
-       diff --git a/CHANGES.rst b/CHANGES.rst
-       index e8771c7b..d7fac87e 100644
-       --- a/CHANGES.rst
-       +++ b/CHANGES.rst
-       @@ -1,3 +1,8 @@
-       +0.9.5 (Unreleased)
-       +==================
-       +
-       +
-       +
-        0.9.4 (2019-11-11)
-        ==================
-
-   and make a PR.  Merge.
-
-2. Switch to the master branch
-
-       git checkout master
+```
+$ git diff
+diff --git a/CHANGES.md b/CHANGES.md
+index e8771c7b..d7fac87e 100644
+--- a/CHANGES.md
++++ b/CHANGES.md
+@@ -1,3 +1,8 @@
++0.16.1 (unreleased)
++===================
++
++
++
+0.16.0 (2020-05-04)
+===================
+```
 
 ## Tag master for further development (if necessary)
 
@@ -206,33 +202,35 @@ CRDS maintains a reference file, CALVER, and metadata that are tied to JWST soft
 - [Update SYSTEM CALVER reference file / AUI web service](https://innerspace.stsci.edu/pages/viewpage.action?pageId=155585055)
 - [Update SYSTEM CRDSCFG CRDS repro metadata](https://innerspace.stsci.edu/display/CRDS/Updating+the+SYSTEM+CRDSCFG+repro+metadata)
 
-## Releasing JWST on PyPi (when the time comes) ##
+## Publish to PyPi (when the time comes) ##
 
-To release a package on PyPi:
+Before proceeding, you will need to install `twine` and `pep517` packages via `pip install`.
 
-1. Checkout the release using the release tag, clean the directory, make sure umask and permissions are set correctly:
+1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
 
 ```
-git checkout 0.9.4
+git checkout 0.16.0
 git clean -xdf
 umask 0022
 chmod -R a+Xr .
 ```
 
-Create the package sdist and wheel
+2. Create the package sdist and wheel
 
 ```
 python -m pep517.build .
 ```
 
-Use twine to upload to PyPi (make sure credentials are correct)
+3. Upload the package to PyPi's test server:
+```
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+
+4. Use twine to upload to PyPi (make sure credentials are correct)
 
 ```
 twine upload dist/*
 ```
 
-**Note (optional)**: Before uploading to PyPi you may want to test the package by uploading to the testpypi server.
-```
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-```
+
 Both `pypi` and `test.pypi` require a maintainer account.
