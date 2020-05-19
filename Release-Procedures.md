@@ -16,7 +16,9 @@ These steps should be undertaken on the master branch:
 
 1. Update `CHANGES.rst` to have the correct release version and date.  Change "unreleased" next to the intended release to the current date in YYYY-MM-DD format.
 
-2. Create a PR against `upstream/master` and merge it.
+2. Update `README.md` to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT this release is being currently tested with.
+
+3. Create a PR against `upstream/master` and merge it.
 
 ## Prepare the release branch
 
