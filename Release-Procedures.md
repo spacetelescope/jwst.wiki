@@ -42,7 +42,7 @@ If you're making a major or minor version release, then the release branch will 
 
        $ git push -u upstream HEAD
 
-4. Travis should notice the new branch and run the tests [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
+Travis will see the new branch and run a buildon it which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
 ### Patch release
 
@@ -93,6 +93,8 @@ git cherry-pick -x -m 1 f41120e
 This tells git to use the first parent.
 
 Use `git show` to verify what changes are going in the branch.
+
+Travis will see the new branch and run a buildon it which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
 ## Create the release tag
 
