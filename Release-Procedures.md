@@ -44,7 +44,7 @@ If you're making a major or minor version release, then the release branch will 
 
        $ git push -u upstream HEAD
 
-Travis will see the new branch and run a buildon it which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
+Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
 ### Patch release
 
