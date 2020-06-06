@@ -63,7 +63,7 @@ In the case of a patch release, the release branch will already exist.  So if yo
 
        $ git push upstream HEAD
 
-Travis should notice the updated branch and run the tests. Wait until the build passes before proceeding.
+Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
 #### Cherry-picking tips
 
@@ -96,7 +96,7 @@ This tells git to use the first parent.
 
 Use `git show` to verify what changes are going in the branch.
 
-Travis will see the new branch and run a buildon it which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
+Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
 ## Create the release tag
 
