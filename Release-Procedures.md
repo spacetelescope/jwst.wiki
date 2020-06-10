@@ -112,7 +112,7 @@ At this point, you should have the release branch checked out and ready to tag.
 
 ## Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of `jwst`.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
 ```
 $ git checkout stable
