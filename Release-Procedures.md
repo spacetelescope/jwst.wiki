@@ -223,9 +223,15 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
 
        $ twine upload --repository testpypi dist/*
 
-4. Check that it look good on the test server.  Installing it in a virtual env and run the tests.
+4. Check that it look good on the test server.  Make sure it installs without errors in a new virtual env:
 
        $ pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple your-package
+
+5. Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package:
+
+       $ pushd /
+       $ pytest --pyargs jwst.datamodels
+       $ popd
 
 5. Use twine to upload to PyPi (make sure credentials are correct)
 
