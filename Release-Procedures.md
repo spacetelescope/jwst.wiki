@@ -1,5 +1,3 @@
-_(These instructions will have to be updated when we start releasing the software publicly to PyPi.)_
-
 We assume you have a local clone of your fork of https://github.com/spacetelescope/jwst and that `origin` points to your fork and `upstream` points the central repo.  I.e. the following (or ssh equivalents):
 
 ```
@@ -223,9 +221,11 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
 
 3. Upload the package to PyPi's test server:
 
-       $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+       $ twine upload --repository testpypi dist/*
 
-4. Check that it look good on the test server.  And try installing it and run the tests.
+4. Check that it look good on the test server.  Installing it in a virtual env and run the tests.
+
+       $ pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple your-package
 
 5. Use twine to upload to PyPi (make sure credentials are correct)
 
