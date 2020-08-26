@@ -104,7 +104,9 @@ At this point, you should have the release branch checked out and ready to tag.
 
        $ git tag -a a.b.c -m "Tagging a.b.c release"
 
-2. Push the new tag to the upstream remote:
+2. Go to the "Releasing to PyPi" section below and try pushing this tag to the test pypi server.  Make sure that this tag will upload correctly before pushing the tag to the upstream remote.
+
+3. Push the new tag to the upstream remote:
 
        $ git push upstream a.b.c
 
