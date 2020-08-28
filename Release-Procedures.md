@@ -96,7 +96,7 @@ Use `git show` to verify what changes are going in the branch.
 
 Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
-## Create the release tag
+## Create the release tag locally
 
 At this point, you should have the release branch checked out and ready to tag.
 
@@ -104,9 +104,40 @@ At this point, you should have the release branch checked out and ready to tag.
 
        $ git tag -a a.b.c -m "Tagging a.b.c release"
 
-2. Go to the "Releasing to PyPi" section below and try pushing this tag to the test pypi server.  Make sure that this tag will upload correctly before pushing the tag to the upstream remote.
+## Publish to test.pypi.org
 
-3. Push the new tag to the upstream remote:
+Before proceeding, you will need to install `twine` and `pep517` packages via `pip install`.
+
+1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
+
+       $ git checkout a.b.c
+       $ git clean -xdf
+       $ umask 0022
+       $ chmod -R a+Xr .
+
+2. Create the package sdist and wheel
+
+       $ python -m pep517.build .
+
+3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
+
+       $ twine upload --repository testpypi dist/*
+
+4. Check that it looks good on the test server.  Make sure it installs without errors in a new virtual env:
+
+       $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]
+
+5. Run the tests on the installed package.  Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.  Currently not all the tests pass, so at least check `jwst.datamodels`:
+
+       $ pushd /
+       $ pytest --pyargs jwst.datamodels
+       $ popd
+
+6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
+
+## Make the release tag public
+
+1. If publishing to the PyPi test server above worked well, push the new tag to the upstream remote:
 
        $ git push upstream a.b.c
 
@@ -122,13 +153,11 @@ $ git push upstream stable --force
 
 ## Make the official release to DMS
 
-1. If the build artifacts from the passing regression tests have been produced here
-
-       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt
-
-   then one can do the delivery by running this Jenkins JWSTDP release job
+1. Run the Jenkins JWSTDP release job
 
        https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build
+
+   This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt)
 
    Just put the tag `a.b.c` in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
 
@@ -191,52 +220,15 @@ Copy the _passing_ test input and truth data from
 
 to a new directory named the same as the release tag under `jwst-pipeline` repo
 
-     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/0.16.0
+     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/a.b.c
 
 [[images/bytesalad_copy_dev.png]]
 
 [[images/bytesalad_copy_dev2.png]]
 
-## CRDS-related Updates ##
+## CRDS-related Updates
 
 CRDS maintains a reference file, CALVER, and metadata that are tied to JWST software releases. Review the two substeps that are part of the [CRDS S/W Release Process](https://innerspace.stsci.edu/pages/viewpage.action?pageId=186183604). If either require updates due to a JWST release, file a CCD issue to update CRDS as needed.  The two subseps are:
 
 - [Update SYSTEM CALVER reference file / AUI web service](https://innerspace.stsci.edu/pages/viewpage.action?pageId=155585055)
 - [Update SYSTEM CRDSCFG CRDS repro metadata](https://innerspace.stsci.edu/display/CRDS/Updating+the+SYSTEM+CRDSCFG+repro+metadata)
-
-## Publish to PyPi (when the time comes) ##
-
-Before proceeding, you will need to install `twine` and `pep517` packages via `pip install`.
-
-1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
-
-       $ git checkout a.b.c
-       $ git clean -xdf
-       $ umask 0022
-       $ chmod -R a+Xr .
-
-2. Create the package sdist and wheel
-
-       $ python -m pep517.build .
-
-3. Upload the package to PyPi's test server:
-
-       $ twine upload --repository testpypi dist/*
-
-4. Check that it look good on the test server.  Make sure it installs without errors in a new virtual env:
-
-       $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]
-
-5. Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package:
-
-       $ pushd /
-       $ pytest --pyargs jwst.datamodels
-       $ pytest --pyargs jwst.assign_wcs
-       $ popd
-
-~~6. Use twine to upload to PyPi (make sure credentials are correct)~~ This will be handled by a Github action
-
-       $ twine upload dist/*
-
-
-Both `pypi` and `test.pypi` require a maintainer account.
