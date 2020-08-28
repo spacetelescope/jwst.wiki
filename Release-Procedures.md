@@ -233,9 +233,10 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
 
        $ pushd /
        $ pytest --pyargs jwst.datamodels
+       $ pytest --pyargs jwst.assign_wcs
        $ popd
 
-5. Use twine to upload to PyPi (make sure credentials are correct)
+~~6. Use twine to upload to PyPi (make sure credentials are correct)~~ This will be handled by a Github action
 
        $ twine upload dist/*
 
