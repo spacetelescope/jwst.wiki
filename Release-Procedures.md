@@ -149,9 +149,7 @@ $ git push upstream stable --force
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
-2. Once the email is received announcing the release and you've verified it exists in the above location, update the "Software to DMS version map" table in the repo `CHANGES.rst`.
-
-3. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
+2. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
 
 ## Prepare master for further development
