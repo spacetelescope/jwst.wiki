@@ -212,7 +212,7 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
 
-       $ git checkout 0.16.0
+       $ git checkout a.b.c
        $ git clean -xdf
        $ umask 0022
        $ chmod -R a+Xr .
