@@ -1,0 +1,31 @@
+# Abstract
+
+The Tute has a local Jenkins installation. For JWST, this system is used for regression testing of the JWST Python Package. The regressions are normally run nightly. The system is also available to the primary JWST Package maintainers to configure and run their own regressions. This page documents how to use the system.
+
+# Job Configuration
+
+How builds are configured to run is maintained through the Configure page, found in the left-hand navigation of the project page. Though there is much that can be configured, below are sections that should be set before running a regression.
+
+## Parameterization
+
+Under the **General** tab, ensure that **This project is parameterized** is checked. A button **ADD PARAMETER** is now available. Add the following parameters to the configuration.
+
+### OVERRIDE_REQUIREMENTS (required)
+* Type: Multi-line String Parameter
+* Name: OVERRIDE_REQUIREMENTS
+* Default Value: _leave blank_
+* Description
+  > Override predefined package requirements
+
+### ARTIFACTORY_ENV (optional)
+* Type: String Parameter
+* Name ARTIFACTORY_ENV
+* Default value: dev
+* Description:
+  > Artifactory jwst-pipeline/ARTIFACTORY_ENV specification.  On pytest, this is --env=ARTIFACTORY_ENV
+
+## Pipeline
+
+Under this section, there are two fields, **Repositories** and **Branches to build**, that should be modified to point the to repository of interest to build. Ideally these are clones of the JWST repository.
+
+If one finds the need to create their own Jenkins script, for customized build execution, one can specify a different Jenkins script to use instead of modifying the repository's standard one in the **Script Path** field.
