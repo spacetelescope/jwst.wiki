@@ -136,11 +136,14 @@ Before proceeding, you will need to `pip install twine pep517`.
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
 
-## Make the release tag public
+## Make the release official on Github and Pypi
 
-1. If publishing to the PyPi test server above worked well, push the new tag to the upstream remote:
+1. If publishing to the PyPi test server above worked well, push the new tag to the upstream remote on Github:
 
        $ git push upstream a.b.c
+
+2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y" and include the changelog.
+
 
 ## Maintain the stable branch (if necessary)
 
