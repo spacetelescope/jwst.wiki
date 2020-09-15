@@ -188,14 +188,14 @@ $ git push upstream stable --force
 
 ## Prepare master for further development
 
-Create and merge a PR to `master` updating `CHANGES.md`, opening it up for new features and bugfixes.  The diff should look something like this
+Create and merge a PR to `master` updating `CHANGES.rst`, opening it up for new features and bugfixes.  The diff should look something like this
 
 ```
 $ git diff
-diff --git a/CHANGES.md b/CHANGES.md
+diff --git a/CHANGES.rst b/CHANGES.rst
 index e8771c7b..d7fac87e 100644
---- a/CHANGES.md
-+++ b/CHANGES.md
+--- a/CHANGES.rst
++++ b/CHANGES.rst
 @@ -1,3 +1,8 @@
 +0.16.1 (unreleased)
 +===================
