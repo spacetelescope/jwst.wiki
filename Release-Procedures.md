@@ -115,7 +115,7 @@ Before proceeding, you will need to install `twine` and `pep517` packages via `p
        $ umask 0022
        $ chmod -R a+Xr .
 
-2. Create the package sdist and wheel
+2. Create the package sdist and wheel (`pip install pep517` first if not already done):
 
        $ python -m pep517.build .
 
