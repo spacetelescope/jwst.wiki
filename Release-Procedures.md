@@ -46,7 +46,7 @@ Travis should notice the updated branch and run the tests which you can check [h
 
 ### Patch release (including all of `master`)
 
-In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
+If your patch release will include everything on master, the procedure is very similar to a major/minor release, but the release branch will already exist. So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
 
 1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
 
