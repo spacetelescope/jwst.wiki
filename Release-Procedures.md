@@ -44,7 +44,27 @@ If you're making a major or minor version release, then the release branch will 
 
 Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
 
-### Patch release
+### Patch release (including all of `master`)
+
+In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
+
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking `upstream/a.b.x`):
+
+       $ git checkout a.b.x
+       $ git pull
+
+2. Pull all changes on `master` into the release branch:
+
+       $ git fetch upstream
+       $ git pull upstream master
+
+3. Push updates to the upstream remote:
+
+       $ git push upstream HEAD
+
+Travis should notice the updated branch and run the tests which you can check [here](https://travis-ci.org/github/spacetelescope/jwst/builds). Wait until the build passes before proceeding.
+
+### Patch release (requiring cherry-picking from `master`)
 
 In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
 
