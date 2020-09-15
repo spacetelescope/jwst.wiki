@@ -142,8 +142,9 @@ Before proceeding, you will need to `pip install twine pep517`.
 
        $ git push upstream a.b.c
 
-2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y" and include the changelog.
+2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y" and include the changelog.  When saved, this will kick off the Github action to deliver the package to Pypi officially.
 
+3. Check that it was delivered to Pypi (https://pypi.org/project/jwst/).
 
 ## Maintain the stable branch (if necessary)
 
