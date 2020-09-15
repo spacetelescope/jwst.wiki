@@ -100,9 +100,9 @@ Travis should notice the updated branch and run the tests which you can check [h
 
 At this point, you should have the release branch checked out and ready to tag.
 
-1. Create an annotated tag with a name that matches your intended release:
+1. Create an annotated tag with a name that matches your intended release and a useful message.  For our purposes, having the DMS Build number that this tag goes with is the current useful message:
 
-       $ git tag -a a.b.c -m "Tagging a.b.c release"
+       $ git tag -a a.b.c -m "JWST DMS Build x.y"
 
 ## Publish to test.pypi.org
 
