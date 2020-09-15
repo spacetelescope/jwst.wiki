@@ -115,8 +115,9 @@ Before proceeding, you will need to `pip install twine pep517`.
        $ umask 0022
        $ chmod -R a+Xr .
 
-2. Create the package sdist and wheel:
+2. Check the package setup and create the package sdist and wheel:
 
+       $ python -m pep517.check .
        $ python -m pep517.build .
 
 3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
