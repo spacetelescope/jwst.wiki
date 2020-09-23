@@ -26,7 +26,7 @@ Example Workflow
 ```
 git clone https://github.com/<your-user-name>/jwst.git
 cd jwst
-git remote add jwst https://github.com/spacetelescope/jwst.git
+git remote add upstream https://github.com/spacetelescope/jwst.git
 ```
 
 An Aside About GitHub Authentication
@@ -46,30 +46,30 @@ Back to the Workflow
 You should be able to look at all remotes now and see something like
 ```
 % git remote -v
-jwst   https://github.com/spacetelescope/jwst.git (fetch)
-jwst   https://github.com/spacetelescope/jwst.git (push)
+upstream   https://github.com/spacetelescope/jwst.git (fetch)
+upstream   https://github.com/spacetelescope/jwst.git (push)
 origin     https://github.com/<your-user-name>/jwst.git (fetch)
 origin     https://github.com/<your-user-name>/jwst.git (push)
 ```
 
 The above operations are normally performed once.
-Now start work on a new feature/change by making a separate branch which tracks ``jwst/master``.
+Now start work on a new feature/change by making a separate branch which tracks ``upstream/master``.
 
-First, always update the ``jwst/master`` branch to get the latest changes.
+First, always fetch the ``upstream`` branch to get the latest changes.
 ```
-git fetch jwst master
+git fetch upstream
 ```
 
-Make a new branch called ``feature1`` off ``jwst/master``.
+Make a new branch called ``feature1`` off ``upstream/master``.
 
 ```
-git checkout -b feature1 jwst/master
+git checkout -b feature1 upstream/master
 ```
 
 You will see a message like the following:
 
 ```
-Branch feature1 set to track jwst/master
+Branch feature1 set to track upstream/master
 ```
 
 Work on this branch until the new feature is ready.  Then commit the changes:
@@ -79,20 +79,20 @@ git add file_names_to_commmit
 git commit -m "Adding feature 1" file_names_to_commit
 ```
 
-It's not a bad idea to test that the changes actually work.  It's easiest to do this by installing the jwst package in ``develop`` mode:
+It's not a bad idea to test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test dependencies:
 
 ```
-python setup.py develop
+pip install -e .[test]
 ```
 
-Sometimes development of a new feature takes a while, and perhaps ``jwst/master`` has passed you by, or you need a bug fix in your feature branch that someone else committed to ``jwst/master``.  So to update your branch with the latest from ``jwst/master``:
+Sometimes development of a new feature takes a while, and perhaps ``upstream/master`` has passed you by, or you need a bug fix in your feature branch that someone else committed to ``upstream/master``.  So to update your branch with the latest from ``upstream``:
 
 ```
-git fetch jwst master
-git rebase jwst/master
+git fetch upstream
+git rebase upstream/master
 ```
 
-It is better to use ``rebase`` than ``merge`` as the commit log of ``jwst/master`` remains cleaner once your branch is merged back in.
+It is better to use ``rebase`` than ``merge`` as the commit log of ``upstream/master`` remains cleaner once your branch is merged back in.
 
 When all changes are made, push to your forked repository (note: you are pushing the new branch 
 to your own forked copy of the main repository):
@@ -107,7 +107,7 @@ Now go to your forked copy (``http://github.com/<your_github_username>/jwst.git`
 If it's a new branch you will see ``Compare and pull`` tab next to the branch name.
 
 You can look at the changes online.  If everything looks good, 
-create a PR against ``jwst/master`` by clicking on ``Create pull request`` button.
+create a PR against ``upstream/master`` by clicking on ``Create pull request`` button.
 This will take you to the main JWST repository on github.
 
 - Add relevant labels, milestones and link to issues (#issue number) and ask for a review.
