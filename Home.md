@@ -2,6 +2,14 @@ JWST Pipeline team pages!
 
 These pages contain information about contributing to and maintaining the JWST calibration software.
 
+***
+
+**Next release** - end of January, 2021
+
+Planned work: [[Build 7.7| https://github.com/spacetelescope/jwst/milestone/32]] 
+
+***
+
 ## Contributors
 * How to make a contribution
   * [[Workflow for contributors| https://github.com/spacetelescope/jwst/wiki/Workflow]]
