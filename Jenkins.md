@@ -24,6 +24,20 @@ Under the **General** tab, ensure that **This project is parameterized** is chec
 * Description:
   > Artifactory jwst-pipeline/ARTIFACTORY_ENV specification.  On pytest, this is --env=ARTIFACTORY_ENV
 
+### PYTEST_ARGS (optional)
+* Type: String Parameter
+* Name PYTEST_ARGS
+* Default value: _blank_
+* Description:
+  > Additional arguments to pass to the `pytest` command. Use to restrict test run to a set of files or other optional pytest arguments.
+
+### ENV_VARS (optional)
+* Type: String Parameter
+* Name ENV_VARS
+* Default value: _blank_
+* Description:
+  > Define environmental variables as VAR=VALUE. One per line.
+
 ## Pipeline
 
 Under this section, there are two fields, **Repositories** and **Branches to build**, that should be modified to point the to repository of interest to build. Ideally these are clones of the JWST repository.
