@@ -38,6 +38,14 @@ Under the **General** tab, ensure that **This project is parameterized** is chec
 * Description:
   > Define environmental variables as VAR=VALUE. One per line.
 
+#### Examples
+Use the JWST development CRDS server. The not-so-obvious setting here is that CRDS_PATH must point somewhere accessible to Jenkins. This example uses the pre-created folder on Jenkins server:
+
+```
+CRDS_PATH=/data1/crds_caches/crds_cache_dev
+CRDS_SERVER_URL=https://jwst-crds-dev.stsci.edu
+```
+
 ## Pipeline
 
 Under this section, there are two fields, **Repositories** and **Branches to build**, that should be modified to point the to repository of interest to build. Ideally these are clones of the JWST repository.
