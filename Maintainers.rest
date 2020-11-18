@@ -7,40 +7,40 @@ Step/package        Primary            Secondary
 =================   ================   ================
 ami                 @hbushouse         @dmggh        
 assign_mtwcs        @nden
-assign_wcs          @nden              
+assign_wcs          @nden              @mcara
 associations        @stscieisenhamer   @ddavis-stsci
-background          @hbushouse         
-barshadow           @stscirij
-combine_1d          @stscirij
+background          @hbushouse         @stscieisenhamer
+barshadow           @stscirij          @nden
+combine_1d          @stscirij          @hbushouse
 coron               @hbushouse         @mcara
-cube_build          @jemorrison        
-cube_skymatch
+cube_build          @jemorrison        @jdavies-st
+cube_skymatch       @mcara             @jemorrison
 dark_current        @hbushouse         @dmggh 
 datamodels          @jdavies-st        @eslavich
-dq_init             @stscirij          
-engblog             @stscieisenhamer         
-extract_1d                             @mcara
+dq_init             @stscirij          @phuwe
+engblog             @stscieisenhamer    
+extract_1d          @jemorrison        @mcara
 extract_2d          @nden              
 firstframe          @jemorrison        @hbushouse
 fits_generator      @stscirij          
-flatfield                              @dmggh
+flatfield           @jemorrison        @dmggh
 fringe              @jemorrison        @dmggh
 gain_scale          @hbushouse         @dmggh
 group_scale         @hbushouse         
-guider_cds                             @hbushouse
+guider_cds          @hbushouse
 imprint             @hbushouse         
-ipc                                    @stscirij
+ipc                 @stscirij
 jump                @hbushouse         @dmggh          
-lastframe           @jemorrison        @dmggh
+lastframe           @jemorrison        @hbushouse
 lib                 @stscieisenhamer   @nden
 linearity           @hbushouse         @stscirij
-master_background
+master_background   @hbushouse         @stscieisenhamer
 model_blender       @stsci-hack
 mrs_imatch          @mcara             @jemorrison
 msaflagopen         @stscirij          @nden
 outlier_detection   @stsci-hack        @jdavies-st
 pathloss            @stscirij          @nden
-persistence                            @stscirij
+persistence         @stscirij          @phuwe
 photom              @hbushouse         @dmggh
 pipeline            @stscieisenhamer   @hbushouse
 ramp_fitting                           @dmggh
@@ -54,12 +54,12 @@ source_catalog      @larrybradley      @jdavies-st
 set_bary_helio      @perrygreenfield   @stscieisenhamer
 set_tel_point       @perrygreenfield   @stscieisenhamer
 srctype             @hbushouse         @nden
-stpipe
+stpipe              
 straylight          @jemorrison        
 superbias           @hbushouse         @dmggh
-timeconversion         
+timeconversion      @stscieisenhamer
 transforms          @nden
-tso_photometry
+tso_photometry      @larrybradley
 tweakreg            @mcara             @larrybradley
 wavecorr            @nden
 wfs_combine         @dmggh             @nden
