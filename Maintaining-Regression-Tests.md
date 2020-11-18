@@ -2,9 +2,9 @@
 
 Lots of us are running regression tests from home right now.  Even on VPN, running the whole suite will need to download ~50GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
 
-Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  Download it via `curl -fL https://getcli.jfrog.io | sh` and make sure you've configured it to point to https://bytesalad.stsci.edu/artifactory.
+Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  Download it via `curl -fL https://getcli.jfrog.io | sh` and make sure you've configured it to point to https://bytesalad.stsci.edu/artifactory using `jfrog rt config` (see below).
 
-All interactions with bytesalad.stsci.edu need to be done on VPN.  It is only available on the internal network.
+All interactions with https://bytesalad.stsci.edu/artifactory need to be done on VPN.  It is only available on the internal network.
 
 If you want to store the test suite in `$HOME` for example, make a directory and then do the sync:
 
@@ -118,6 +118,13 @@ If the OKify script above does not work for you, then you may have to use the fo
     and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  When you update your AD password, you will need to run
 
        $ jfrog rt config
+       Artifactory server ID [https://bytesalad.stsci.edu/artifactory]: 
+       JFrog Artifactory URL [https://bytesalad.stsci.edu/artifactory/]: 
+       JFrog Distribution URL (Optional): 
+       Access token (Leave blank for username and password/API key): 
+       User [<YOUR_USERNAME>]: 
+       Password/API key: <YOUR_AD_PASSWORD>
+       [Info] Encrypting password...
 
     again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
