@@ -1,3 +1,38 @@
+### Regression Tests in the Time of Cholera
+
+Lots of us are running regression tests from home right now.  Even on VPN, running the whole suite will need to download ~50GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
+
+Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  Download it via `curl -fL https://getcli.jfrog.io | sh` and make sure you've configured it to point to https://bytesalad.stsci.edu/artifactory.
+
+All interactions with bytesalad.stsci.edu need to be done on VPN.  It is only available on the internal network.
+
+If you want to store the test suite in `$HOME` for example, make a directory and then do the sync:
+
+```
+$ mkdir ~/test_bigdata
+$ mkdir ~/test_bigdata/jwst-pipeline
+$ cd ~/test_bigdata/jwst-pipeline
+$ jfrog rt dl "jwst-pipeline/dev/*" ./
+```
+
+And that will keep your local cache updated with what is on bytesalad in much the same way as `rsync -av`.  The first time you do it you'll be downloading ~50GB of data, but every subsequent update will just get any diffs.
+
+Then add
+
+```
+export TEST_BIGDATA=$HOME/test_bigdata/
+```
+
+to your `.bash_profile` and you're good to go.  Just remember to do
+
+```
+cd ~/test_bigdata/jwst-pipeline
+jfrog rt dl "jwst-pipeline/dev/*" ./ --sync-deletes
+```
+
+at least once first, before you run the tests.
+
+
 ### Okify via interactive script
 
 This is how we are currently updating truth files on our regression tests.
