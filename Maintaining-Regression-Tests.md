@@ -1,3 +1,27 @@
+### Download and configure jfrog
+
+1) You need JFROG CLI to talk to Artifactory.  Get it here:
+
+    https://jfrog.com/getcli/
+
+    Install it in `$HOME/bin`, making sure to `chmod u+x` on it and making sure `$HOME/bin` is in your `$PATH` in your `.bash_profile`.  The first time you run it it will ask for configuration.  Our artifactory server is
+
+    https://bytesalad.stsci.edu/artifactory/
+
+    and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
+
+       $ jfrog rt config
+       Artifactory server ID [https://bytesalad.stsci.edu/artifactory]: 
+       JFrog Artifactory URL [https://bytesalad.stsci.edu/artifactory/]: 
+       JFrog Distribution URL (Optional): 
+       Access token (Leave blank for username and password/API key): 
+       User [<YOUR_USERNAME>]: 
+       Password/API key: <YOUR_AD_PASSWORD>
+       [Info] Encrypting password...
+
+    When you update your AD password, you will need to run `jfrog rt config` again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
+
+
 ### Regression Tests in the Time of Cholera
 
 Lots of us are running regression tests from home right now.  Even on VPN, running the whole suite will need to download ~50GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
@@ -107,26 +131,7 @@ Choosing 'o' will cause the script to overwrite the artifactory truth file with 
 
 If the OKify script above does not work for you, then you may have to use the following method.
 
-1) You need JFROG CLI to talk to Artifactory.  Get it here via cURL:
-
-    https://jfrog.com/getcli/
-
-    Install it in `$HOME/bin`, making sure to `chmod u+x` on it and making sure `$HOME/bin` is in your `$PATH` in your `.bash_profile`.  The first time you run it it will ask for configuration.  Our artifactory server is
-
-    https://bytesalad.stsci.edu/artifactory/
-
-    and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  When you update your AD password, you will need to run
-
-       $ jfrog rt config
-       Artifactory server ID [https://bytesalad.stsci.edu/artifactory]: 
-       JFrog Artifactory URL [https://bytesalad.stsci.edu/artifactory/]: 
-       JFrog Distribution URL (Optional): 
-       Access token (Leave blank for username and password/API key): 
-       User [<YOUR_USERNAME>]: 
-       Password/API key: <YOUR_AD_PASSWORD>
-       [Info] Encrypting password...
-
-    again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
+1) You need JFROG CLI to talk to Artifactory.  See above.
 
 2) Find out what truth files need updating by looking at the test results.  So this failed result:
 
