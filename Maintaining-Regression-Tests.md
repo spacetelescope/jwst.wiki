@@ -4,6 +4,10 @@
 
     https://jfrog.com/getcli/
 
+    Download it via
+
+        curl -fL https://getcli.jfrog.io | sh
+
     Install it in `$HOME/bin`, making sure to `chmod u+x` on it and making sure `$HOME/bin` is in your `$PATH` in your `.bash_profile`.  The first time you run it it will ask for configuration.  Our artifactory server is
 
     https://bytesalad.stsci.edu/artifactory/
@@ -26,7 +30,7 @@
 
 Lots of us are running regression tests from home right now.  Even on VPN, running the whole suite will need to download ~50GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
 
-Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  Download it via `curl -fL https://getcli.jfrog.io | sh` and make sure you've configured it to point to https://bytesalad.stsci.edu/artifactory using `jfrog rt config` (see below).
+Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  See above.
 
 All interactions with https://bytesalad.stsci.edu/artifactory need to be done on VPN.  It is only available on the internal network.
 
