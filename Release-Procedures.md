@@ -20,7 +20,7 @@ These steps should be undertaken on the master branch:
 
 ## Prepare the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist. Select one of the next two sections accordingly. The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above.
+If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist and patch may include everything on `master` or need cherry-picking. Select one of the next 3 sections accordingly. The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above.
 
 ### Major or minor version release
 
