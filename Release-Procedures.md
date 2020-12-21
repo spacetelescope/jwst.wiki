@@ -237,13 +237,13 @@ $ git push upstream a.b.d.dev
 
 ## Update artifactory regression test data
 
-Copy the _passing_ test input and truth data from
+Go to the [Artifactory web interface](https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline) and copy the _passing_ test input and truth data from
 
-     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/dev
+     jwst-pipeline/dev
 
-to a new directory named the same as the release tag under `jwst-pipeline` repo
+to a new directory named the same as the release tag
 
-     https://bytesalad.stsci.edu/artifactory/jwst-pipeline/a.b.c
+     jwst-pipeline/a.b.c
 
 [[images/bytesalad_copy_dev.png]]
 
