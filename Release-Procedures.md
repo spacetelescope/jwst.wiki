@@ -151,7 +151,7 @@ Before proceeding, you will need to `pip install twine pep517`.
 5. Run the tests on the installed package.  Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.  Currently not all the tests pass, so at least check `jwst.datamodels`:
 
        $ pushd /
-       $ pytest --pyargs jwst.datamodels
+       $ pytest --pyargs jwst
        $ popd
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
