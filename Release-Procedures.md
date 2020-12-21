@@ -178,9 +178,7 @@ $ git push upstream stable --force
 
 ## Make the official release to DMS
 
-1. Run the Jenkins JWSTDP release job
-
-       https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build
+1. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build)
 
    This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt)
 
