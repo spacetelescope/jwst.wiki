@@ -196,9 +196,7 @@ $ git push upstream stable --force
 
    And then run the Jenkins JWSTDP release job as above.
 
-   The release job will edit the requirements files so that `jwst` will have the specified tag (instead of the git hash from the regression tests run), and it will populate the new release at
-
-       https://github.com/astroconda/astroconda-releases/tree/master/jwstdp
+   The release job will edit the requirements files so that `jwst` will have the specified tag (instead of the git hash from the regression tests run), and it will populate the [new release here](https://github.com/astroconda/astroconda-releases/tree/master/jwstdp).
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
