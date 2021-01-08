@@ -142,6 +142,7 @@ Before proceeding, you will need to `pip install twine pep517`.
 
 3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
 
+       $ twine check --strict dist/*
        $ twine upload --repository testpypi dist/*
 
 4. Check that it looks good on the test server.  Make sure it installs without errors in a new virtual env:
