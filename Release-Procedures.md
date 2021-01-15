@@ -163,7 +163,7 @@ Before proceeding, you will need to `pip install twine pep517`.
 
        $ git push upstream a.b.c
 
-2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y" and include the changelog.  When saved, this will kick off the Github action to deliver the package to Pypi officially.
+2. Go to https://github.com/spacetelescope/jwst/releases and draft a new release with the existing `a.b.c` tag used above.  Use a release title "JWST Build x.y rcN" where N is the current release candidate for DMS, and include the changelog.  We can always remove the "rcN" part from the title later if, say, rc3 turns out to be the final release.  When saved, this will kick off the Github action to deliver the package to Pypi officially.
 
 3. Check that it was delivered to Pypi (https://pypi.org/project/jwst/).
 
