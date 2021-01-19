@@ -22,7 +22,7 @@ These steps should be undertaken on the master branch:
 
 If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist and patch may include everything on `master` or need cherry-picking. Select one of the next 3 sections accordingly. The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above.
 
-### Major or minor version release
+### Option 1: Major or minor version release
 
 1. Update pointer to `master`:
 
@@ -44,7 +44,7 @@ If you're making a major or minor version release, then the release branch will 
 
 Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
 
-### Patch release (including all of `master`)
+### Option 2: Patch release (including all of `master`)
 
 If your patch release will include everything on master, the procedure is very similar to a major/minor release, but the release branch will already exist. So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
 
@@ -64,7 +64,7 @@ If your patch release will include everything on master, the procedure is very s
 
 Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
 
-### Patch release (requiring cherry-picking from `master`)
+### Option 3: Patch release (requiring cherry-picking from `master`)
 
 In the case of a patch release, the release branch will already exist.  So if you need to deliver a `0.16.1` patch to `0.16.0`, then you will do your work in branch `0.16.x`.
 
