@@ -51,14 +51,14 @@ Then add
 export TEST_BIGDATA=$HOME/test_bigdata/
 ```
 
-to your `.bash_profile` and you're good to go.  Just remember to do
+to your `.bash_profile` and you're good to go.  Some of the files can change day-to-day, so just remember to do
 
 ```
 cd ~/test_bigdata/jwst-pipeline
-jfrog rt dl "jwst-pipeline/dev/*" ./ --sync-deletes
+jfrog rt dl "jwst-pipeline/dev/*" ./
 ```
 
-at least once first, before you run the tests.
+before you run the tests.
 
 
 ### Okify via interactive script
