@@ -4,7 +4,7 @@ These pages contain information about contributing to and maintaining the JWST c
 
 ***
 
-**Next release** - end of January, 2021
+**Next release** - end of March, 2021
 
 Planned work: [[Build 7.7.x (jwst v1.0)| https://github.com/spacetelescope/jwst/milestone/33]] 
 
