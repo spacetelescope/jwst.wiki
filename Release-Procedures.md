@@ -145,7 +145,7 @@ Before proceeding, you will need to `pip install twine pep517`.
        $ twine check --strict dist/*
        $ twine upload --repository testpypi dist/*
 
-4. Check that it looks good on the test server.  Make sure it installs without errors in a new virtual env:
+4. Check that it looks good on [the test server](https://test.pypi.org/project/jwst/).  Make sure it installs without errors in a new virtual env:
 
        $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]
 
