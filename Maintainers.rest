@@ -6,7 +6,7 @@ Step and subpackage maintainers:
 Step/package        Primary            Secondary
 =================   ================   ================
 ami                 @hbushouse         @dmggh        
-assign_mtwcs        @nden
+assign_mtwcs        @nden              @mcara
 assign_wcs          @nden              @mcara
 associations        @stscieisenhamer   @ddavis-stsci
 background          @hbushouse         @stscieisenhamer
@@ -43,7 +43,7 @@ pathloss            @stscirij          @nden
 persistence         @stscirij          @phuwe
 photom              @hbushouse         @dmggh
 pipeline            @stscieisenhamer   @hbushouse
-ramp_fitting                           @dmggh
+ramp_fitting        @kmacdonald-stsci  @dmggh
 refpix              @stscirij          
 resample            @jdavies-st        @stsci-hack
 reset               @jemorrison        
@@ -54,14 +54,14 @@ source_catalog      @larrybradley      @jdavies-st
 set_bary_helio      @perrygreenfield   @stscieisenhamer
 set_tel_point       @perrygreenfield   @stscieisenhamer
 srctype             @hbushouse         @nden
-stpipe              
+stpipe              @stscieisenhamer   @eslavich
 straylight          @jemorrison        
 superbias           @hbushouse         @dmggh
 timeconversion      @stscieisenhamer
 transforms          @nden
 tso_photometry      @larrybradley
 tweakreg            @mcara             @larrybradley
-wavecorr            @nden
+wavecorr            @nden              @hbushouse
 wfs_combine         @dmggh             @nden
 whitelight          @hbushouse         
 wiimatch            @mcara
