@@ -14,13 +14,13 @@
 
     and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
 
-       $ jfrog rt config
-       Artifactory server ID [https://bytesalad.stsci.edu/artifactory]: 
-       JFrog Artifactory URL [https://bytesalad.stsci.edu/artifactory/]: 
+       $ jfrog config add https://bytesalad.stsci.edu/artifactory --artifactory-url=https://bytesalad.stsci.edu/artifactory/
+       JFrog platform URL [https://bytesalad.stsci.edu/artifactory/]: 
        JFrog Distribution URL (Optional): 
        Access token (Leave blank for username and password/API key): 
        User [<YOUR_USERNAME>]: 
        Password/API key: <YOUR_AD_PASSWORD>
+       Is the Artifactory reverse proxy configured to accept a client certificate? (y/n) [n]? 
        [Info] Encrypting password...
 
     When you update your AD password, you will need to run `jfrog rt config` again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
