@@ -12,7 +12,7 @@
 
     https://bytesalad.stsci.edu/artifactory/
 
-    and it accepts your AD credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
+    and it accepts your AD (Active Directory) credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
 
        $ jfrog config add https://bytesalad.stsci.edu/artifactory --artifactory-url=https://bytesalad.stsci.edu/artifactory/
        JFrog platform URL [https://bytesalad.stsci.edu/artifactory/]: 
