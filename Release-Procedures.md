@@ -126,7 +126,7 @@ At this point, you should have the release branch checked out and ready to tag.
 
 ## Publish to test.pypi.org
 
-Before proceeding, you will need to `pip install twine pep517`.
+Before proceeding, you will need to `pip install twine build`.
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
 
@@ -137,8 +137,7 @@ Before proceeding, you will need to `pip install twine pep517`.
 
 2. Check the package setup and create the package sdist and wheel:
 
-       $ python -m pep517.check .
-       $ python -m pep517.build .
+       $ python -m build .
 
 3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
 
