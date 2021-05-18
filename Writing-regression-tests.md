@@ -64,8 +64,10 @@ These are instructions for writing regression tests for the new regression test 
 
 4. Upload the data to artifactory.  The input data should be uploaded to a directory under `jwst-pipeline/dev/[instrument]/[exp_type]`.   The truth files should be uploaded to a directory under `jwst-pipeline/dev/truth/[name of test]`.
 
-5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of `test_[instrument]_[exp_type].py`.  Additional information can be added after the exposure type if it helps to clarify what the test is for. 
+5. Write the test.  These should be in the `jwst/regtest` directory in the code repository.   There are examples of how to write tests for a step or a pipeline and if they have single or multiple outputs.  The file should follow the convention of `test_[instrument]_[exp_type].py`.  Additional information can be added after the exposure type if it helps to clarify what the test is for.
 
-6. Test the test locally.   This can be done by running `pytest --bigdata jwst/regtest/ -k [name of test]`
+6. Each test should test one file.  So if your step or pipeline produces multiple files, you can run the step or pipeline in a fixture, and then to test each output, parametrize the test to do so.  You can parametrize for different output types (outputs from different steps from a pipeline) or parametrize for multiple outputs from the same step.
 
-7.  Make a pull request to the main repository. 
+7. Test the test locally.   This can be done by running `pytest --bigdata jwst/regtest/ -k [name of test]`
+
+8.  Make a pull request to the main repository. 
