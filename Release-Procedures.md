@@ -226,7 +226,7 @@ index e8771c7b..d7fac87e 100644
 
 ## Tag master for further development (if necessary)
 
-If we're not already working on a later release on master (i.e. if we had to cherry-pick from `master` onto our release branch), then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.  I.e. this only really needs to be done if we've done a patch release on a release branch that has cherry-picked commits on it.
+This only really needs to be done if we've done a patch release on a release branch that has cherry-picked commits on it, making it diverge from `master`. Because of the divergence, we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.  So if we just released version `1.2.1`, then the development tag will be `1.2.2.dev`.
 
 ```
 $ git fetch upstream
