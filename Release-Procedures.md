@@ -180,7 +180,7 @@ $ git push upstream stable --force
 
 1. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build)
 
-   This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt)
+   This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt).  If you are making a patch release requiring cherry-picking onto the release branch, be sure to run the regression tests on that release branch and make sure they pass.  This can be done using the [JWST job on plwishmaster](https://plwishmaster.stsci.edu:8081/job/RT/job/JWST) and changing the target branch in the "Configure" tab from `*/master` to `*/a.b.x` release branch.  Be sure to switch it back to master when done.
 
    Just put the tag `a.b.c` in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
 
