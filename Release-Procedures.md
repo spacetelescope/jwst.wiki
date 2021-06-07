@@ -83,6 +83,8 @@ In the case of a patch release, the release branch will already exist.  So if yo
 
 Github actions CI should notice the updated branch and run the tests which you can check [here](https://github.com/spacetelescope/jwst/actions). Wait until the build passes before proceeding.
 
+Note, for a patch release where the release branch is diverging from `master`, you will have to run the regression tests on this branch and have them pass to be able to do the automated release to DMS.  See the DMS release section below for details.
+
 #### Cherry-picking tips
 
 
