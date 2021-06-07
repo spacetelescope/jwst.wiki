@@ -156,3 +156,11 @@ If the OKify script above does not work for you, then you may have to use the fo
    There is a directory with test results for each build ordered by date.  Only the most recent builds are retained.
 
 4) Copy these files from ``jwst-pipeline-results`` to ``jwst-pipeline/dev``, using the dropdown menu in the upper right, making sure the the correct path and file names are used.
+
+### Keep Artifactory Tidy
+
+Every month or two, delete old artifacts:
+
+    jfrog rt del "jwst-pipeline-results/2021-02*"
+
+or whatever pattern deletes artifacts that are over a month old.  This can be done interactively via the web interface too, but it is tedious.
