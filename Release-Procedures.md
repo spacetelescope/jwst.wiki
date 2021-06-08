@@ -128,6 +128,10 @@ At this point, you should have the release branch checked out and ready to tag.
 
 ## Publish to test.pypi.org
 
+This step is optional, but it is a good sanity check, especially if there's been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or if there's been any changes to the README or anything else that gets included in `long_description` in `setup.cfg`.
+
+This step requires permissions to write to test.pypi.org for `jwst`.
+
 Before proceeding, you will need to `pip install twine build`.
 
 1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
