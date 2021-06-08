@@ -149,11 +149,12 @@ Before proceeding, you will need to `pip install twine build`.
 4. Check that it looks good on [the test server](https://test.pypi.org/project/jwst/).  Make sure it installs without errors in a new virtual env:
 
        $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]
+       $ pip install pytest-xdist
 
 5. Run the tests on the installed package.  Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.
 
        $ pushd /
-       $ pytest --pyargs jwst
+       $ pytest -n auto --pyargs jwst
        $ popd
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
