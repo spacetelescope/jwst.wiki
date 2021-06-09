@@ -185,7 +185,7 @@ $ git push upstream stable --force
 
 ## Make the official release to DMS
 
-1. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP/build)
+1. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP)
 
    This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt).  If you are making a patch release requiring cherry-picking onto the release branch, be sure to run the regression tests on that release branch and make sure they pass.  This can be done using the [JWST job on plwishmaster](https://plwishmaster.stsci.edu:8081/job/RT/job/JWST) and changing the target branch in the "Configure" tab from `*/master` to `*/a.b.x` release branch.  Be sure to switch it back to master when done.
 
