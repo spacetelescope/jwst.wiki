@@ -23,7 +23,10 @@
        Is the Artifactory reverse proxy configured to accept a client certificate? (y/n) [n]? 
        [Info] Encrypting password...
 
-    When you update your AD password, you will need to run `jfrog rt config` again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
+
+### Keep jfrog in sync with your AD password
+
+When you update your AD password, you will need to run `jfrog rt config` again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
 
 ### Regression Tests in the Time of Cholera
