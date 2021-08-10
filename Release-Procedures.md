@@ -185,13 +185,15 @@ $ git push upstream stable --force
 
 ## Make the official release to DMS
 
+### If the tagged commit is on master branch
+
 1. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP)
 
-   This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt).  If you are making a patch release requiring cherry-picking onto the release branch, be sure to run the regression tests on that release branch and make sure they pass.  This can be done using the [JWST job on plwishmaster](https://plwishmaster.stsci.edu:8081/job/RT/job/JWST) and changing the target branch in the "Configure" tab from `*/master` to `*/a.b.x` release branch.  Be sure to switch it back to master when done.
+   This assumes that the build artifacts from the passing regression tests have been produced [here](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt).
 
-   Just put the tag `a.b.c` in the top box and hit the BUILD button.  Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Matt Rendina.
+   Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Nadia Dencheva.
 
-   If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
+2. If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts.  Current locations (which get wiped daily) are
 
        jwcalibdev:/data1/jenkins/workspace/RT/JWST/clone/*stable*.txt
        boyle:/users/iraf/build/boyle/workspace/RT/JWST/clone/*stable*.txt
@@ -206,7 +208,41 @@ $ git push upstream stable --force
 
    And it will send out an email to "notificaiton_recipients" listed in the Jenkins JWSTDP release job.
 
-2. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
+3. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office.   This email should include the link to the SDN documentation and installations for how to install the specific build. 
+
+### If the tagged commit is release branch and cherry-picked from master
+
+If you are making a patch release requiring cherry-picking onto the release branch, be sure to run the regression tests on that release branch and make sure they pass.
+
+1. Use the "Configure" tab on the [JWST job on plwishmaster](https://plwishmaster.stsci.edu:8081/job/RT/job/JWST) changing the target branch from
+
+       Branch Specifier (blank for default): */master
+
+   to the tag
+
+       Branch Specifier (blank for default): tags/a.b.c
+
+   _Be sure to switch it back to `*/master` when done._
+
+2. After hitting the "Build with Parameters" button, fill in the correct "env" to point to, either the default of `dev` if the regression test suite for this patch has not diverged from master, or the correct `a.b.c` snapshot on Artifactory.
+
+   The parameter "PYTEST_ARGS" can be used to target the build towards tests that need to be okified, to quickly run them.  Note that if you use "-k some_test_pattern", it is also a good idea to add `--no-cov` so that coverage reports of subsets of the tests do not get uploaded.
+
+3. Automatic publication to Artifactory of the [build artifacts](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt) only happens when running from the RT/JWST job and from the master branch.  To allow it to publish from a release branch, the line in `JenkinsfileRT`:
+
+       jobconfig.publish_env_filter = "spacetelescope/master"
+
+   needs to be removed or changed to the release branch
+
+       jobconfig.publish_env_filter = "spacetelescope/a.b.x"
+
+   on this branch, which is fine since it has diverged from `master`.
+
+4. Once regression tests have passed and artifacts produced, run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP)
+
+   See section above for situations (hopefully none) where artifacts are not automatically produced and need to be copied manually.
+
+   Add yourself to the "notification_recipients" if you're not already there.  If there are any problems, contact Nadia Dencheva.
 
 
 ## Prepare master for further development
