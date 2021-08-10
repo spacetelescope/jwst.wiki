@@ -18,6 +18,8 @@ These steps should be undertaken on the master branch:
 
 3. Create a PR against `upstream/master` and merge it.
 
+If the release is a cherry-picked patch to a release branch, make the changes on the master branch first, and then cherry-pick and modify as needed over to the release branch.
+
 ## Prepare the release branch
 
 If you're making a major or minor version release, then the release branch will not yet exist. If you're releasing a patch version, then a release branch will already exist and patch may include everything on `master` or need cherry-picking. Following *one of* the next 3 options accordingly. _The following steps assume that the `spacetelescope/jwst` remote is named `upstream`, just as above._
