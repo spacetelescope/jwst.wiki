@@ -16,7 +16,9 @@ These steps should be undertaken on the master branch:
 
 2. Update `README.md` to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT this release is being currently tested with.
 
-3. Create a PR against `upstream/master` and merge it.
+3. Update the base dependencies in `setup.cfg`. In particular, look to ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` are appropriate.
+
+4. Create a PR against `upstream/master` and merge it.
 
 If the release is a cherry-picked patch to a release branch, make the changes on the master branch first, and then cherry-pick and modify as needed over to the release branch.  Note that cherry-picked release branches may need `JenkinsfileRT` edited as well, so artifact publication happens when regression tests pass.  See below
 
