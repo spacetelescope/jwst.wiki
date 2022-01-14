@@ -19,8 +19,8 @@ dark_current        @hbushouse          @dmggh
 datamodels          @jdavies-st         @eslavich
 dq_init             @stscirij           @phuwe
 engblog             @stscieisenhamer    
-extract_1d          @jemorrison         @mcara
-extract_2d          @nden               
+extract_1d          @tapastro           @jemorrison
+extract_2d          @nden               @tapastro
 firstframe          @jemorrison         @hbushouse
 fits_generator      @stscirij           
 flatfield           @jemorrison         @dmggh
