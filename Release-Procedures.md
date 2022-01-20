@@ -255,7 +255,9 @@ If you are making a patch release requiring cherry-picking onto the release bran
 
 ## Prepare master for further development
 
-Create and merge a PR to `master` updating `CHANGES.rst`, opening it up for new features and bugfixes.  The diff should look something like this
+Two files, `CHANGES.rst` and `requirements-sdp.txt`, need to be updated before further development should commence.
+
+Update `CHANGES.rst`, opening it up for new features and bugfixes.  The diff should look something like this
 
 ```
 $ git diff
@@ -272,6 +274,10 @@ index e8771c7b..d7fac87e 100644
 0.16.0 (2020-05-04)
 ===================
 ```
+
+`requirements-sdp.txt` should be reverted to it's pre-build state. There are instructions at the top of the file.
+
+Create a PR and merge.
 
 ## Tag master for further development (if necessary)
 
