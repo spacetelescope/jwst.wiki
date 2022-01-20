@@ -8,6 +8,8 @@ upstream	https://github.com/spacetelescope/jwst.git (fetch)
 upstream	https://github.com/spacetelescope/jwst.git (push)
 ```
 
+Ensure that the last Jenkins regression run has passed and is "green".
+
 ## Prepare master branch for release
 
 These steps should be undertaken on the master branch:
@@ -18,7 +20,9 @@ These steps should be undertaken on the master branch:
 
 3. Update the base dependencies in `setup.cfg`. In particular, look to ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` are appropriate.
 
-4. Create a PR against `upstream/master` and merge it.
+4. Update the `requirements-sdp.txt` file, as per instructions in its commentary
+
+5. Create a PR against `upstream/master` and merge it.
 
 If the release is a cherry-picked patch to a release branch, make the changes on the master branch first, and then cherry-pick and modify as needed over to the release branch.  Note that cherry-picked release branches may need `JenkinsfileRT` edited as well, so artifact publication happens when regression tests pass.  See below
 
