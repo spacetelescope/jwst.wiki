@@ -19,5 +19,5 @@ Planned work: [[Build 7.9 (jwst v1.3)| https://github.com/spacetelescope/jwst/mi
 * [[Maintaining Regression Tests]]
 * [[Release procedures]]
 * [[Reviewing a Pull request]]
-* [[Running regression tests against a PR branch]]
+* [[Running regression tests against PR branches]]
 * [[Maintainers]]
