@@ -4,6 +4,10 @@ Before running the tests, you need to configure the Jenkins pipeline to use the 
 
 ![image](https://user-images.githubusercontent.com/12860084/164223432-d3d157db-1c90-4667-a352-29f98cfaee8f.png)
 
+![Screen Shot 2022-04-20 at 7 57 57 AM](https://user-images.githubusercontent.com/12860084/164226167-0b39f33d-f6c1-4e67-a160-8459b55085bd.png)
+
+
+
 Second, on the new page that appears, scroll down to the Pipeline section and update the Repository URL and Branch Specifier fields to select a branch of jwst.  The default settings for these, which will test against the master branch, are "https://github.com/spacetelescope/jwst.git" and "\*/master". To test against a particular PR branch, set the Repository URL to the developer's repository, e.g. "https://github.com/mcara/jwst.git" and set Branch Specifier to the PR branch name, e.g. "\*/fix-tweakreg-mltichip-test":
 
 ![image](https://user-images.githubusercontent.com/12860084/164225005-f7c79676-1f1e-4b6d-83e8-ec64809c5272.png)
