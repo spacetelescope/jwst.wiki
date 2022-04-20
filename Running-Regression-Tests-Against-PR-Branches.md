@@ -11,7 +11,8 @@ Second, on the new page that appears, scroll down to the Pipeline section and up
 
 Scroll down and click the "SAVE" button to save your settings and return to the main page. Click "Build with Parameters" (just above "Configure"), which summons the following form:
 
-![image](https://user-images.githubusercontent.com/12860084/164225067-5ebab725-e824-40a8-839f-077966d18188.png)
+![Screen Shot 2022-04-20 at 8 10 49 AM](https://user-images.githubusercontent.com/12860084/164227606-a0d543ba-a5b4-4f61-8526-fd8544554b71.png)
+
 
 The branch of jwst has already been selected by the previous steps, but if you need a dev branch of one or more dependencies, enter them as pip requirements in the OVERRIDE_REQUIREMENTS parameter.  For example, to override stcal to a dev branch, add a line like this:
 
