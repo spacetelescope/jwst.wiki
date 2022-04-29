@@ -39,7 +39,14 @@ Under the **General** tab, ensure that **This project is parameterized** is chec
   > Define environmental variables as VAR=VALUE. One per line.
 
 #### Examples
-Use the JWST development CRDS server. The not-so-obvious setting here is that CRDS_PATH must point somewhere accessible to Jenkins. This example uses the pre-created folder on Jenkins server:
+1. Use the JWST TEST CRDS server. This example takes advantage of the fact that JWST TEST has a central store cache:
+
+```
+CRDS_PATH=/grp/crds/jwst/test
+CRDS_SERVER_URL=serverless
+```
+
+2. Use the JWST development CRDS server with a local cache. The not-so-obvious setting here is that CRDS_PATH must point somewhere accessible to Jenkins. This example uses the pre-created folder on Jenkins server on which a `crds sync --all` had been executed:
 
 ```
 CRDS_PATH=/data1/crds_caches/crds_cache_dev
