@@ -13,10 +13,10 @@ background          @hbushouse          @stscieisenhamer
 barshadow           @stscirij           @nden
 combine_1d          @stscirij           @hbushouse
 coron               @hbushouse          @mcara
-cube_build          @jemorrison         @jdavies-st
+cube_build          @jemorrison         
 cube_skymatch       @mcara              @jemorrison
 dark_current        @hbushouse          @dmggh 
-datamodels          @jdavies-st         @eslavich
+datamodels          @WilliamJamieson    @nden
 dq_init             @stscirij           @phuwe
 engblog             @stscieisenhamer    
 extract_1d          @tapastro           @jemorrison
@@ -30,7 +30,7 @@ group_scale         @hbushouse
 guider_cds          @hbushouse
 imprint             @hbushouse         
 ipc                 @stscirij
-jump                @hbushouse          @dmggh          
+jump                @cshanahan1         @dmggh          
 lastframe           @jemorrison         @hbushouse
 lib                 @stscieisenhamer    @nden
 linearity           @hbushouse          @stscirij
@@ -38,23 +38,23 @@ master_background   @hbushouse          @stscieisenhamer
 model_blender       @stsci-hack
 mrs_imatch          @mcara              @jemorrison
 msaflagopen         @stscirij           @nden
-outlier_detection   @stsci-hack         @jdavies-st
+outlier_detection   @stsci-hack         @mcara
 pathloss            @stscirij           @nden
 persistence         @stscirij           @phuwe
 photom              @hbushouse          @dmggh
 pipeline            @stscieisenhamer    @hbushouse
 ramp_fitting        @kmacdonald-stsci   @dmggh
 refpix              @stscirij           
-resample            @jdavies-st         @stsci-hack
+resample            @mcara              @stsci-hack
 reset               @jemorrison        
 rscd                @jemorrison        
-saturation          @hbushouse          @dmggh
-skymatch            @mcara              @jdavies-st
-source_catalog      @larrybradley       @jdavies-st
+saturation          @cshanahan1         @dmggh
+skymatch            @mcara              @stsci-hack
+source_catalog      @larrybradley       @hbushouse
 set_bary_helio      @perrygreenfield    @stscieisenhamer
 set_tel_point       @perrygreenfield    @stscieisenhamer
 srctype             @hbushouse          @nden
-stpipe              @stscieisenhamer    @eslavich
+stpipe              @stscieisenhamer    @tapastro
 straylight          @jemorrison        
 superbias           @hbushouse          @dmggh
 timeconversion      @stscieisenhamer
