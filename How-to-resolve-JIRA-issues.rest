@@ -1,0 +1,8 @@
+If the Pull Request has an JIRA issue associated with it (most should have), after it is merged
+
+- Open the ticket in JIRA
+- Click on the last tab on the top, which identified the state of the ticket and choose **Resolve Issue**.
+
+  This will move the state to **In testing**.
+- If the issue was created by INS or needs testing by INS leave it at that.
+- If the issue was created by a team member move the ticket to **Close**.
