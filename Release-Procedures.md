@@ -18,7 +18,7 @@ These steps should be undertaken on the master branch:
 
 2. Update `README.md` to show the latest release version in the "Software vs DMS build version map" and be sure to update the date and CRDS_CONTEXT this release is being currently tested with.
 
-3. Update `CITATION.dff` to show the correct release version and date.
+3. Update `CITATION.cff` to show the correct release version and date.
 
 4. Update the base dependencies in `setup.cfg`. In particular, look to ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` are appropriate.
 
