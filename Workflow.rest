@@ -1,30 +1,32 @@
 General Notes
 +++++++++++++
 
-All changes to the repository are made in branches on developer's fork of this repository
+All changes to the repository are made in branches on the developer's fork of this repository
 and submitted via a pull request (PR).
 
 Each PR should be labeled with a step label (e.g. a PR to refpix should have a label ``refpix``)
-and any other relevant labels (e.g. requirement number or Trac ticket number in case we are referencing those).
+and any other relevant labels.
 Each PR should be assigned a milestone (a build number or a future release version number).
 
-A PR is merged after someone other than the submitter had looked at it. Usually this is one
-of the two step maintainers. If nothing else simply adding a ``LGTM`` comment should be present.
+A PR is merged after someone other than the submitter has reviewed and approved it. Usually this is one
+of the maintainers familiar with a particular step or pipeline. If nothing else, simply adding a 
+``LGTM`` comment should be present.
 Trivial changes can be merged by the submitter of the PR (use your best judgement).
-If the changes may affect another step consider asking that step maintainer to review them.
+If the changes may affect another step, consider asking that step maintainer to review them.
 
-Travis tests will run on the repository and PRs performing as a minimum a PEP8 check.
-Steps which depend on other steps should have some sanity unit tests if possible as well.
+CI tests will run on the repository and PRs performing as a minimum a PEP8 check and unit
+tests of all steps in the repo.
+Steps that depend on other steps should have some sanity unit tests if possible as well.
 
 
 Example Workflow
 ++++++++++++++++
 
 - Fork the main jwst repository
-- Create a local copy of the repository you just forked  and let it know where the main repository is.
+- Create a local copy ("clone") of the repository you just forked and let it know where the main repository is.
 
 ```
-git clone https://github.com/<your-user-name>/jwst.git
+git clone https://github.com/<your-git-user-name>/jwst.git
 cd jwst
 git remote add upstream https://github.com/spacetelescope/jwst.git
 ```
@@ -48,19 +50,21 @@ You should be able to look at all remotes now and see something like
 % git remote -v
 upstream   https://github.com/spacetelescope/jwst.git (fetch)
 upstream   https://github.com/spacetelescope/jwst.git (push)
-origin     https://github.com/<your-user-name>/jwst.git (fetch)
-origin     https://github.com/<your-user-name>/jwst.git (push)
+origin     https://github.com/<your-git-user-name>/jwst.git (fetch)
+origin     https://github.com/<your-git-user-name>/jwst.git (push)
 ```
 
-The above operations are normally performed once.
-Now start work on a new feature/change by making a separate branch which tracks ``upstream/master``.
+The above operations to fork and clone the repo are normally performed once
+(not necessary every time you want to create a new PR branch).
 
-First, always fetch the ``upstream`` branch to get the latest changes.
+Now start work on a new feature/change by making a separate branch that tracks ``upstream/master``.
+
+First, always fetch the ``upstream`` branch to get the latest changes into your clone.
 ```
 git fetch upstream
 ```
 
-Make a new branch called ``feature1`` off ``upstream/master``.
+Make a new branch called ``feature1`` off of ``upstream/master``.
 
 ```
 git checkout -b feature1 upstream/master
@@ -75,11 +79,14 @@ Branch feature1 set to track upstream/master
 Work on this branch until the new feature is ready.  Then commit the changes:
 
 ```
-git add file_names_to_commmit
-git commit -m "Adding feature 1" file_names_to_commit
+git add <file_names_to_commmit>
+git commit -m "JP-nnnn: Adding feature 1" file_names_to_commit
 ```
 
-It's not a bad idea to test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test dependencies:
+Note that it's common (and encouraged) practice to include the Jira ticket number as a prefix
+in your commit message. This sets up an automatic link between the Jira ticket and the PR.
+
+You should test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test dependencies:
 
 ```
 pip install -e .[test]
@@ -92,7 +99,8 @@ git fetch upstream
 git rebase upstream/master
 ```
 
-It is better to use ``rebase`` than ``merge`` as the commit log of ``upstream/master`` remains cleaner once your branch is merged back in.
+It is better to use ``rebase`` than ``merge``, because the commit log of ``upstream/master`` remains cleaner once your
+branch is merged back in.
 
 When all changes are made, push to your forked repository (note: you are pushing the new branch 
 to your own forked copy of the main repository):
@@ -107,12 +115,12 @@ Now go to your forked copy (``http://github.com/<your_github_username>/jwst.git`
 If it's a new branch you will see ``Compare and pull`` tab next to the branch name.
 
 You can look at the changes online.  If everything looks good, 
-create a PR against ``upstream/master`` by clicking on ``Create pull request`` button.
+create a PR against ``upstream/master`` by clicking on the ``Create pull request`` button.
 This will take you to the main JWST repository on github.
 
-- Add relevant labels, milestones and link to issues (#issue number) and ask for a review.
+- Add relevant descriptions, labels, milestones, and ask for a review.
   
-- After the review and when Travis tests pass, merge using the web interface.
+- After the review and when CI and regression tests pass, merge using the web interface.
 
 PEP8
 ++++
