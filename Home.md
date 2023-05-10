@@ -4,9 +4,9 @@ These pages contain information about contributing to and maintaining the JWST c
 
 ***
 
-**Next release** - September 15, 2021
+**Next release** - June 2023
 
-Planned work: [[Build 7.9 (jwst v1.3)| https://github.com/spacetelescope/jwst/milestone/35]] 
+DMS Build 9.3, jwst 1.11.x
 
 ***
 
