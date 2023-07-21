@@ -237,19 +237,18 @@ If you are making a patch release that required cherry-picking onto the release 
    Branch Specifier (blank for default): tags/a.b.c
    ```
 
-2. Click the `Build with Parameters` button (the play icon) and set the following parameters:
+2. Automatic publication to Artifactory of the [build artifacts](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt) only happens when running from the `RT / JWST` job on the `main` / `master` branch. To allow it to publish from a release branch, remove this line in `JenkinsfileRT` from the release branch:
+   ```
+   jobconfig.publish_env_filter = "spacetelescope/master"
+   ```
+
+3. Click the `Build with Parameters` button (the play icon) and set the following parameters:
    - `env`: if the regression test suite for this patch has not diverged from master, use the default (`dev`). Otherwise, use the correct `a.b.c` snapshot on Artifactory.
    - `PYTEST_ARGS`: this parameter can be used to target the build towards tests that need to be "okified", to quickly run them. 
       > **Note**
       > If you use `-k some_test_pattern`, it is also a good idea to add `--no-cov` so that coverage reports of subsets of the tests do not get uploaded.
 
-3. **Go back to `Configure` and switch the branch back to `*/master` for subsequent jobs.**
-
-4. Automatic publication to Artifactory of the [build artifacts](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt) only happens when running from the `RT / JWST` job on the `main` / `master` branch. To allow it to publish from a release branch, remove this line in `JenkinsfileRT` from the release branch:
-
-   ```
-   jobconfig.publish_env_filter = "spacetelescope/master"
-   ```
+4. **Go back to `Configure` and switch the branch back to `*/master` for subsequent jobs.**
 
 ### Run the `JWSTDP` Jenkins job
 
