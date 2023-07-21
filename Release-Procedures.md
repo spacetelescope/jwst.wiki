@@ -219,7 +219,7 @@ pip install jwst==a.b.c
 
 # 9. Deliver the release to DMS
 
-If the tagged commit is on the `main` / `master` branch, skip the next section and go to `Run the `JWSTDP` Jenkins job`.
+If the tagged commit is on the `main` / `master` branch, skip the next section and go to **Run the `JWSTDP` Jenkins job**, below.
 
 ### If the tagged commit is on the release branch (cherry-picked or pulled from `main` / `master`)
 
