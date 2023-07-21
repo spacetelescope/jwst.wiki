@@ -122,7 +122,7 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 # 3. Review the release branch's latest automated test run
 
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the release branch in the `Actions` tab:
-https://github.com/spacetelescope/stcal/actions/workflows/ci.yml
+https://github.com/spacetelescope/jwst/actions/workflows/ci.yml
 
 # 5. Tag the desired release commit with the release version
 
@@ -140,7 +140,7 @@ At this point, you should have the release branch checked out and ready to tag.
 
 # 6. Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of `stcal`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of `jwst`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
 ```shell
 git checkout stable
@@ -197,9 +197,9 @@ pip install twine build
 
 ## Create a new GitHub release
 
-1. Visit the [`spacetelescope/stcal` repository's releases page](https://github.com/spacetelescope/stcal/releases).
+1. Visit the [`spacetelescope/jwst` repository's releases page](https://github.com/spacetelescope/jwst/releases).
 
-2. Click [Draft a new release](https://github.com/spacetelescope/stcal/releases/new).
+2. Click [Draft a new release](https://github.com/spacetelescope/jwst/releases/new).
 
 3. Select the existing tag that you just created and pushed, and title the release `JWST Build x.y rcN`, where `N` is the current release candidate for DMS (we can always remove the `rcN` part from the title later if this turns out to be the final release).
 
@@ -207,14 +207,14 @@ pip install twine build
 
 ## Validate that the package did publish to PyPI
 
-Publishing the GitHub release should trigger [an automated workflow that should build the wheel and source distribution and publish the package to PyPI](https://github.com/spacetelescope/stcal/actions/workflows/publish-to-pypi.yml). 
+Publishing the GitHub release should trigger [an automated workflow that should build the wheel and source distribution and publish the package to PyPI](https://github.com/spacetelescope/jwst/actions/workflows/publish-to-pypi.yml). 
 
 After this workflow completes, you can confirm that the new release appears on PyPI:
-https://pypi.org/project/stcal/#history
+https://pypi.org/project/jwst/#history
 
 Additionally, you can test installing the new version with `pip`:
 ```shell
-pip install stcal==a.b.c
+pip install jwst==a.b.c
 ```
 
 # 9. Deliver the release to DMS
