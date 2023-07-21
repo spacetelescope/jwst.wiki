@@ -16,8 +16,8 @@ These steps should be undertaken on the `main` / `master` branch:
    +
    +
    +
-   -0.16.0 (2020-05-04)
-   +0.16.0 (unreleased)
+   -0.16.0 (unreleased)
+   +0.16.0 (2020-05-04)
    ===================
    ```
 
