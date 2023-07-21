@@ -280,18 +280,18 @@ If you are making a patch release that required cherry-picking onto the release 
 
 2. Remove requirements from `requirements-sdp.txt`.
 
-# 11. Tag `main` / `master` for further development (if necessary)
+3. Tag `main` / `master` for further development (if necessary)
 
-This only really needs to be done if we've done a patch release on a release branch that has cherry-picked commits on it, making it diverge from `master`. Because of the divergence, we'll need to tag the `HEAD` of master with a development tag. This allows the `setuptools-scm` plugin to identify code installed from master as the latest version. So if we just released version `1.2.1`, then the development tag will be `1.2.2.dev`.
+   This only really needs to be done if we've done a patch release on a release branch that has cherry-picked commits on it, making it diverge from `master`. Because of the divergence, we'll need to tag the `HEAD` of master with a development tag. This allows the `setuptools-scm` plugin to identify code installed from master as the latest version. So if we just released version `1.2.1`, then the development tag will be `1.2.2.dev`.
 
-```
-git fetch upstream
-git checkout upstream/master
-git tag -a a.b.d.dev -m "development tag after divergence"
-git push upstream a.b.d.dev
-```
+   ```
+   git fetch upstream
+   git checkout upstream/master
+   git tag -a a.b.d.dev -m "development tag after divergence"
+   git push upstream a.b.d.dev
+   ```
 
-# 12. Update Artifactory regression test data
+# 11. Update Artifactory regression test data
 
 Go to the [Artifactory web interface](https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline) and copy the **passing** test input and truth data from
 
@@ -309,7 +309,7 @@ jwst-pipeline/a.b.c
 
 [[images/bytesalad_copy_dev2.png]]
 
-# 13. Update CRDS `CALVER` and `CRDSCFG`
+# 12. Update CRDS `CALVER` and `CRDSCFG`
 
 CRDS maintains a reference file, `CALVER`, and metadata that are tied to JWST software releases. Review the two substeps that are part of the [CRDS S/W Release Process](https://innerspace.stsci.edu/pages/viewpage.action?pageId=186183604). If either require updates due to a JWST release, file a CCD issue to update CRDS as needed. 
 
