@@ -103,19 +103,19 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 
 3. If there are conflicts, resolve them before you continue with other commits. In general, start with the oldest commit so that conflicts are minimized.
 
-   > **Warning**
-   > Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
-   > ```
-   > error: Commit f41120e is a merge but no -m option was given.
-   > fatal: cherry-pick failed
-   > ```
-   > This [discussion](https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches) might be helpful.
-   >
-   > In this case, look at the parents of the commit and choose which one is the ancestor:
-   > ```shell
-   > git cherry-pick -x -m 1 f41120e
-   > ```
-   > (this tells `git` to use the first parent)
+> **Warning**
+> Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
+> ```
+> error: Commit f41120e is a merge but no -m option was given.
+> fatal: cherry-pick failed
+> ```
+> This [discussion](https://stackoverflow.com/questions/12626754/git-cherry-pick-syntax-and-merge-branches) might be helpful.
+>
+> In this case, look at the parents of the commit and choose which one is the ancestor:
+> ```shell
+> git cherry-pick -x -m 1 f41120e
+> ```
+> (this tells `git` to use the first parent)
 
 4. Use `git show` to verify which changes are going into the release branch.
 
