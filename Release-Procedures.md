@@ -7,8 +7,6 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 # 1. Update metadata in the `main` / `master` branch
 
-These steps should be undertaken on the `main` / `master` branch:
-
 1. Edit the change log `CHANGES.rst`; in the entry corresponding to your intended release (`a.b.c (unreleased)`), change `unreleased` to the current date in `YYYY-MM-DD` format. Also add a new change log entry above, with the format `a.b.d (unreleased)`.
    ```diff
    +0.16.1 (unreleased)
