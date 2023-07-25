@@ -101,7 +101,7 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 
 3. If there are conflicts, resolve them before you continue with other commits. In general, start with the oldest commit so that conflicts are minimized.
 
-> **Warning**
+> **Warning**\
 > Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
 > ```
 > error: Commit f41120e is a merge but no -m option was given.
