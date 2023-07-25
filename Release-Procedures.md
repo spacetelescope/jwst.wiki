@@ -73,7 +73,7 @@ In the case of a patch release, the release branch will already exist.
    git cherry-pick ...
    ```
 
-   > **Note** 
+   > **Note**\
    > Alternatively, you can pull **all** changes from `master` into the release branch:
    > ```shell
    > git fetch upstream
@@ -85,8 +85,8 @@ In the case of a patch release, the release branch will already exist.
    git push upstream HEAD
    ```
 
-   > **Note**
-   > For a patch release where the release branch is diverging from `master`, you will have to run the regression tests on this branch and have them pass to be able to do the automated release to DMS.  See the DMS release section below for details.
+   > **Note**\
+   > If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
 
 #### Tips for `git cherry-pick`
 
@@ -243,7 +243,7 @@ If you are making a patch release that required cherry-picking onto the release 
 3. Click the `Build with Parameters` button (the play icon) and set the following parameters:
    - `env`: if the regression test suite for this patch has not diverged from master, use the default (`dev`). Otherwise, use the correct `a.b.c` snapshot on Artifactory.
    - `PYTEST_ARGS`: this parameter can be used to target the build towards tests that need to be "okified", to quickly run them. 
-      > **Note**
+      > **Important**\
       > If you use `-k some_test_pattern`, it is also a good idea to add `--no-cov` so that coverage reports of subsets of the tests do not get uploaded.
 
 4. **Go back to `Configure` and switch the branch back to `*/master` for subsequent jobs.**
