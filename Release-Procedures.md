@@ -279,7 +279,7 @@ If you are making a patch release that required cherry-picking onto the release 
 
 3. Tag `main` / `master` for further development (if necessary)
 
-   This only really needs to be done if we've done a patch release on a release branch that has cherry-picked commits on it, making it diverge from `master`. Because of the divergence, we'll need to tag the `HEAD` of master with a development tag. This allows the `setuptools-scm` plugin to identify code installed from master as the latest version. So if we just released version `1.2.1`, then the development tag will be `1.2.2.dev`.
+   If the release branch has diverged from `main` / `master`, you will need to tag the `HEAD` of `main` / `master` with a development tag. This allows the `setuptools-scm` plugin to show the correct version for a locally installation. For example, if we just released version `1.2.1`, the development tag would be `1.2.2.dev`.
 
    ```
    git fetch upstream
