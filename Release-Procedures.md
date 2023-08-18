@@ -25,6 +25,9 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 4. Make sure dependencies in `setup.cfg` are updated. In particular, ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` include their newest tested versions, and exclude any older versions with incompatible API.
 
+> **Important**\
+> If `stcal` and `stdatamodels` have new updates that change the API used by `jwst`, make sure to use the relevant reference files on Artifactory when testing.
+
 5. Update the `requirements-sdp.txt` file, as per its commented instructions.
 
 6. Commit your changes, make a PR, and merge to `main` / `master` on `spacetelescope/jwst`.
