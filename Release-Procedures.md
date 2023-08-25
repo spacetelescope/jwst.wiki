@@ -125,7 +125,7 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the release branch in the `Actions` tab:
 https://github.com/spacetelescope/jwst/actions/workflows/ci.yml
 
-# 5. Tag the desired release commit with the release version
+# 4. Tag the desired release commit with the release version
 
 At this point, you should have the release branch checked out and ready to tag.
 
@@ -139,7 +139,7 @@ At this point, you should have the release branch checked out and ready to tag.
    git push upstream a.b.c
    ```
 
-# 6. Maintain the stable branch (if necessary)
+# 5. Maintain the stable branch (if necessary)
 
 The `stable` branch points to the latest official release of `jwst`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
@@ -149,7 +149,7 @@ git reset --hard a.b.c
 git push upstream stable --force
 ```
 
-# 7. Publish to `test.pypi.org`
+# 6. Publish to `test.pypi.org`
 
 This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `long_description` in `setup.cfg`.
 
@@ -194,7 +194,7 @@ pip install twine build
 
 6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
 
-# 8. Make a GitHub release and publish the package to PyPI
+# 7. Make a GitHub release and publish the package to PyPI
 
 ## Create a new GitHub release
 
@@ -218,7 +218,7 @@ Additionally, you can test installing the new version with `pip`:
 pip install jwst==a.b.c
 ```
 
-# 9. Prepare `main` / `master` for further development
+# 8. Prepare `main` / `master` for further development
 
 1. Make sure `CHANGES.rst` has a section for the next release.
 
@@ -232,7 +232,7 @@ pip install jwst==a.b.c
    git push upstream a.b.d.dev
    ```
 
-# 10. Deliver the release to DMS
+# 9. Deliver the release to DMS
 
 If the tagged commit is on the `main` / `master` branch, skip the next section and go to **Run the `JWSTDP` Jenkins job**, below.
 
@@ -288,7 +288,7 @@ If you are making a patch release that required cherry-picking onto the release 
 
 4. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office. This email should include the link to the SDN documentation and installations for how to install the specific build. 
 
-# 11. Update Artifactory regression test data
+# 10. Update Artifactory regression test data
 
 Go to the [Artifactory web interface](https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline) and copy the **passing** test input and truth data from
 
@@ -306,7 +306,7 @@ jwst-pipeline/a.b.c
 
 [[images/bytesalad_copy_dev2.png]]
 
-# 12. Update CRDS `CALVER` and `CRDSCFG`
+# 11. Update CRDS `CALVER` and `CRDSCFG`
 
 CRDS maintains a reference file, `CALVER`, and metadata that are tied to JWST software releases. Review the two substeps that are part of the [CRDS S/W Release Process](https://innerspace.stsci.edu/pages/viewpage.action?pageId=186183604). If either require updates due to a JWST release, file a CCD issue to update CRDS as needed. 
 
