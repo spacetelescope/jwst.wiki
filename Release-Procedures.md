@@ -218,7 +218,21 @@ Additionally, you can test installing the new version with `pip`:
 pip install jwst==a.b.c
 ```
 
-# 9. Deliver the release to DMS
+# 9. Prepare `main` / `master` for further development
+
+1. Make sure `CHANGES.rst` has a section for the next release.
+
+2. Remove requirements from `requirements-sdp.txt`.
+
+3. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
+   ```
+   git fetch upstream
+   git checkout upstream/master
+   git tag -a a.b.d.dev -m "development tag after divergence"
+   git push upstream a.b.d.dev
+   ```
+
+# 10. Deliver the release to DMS
 
 If the tagged commit is on the `main` / `master` branch, skip the next section and go to **Run the `JWSTDP` Jenkins job**, below.
 
@@ -273,20 +287,6 @@ If you are making a patch release that required cherry-picking onto the release 
 3. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP), adding yourself to the `notification_recipients`. Contact Nadia Dencheva if there are any problems.
 
 4. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office. This email should include the link to the SDN documentation and installations for how to install the specific build. 
-
-# 10. Prepare `main` / `master` for further development
-
-1. Make sure `CHANGES.rst` has a section for the next release.
-
-2. Remove requirements from `requirements-sdp.txt`.
-
-3. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.2.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
-   ```
-   git fetch upstream
-   git checkout upstream/master
-   git tag -a a.b.d.dev -m "development tag after divergence"
-   git push upstream a.b.d.dev
-   ```
 
 # 11. Update Artifactory regression test data
 
