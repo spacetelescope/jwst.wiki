@@ -23,7 +23,7 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 3. Update the release version and date in `CITATION.cff`, and add any new contributors.
 
-4. Make sure dependencies in `setup.cfg` are updated. In particular, ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` include their newest tested versions, and exclude any older versions with incompatible API.
+4. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` include their newest tested versions, and exclude any older versions with incompatible API.
 
 > **Important**\
 > If `stcal` and `stdatamodels` have new updates that change the API used by `jwst`, make sure to use the relevant reference files on Artifactory when testing.
@@ -151,7 +151,7 @@ git push upstream stable --force
 
 # 6. Publish to `test.pypi.org`
 
-This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `setup.cfg`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `long_description` in `setup.cfg`.
+This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `description` in `pyproject.toml`.
 
 This step requires permissions to write to `test.pypi.org` for `jwst`.
 
