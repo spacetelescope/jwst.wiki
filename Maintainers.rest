@@ -11,6 +11,7 @@ assign_wcs          @nden               @mcara
 associations        @stscieisenhamer    @ddavis-stsci
 background          @hbushouse          @stscieisenhamer
 barshadow           @stscirij           @nden
+charge_migraiton                        @nden
 combine_1d          @stscirij           @hbushouse
 coron               @hbushouse          @mcara
 cube_build          @jemorrison         
@@ -18,7 +19,9 @@ cube_skymatch       @mcara              @jemorrison
 dark_current        @hbushouse          @dmggh 
 datamodels          @WilliamJamieson    @nden
 dq_init             @stscirij           @phuwe
+emicorr
 engblog             @stscieisenhamer    
+exp_to_source           
 extract_1d          @tapastro           @jemorrison
 extract_2d          @nden               @tapastro
 firstframe          @jemorrison         @hbushouse
@@ -38,21 +41,26 @@ master_background   @hbushouse          @stscieisenhamer
 model_blender       @stsci-hack
 mrs_imatch          @mcara              @jemorrison
 msaflagopen         @stscirij           @nden
+nsclean
 outlier_detection   @stsci-hack         @mcara
 pathloss            @stscirij           @nden
 persistence         @stscirij           @phuwe
 photom              @hbushouse          @dmggh
 pipeline            @stscieisenhamer    @hbushouse
+pixel_replace
 ramp_fitting        @kmacdonald-stsci   @dmggh
-refpix              @stscirij           
+refpix              @stscirij 
+regtest             @jhunk              @zburnett          
 resample            @mcara              @stsci-hack
-reset               @jemorrison        
+reset               @jemorrison 
+residual_fringe       
 rscd                @jemorrison        
 saturation          @cshanahan1         @dmggh
 skymatch            @mcara              @stsci-hack
 source_catalog      @larrybradley       @hbushouse
 set_bary_helio      @perrygreenfield    @stscieisenhamer
 set_tel_point       @perrygreenfield    @stscieisenhamer
+spectral_leak
 srctype             @hbushouse          @nden
 stpipe              @stscieisenhamer    @tapastro
 straylight          @jemorrison        
@@ -63,6 +71,7 @@ tso_photometry      @larrybradley
 tweakreg            @mcara              @larrybradley
 wavecorr            @nden               @hbushouse
 wfs_combine         @dmggh              @nden
+wfss_contam
 whitelight          @hbushouse         
 wiimatch            @mcara
 =================   =================   ================
