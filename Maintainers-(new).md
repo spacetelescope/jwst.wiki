@@ -5,7 +5,7 @@ Step and subpackage maintainers:
 =================   =================   ================
 Step/package        Primary             Secondary
 =================   =================   ================
-ami                        
+ami                     
 assign_mtwcs        @nden               @mcara
 assign_wcs          @nden               @mcara
 associations        @stscieisenhamer    
@@ -25,7 +25,7 @@ exp_to_source
 extract_1d          @tapastro           @jemorrison
 extract_2d          @nden               @tapastro
 firstframe          @jemorrison         
-? fits_generator      @stscirij           
+fits_generator      @stscirij           
 flatfield           @jemorrison         
 fringe              @jemorrison         
 gain_scale          @kmacdonald
