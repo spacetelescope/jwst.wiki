@@ -17,7 +17,7 @@ coron
 cube_build          @jemorrison         
 cube_skymatch       @mcara              @jemorrison
 dark_current        @kmacdonald-stsci   @WilliamJamieson
-datamodels          @braingram          @WilliamJamieson    
+datamodels          @braingram          @tapastro    
 dq_init             @stscirij           @kmacdonald-stsci
 emicorr             @penaguerrero
 engblog             @stscieisenhamer    
@@ -38,17 +38,17 @@ lastframe           @jemorrison
 lib                 @stscieisenhamer    @nden
 linearity           @kmacdonald-stsci   @WilliamJamieson
 master_background   
-model_blender       
+model_blender       @sgoldman
 mrs_imatch          @mcara              @jemorrison
 msaflagopen         @stscirij           @nden
-nsclean
+nsclean             @penaguerrero
 outlier_detection   @sgoldman           @mcara
 pathloss            @stscirij           @nden
 persistence         @stscirij           
 photom              
 pipeline            @tapastro  
 pixel_replace       @tapastro
-ramp_fitting        @kmacdonald-stsci   
+ramp_fitting        @kmacdonald-stsci   @WilliamJamieson
 refpix              @WilliamJamieson    @stscirij 
 regtest             @jhunk              @zburnett          
 resample            @mcara              @sgoldman   
@@ -56,8 +56,8 @@ reset               @jemorrison
 residual_fringe     @jemorrison         @WilliamJamieson
 rscd                @jemorrison        
 saturation          @kmacdonald-stsci
-skymatch            @mcara              
-source_catalog      @larrybradley       
+skymatch            @mcara              @sgoldman
+source_catalog      @larrybradley       @sgoldman
 set_bary_helio      @perrygreenfield    @stscieisenhamer
 set_tel_point       @perrygreenfield    @stscieisenhamer
 spectral_leak       @jemorrison
@@ -71,7 +71,7 @@ tso_photometry      @larrybradley
 tweakreg            @mcara              @sgoldman
 wavecorr            @nden               @WilliamJamieson   
 wfs_combine                             @nden
-wfss_contam
+wfss_contam         
 whitelight                 
 wiimatch            @mcara
 =================   =================   ================
