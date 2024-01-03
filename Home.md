@@ -2,13 +2,6 @@ JWST Pipeline team pages!
 
 These pages contain information about contributing to and maintaining the JWST calibration software.
 
-***
-
-**Next release** - June 2023
-
-DMS Build 9.3, jwst 1.11.x
-
-***
 
 ## Contributors
 * How to make a contribution
