@@ -84,6 +84,6 @@ tweakreg            @mcara              @sgoldman
 wavecorr            @nden               @WilliamJamieson   
 wfs_combine                             @nden
 wfss_contam         
-whitelight                 
+whitelight          @penaguerrero     
 wiimatch            @mcara
 =================   =================   ================
