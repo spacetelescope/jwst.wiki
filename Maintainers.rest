@@ -48,12 +48,13 @@ jump                @kmacdonald-stsci   @WilliamJamieson
 lastframe           @jemorrison         
 lib                 @stscieisenhamer    @nden
 linearity           @kmacdonald-stsci   @WilliamJamieson
-master_background   
+master_background   @jemorrison
 model_blender       @sgoldman
 mrs_imatch          @mcara              @jemorrison
 msaflagopen         @stscirij           @nden
 nsclean             @penaguerrero
 outlier_detection   @sgoldman           @mcara
+outlier-ifu         @jemorrison
 pathloss            @stscirij           @nden
 persistence         @stscirij           
 photom              @tapastro
@@ -62,7 +63,7 @@ pixel_replace       @tapastro
 ramp_fitting        @kmacdonald-stsci   @WilliamJamieson
 refpix              @WilliamJamieson    @stscirij 
 regtest             @jhunk              @zburnett          
-resample            @mcara              @sgoldman   
+resample            @mcara              @sgoldman,@nden  
 reset               @jemorrison 
 residual_fringe     @jemorrison         @WilliamJamieson
 rscd                @jemorrison        
