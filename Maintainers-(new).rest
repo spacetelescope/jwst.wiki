@@ -9,7 +9,7 @@ ami
 assign_mtwcs        @nden               @mcara
 assign_wcs          @nden               @mcara
 associations        @stscieisenhamer    
-background                             
+background          @tapastro                 
 barshadow           @stscirij           @nden
 charge_migration    @kmacdonald-stsci   
 combine_1d          @stscirij           @tapastro
@@ -45,7 +45,7 @@ nsclean             @penaguerrero
 outlier_detection   @sgoldman           @mcara
 pathloss            @stscirij           @nden
 persistence         @stscirij           
-photom              
+photom              @tapastro
 pipeline            @tapastro  
 pixel_replace       @tapastro
 ramp_fitting        @kmacdonald-stsci   @WilliamJamieson
