@@ -1,3 +1,14 @@
+Responsibilities of a subpackage maintainer
++++++++++++++++++++++++++++++++++++++++++++
+
+- Review Pull Requests submitted by others that affect the step (changes may be to a different step).
+- Make sure new code complies with the SCSB coding standards and is documented.
+- Make sure the step has adequate test coverage.
+- Merge PRs in coordination with the Pipeline Lead.
+- Respond to Github issues related to the steps you are responsible for
+- Respond to Help Desk tickets as assigned by the Help Desk Lead
+
+
 Step and subpackage maintainers:
 ++++++++++++++++++++++++++++++++
 
