@@ -12,7 +12,7 @@ associations        @stscieisenhamer
 background                             
 barshadow           @stscirij           @nden
 charge_migration    @kmacdonald-stsci   
-combine_1d          @stscirij           
+combine_1d          @stscirij           @tapastro
 coron                                  
 cube_build          @jemorrison         
 cube_skymatch       @mcara              @jemorrison
@@ -21,12 +21,12 @@ datamodels          @braingram          @tapastro
 dq_init             @stscirij           @kmacdonald-stsci
 emicorr             @penaguerrero
 engblog             @stscieisenhamer    
-exp_to_source           
+exp_to_source       @stscieisenhamer
 extract_1d          @tapastro           @jemorrison
 extract_2d          @nden               @tapastro
 firstframe          @jemorrison         
 fits_generator      @stscirij           
-flatfield           @jemorrison         
+flatfield           @jemorrison         @stscirij
 fringe              @jemorrison         
 gain_scale          @kmacdonald-stsci
 group_scale         @kmacdonald-stsci
