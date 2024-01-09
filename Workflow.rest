@@ -86,10 +86,10 @@ git commit -m "JP-nnnn: Adding feature 1" file_names_to_commit
 Note that it's common (and encouraged) practice to include the Jira ticket number as a prefix
 in your commit message. This sets up an automatic link between the Jira ticket and the PR.
 
-You should test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test dependencies:
+You should test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test and documentation dependencies:
 
 ```
-pip install -e .[test]
+pip install -e .[test,docs]
 ```
 
 Sometimes development of a new feature takes a while, and perhaps ``upstream/master`` has passed you by, or you need a bug fix in your feature branch that someone else committed to ``upstream/master``.  So to update your branch with the latest from ``upstream``:
