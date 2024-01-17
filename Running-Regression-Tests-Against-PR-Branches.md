@@ -19,3 +19,5 @@ The branch of jwst has already been selected by the previous steps, but if you n
 git+https://github.com/<username>/stcal.git@<branch>
 
 Press BUILD to start the tests.  A new job should appear on the pipeline's main page.
+
+If you would like to re-run the job on the same branch, e.g. if you commit and push new changes that fix a test failure on a previous run, it is best practice to instantiate a new job (i.e., go through the steps above again) and NOT use the "Replay" button. The reason is that someone else may have changed the configuration of JWST-Developers-Pull-Requests in the meantime.
