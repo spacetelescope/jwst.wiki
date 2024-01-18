@@ -20,4 +20,10 @@ git+https://github.com/<username>/stcal.git@<branch>
 
 Press BUILD to start the tests.  A new job should appear on the pipeline's main page.
 
+## Re-running a Job
+
 If you would like to re-run the job on the same branch, e.g. if you commit and push new changes that fix a test failure from a previous run, it is best practice to instantiate a completely new job (i.e., go through the steps above again). Do not use the "Replay" button. The reason is that someone else may have changed the configuration of JWST-Developers-Pull-Requests in the meantime.
+
+## Running a Subset of Tests
+
+The Jenkins run can be configured to run only a subset of the test suite. Usually, the preferred method to do this is to run the tests locally; see [Maintaining Regression Tests](https://github.com/spacetelescope/jwst/wiki/Maintaining-Regression-Tests). However, in some cases this functionality is useful, e.g., to diagnose why a test passes locally but fails on Jenkins.  To do it, run the Configure steps as above, then on the Pipeline JWST-Developers-Pull-Requests page, modify the PYTEST\_ARGS field. This field accepts any typical arguments to pytest, such as <test\_whatever.py> or <-k name\_of\_test>.
