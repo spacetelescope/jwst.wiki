@@ -73,7 +73,7 @@ The `okify_regtests` script prompts the user to okify or skip failed tests.  The
 To OKify test(s), run the script like so:
 
 ```bash
-$ okify_regtests <build number>
+$ okify_regtests <build number> --job-name JWST-Developers-Pull-Requests
 ```
 
 The script will provide the assertion error, traceback, and request a decision:
