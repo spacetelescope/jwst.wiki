@@ -25,8 +25,11 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 4. Make sure dependencies in `pyproject.toml` are updated. In particular, ensure that `crds`, `stcal`, `stdatamodels`, and `stpipe` include their newest tested versions, and exclude any older versions with incompatible API.
 
-> **Important**\
+> [!IMPORTANT]
 > If `stcal` and `stdatamodels` have new updates that change the API used by `jwst`, make sure to use the relevant reference files on Artifactory when testing.
+
+> [!CAUTION]
+> **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/stcal.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `stcal>=1.5.0`).
 
 5. Update the `requirements-sdp.txt` file, as per its commented instructions.
 
@@ -76,20 +79,20 @@ In the case of a patch release, the release branch will already exist.
    git cherry-pick ...
    ```
 
-   > **Note**\
-   > Alternatively, you can pull **all** changes from `master` into the release branch:
-   > ```shell
-   > git fetch upstream
-   > git pull upstream master
-   > ```
+> [!TIP]
+> Alternatively, you can pull **all** changes from `master` into the release branch:
+> ```shell
+> git fetch upstream
+> git pull upstream master
+> ```
 
 3. Push updates to the upstream remote:
    ```shell
    git push upstream HEAD
    ```
 
-   > **Note**\
-   > If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
+> [!WARNING]
+> If the release branch has diverged from `master`, you will have to run the regression tests on the release branch and have them pass to be able to do the automated release to DMS (see the DMS release section below for details). Additionally, you should tag `main` / `master` with a development tag (i.e. `1.8.9dev`) so the locally-installed version shows correctly.
 
 #### Tips for `git cherry-pick`
 
@@ -104,7 +107,7 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 
 3. If there are conflicts, resolve them before you continue with other commits. In general, start with the oldest commit so that conflicts are minimized.
 
-> **Warning**\
+> [!TIP]
 > Sometimes a commit is a merge commit with more than one parent. The above command will fail with an error message:
 > ```
 > error: Commit f41120e is a merge but no -m option was given.
@@ -260,8 +263,8 @@ If you are making a patch release that required cherry-picking onto the release 
 3. Click the `Build with Parameters` button (the play icon) and set the following parameters:
    - `env`: if the regression test suite for this patch has not diverged from master, use the default (`dev`). Otherwise, use the correct `a.b.c` snapshot on Artifactory.
    - `PYTEST_ARGS`: this parameter can be used to target the build towards tests that need to be "okified", to quickly run them. 
-      > **Important**\
-      > If you use `-k some_test_pattern`, it is also a good idea to add `--no-cov` so that coverage reports of subsets of the tests do not get uploaded.
+> [!IMPORTANT]
+> If you use `-k some_test_pattern`, it is also a good idea to add `--no-cov` so that coverage reports of subsets of the tests do not get uploaded.
 
 4. **Go back to `Configure` and switch the branch back to `*/master` for subsequent jobs.**
 
