@@ -125,14 +125,17 @@ This will take you to the main JWST repository on github.
 PEP8
 ++++
 
+We use ``ruff`` to help us maintain PEP8 standards. Simply run ``ruff check <filename>`` to check style, and ``ruff check --fix <filename>`` to fix style (if you agree with the suggested changes). Custom ``ruff`` settings are defined in this repo's ``pyproject.toml``, but they should be automatically honored when running ``ruff`` locally within the repository.
+
 Notes on how to configure Emacs_ and Vim_ to conform to PEP8.
 
 .. _Emacs: http://astropy.readthedocs.io/en/latest/development/codeguide_emacs.html
 
 .. _Vim: https://realpython.com/blog/python/vim-and-python-a-match-made-in-heaven
 
-We use ``flake8`` to help us maintain PEP8 standards.  The ``flake8`` codes checked are in ``setup.cfg`` in this repo.  Before committing to this repo, simply run
-```
-flake8
-```
-and it will do the same checks as our per-PR CI checks.
+Notes on VSCode extensions for linting_ and formatting_.
+
+.. _linting: https://code.visualstudio.com/docs/python/linting
+
+.. _formatting: https://code.visualstudio.com/docs/python/formatting
+
