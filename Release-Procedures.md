@@ -144,7 +144,7 @@ At this point, you should have the release branch checked out and ready to tag.
 
 # 5. Maintain the stable branch (if necessary)
 
-The `stable` branch points to the latest official release of `jwst`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+The `stable` branch points to the latest official release of `jwst`. If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag. The purpose of the `stable` branch is to be able to point the documentation on RTD to the latest release, as well as the latest commit on the main branch.
 
 ```shell
 git checkout stable
