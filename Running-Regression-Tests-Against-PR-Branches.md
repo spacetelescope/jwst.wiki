@@ -16,7 +16,7 @@ Scroll down and click the "SAVE" button to save your settings and return to the 
 
 The branch of jwst has already been selected by the previous steps, but if you need a dev branch of one or more dependencies, enter them as pip requirements in the OVERRIDE_REQUIREMENTS parameter.  For example, to override stcal to a dev branch, add a line like this:
 
-git+https://github.com/<username>/stcal.git@<branch>
+`git+https://github.com/<username>/stcal.git@<branch>`
 
 Press BUILD to start the tests.  A new job should appear on the pipeline's main page.
 
