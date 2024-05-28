@@ -1,4 +1,8 @@
-### Download and configure jfrog
+# Maintain regression test data
+
+The following instructions are intended to assist in maintaining regression test data for the JWST pipeline, via command-line and interactive tools.
+
+## Download and configure jfrog
 
 1) You need JFROG CLI to talk to Artifactory.  Get it here:
 
@@ -29,9 +33,9 @@
 When you update your AD password, you will need to run `jfrog rt config` again, and just update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
 
-### Regression Tests in the Time of Cholera
+## Running regression tests locally
 
-Lots of us are running regression tests from home right now.  Even on VPN, running the whole suite will need to download ~50GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
+It's good practice to run regression tests with your local repository before running them on the Jenkins server, but running the whole suite will need to download ~80GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
 
 Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  See above.
 
@@ -64,7 +68,7 @@ jfrog rt dl "jwst-pipeline/dev/*" ./
 before you run the tests.
 
 
-### Okify via interactive script
+## Okify via interactive script
 
 This is how we are currently updating truth files on our regression tests.
 
@@ -167,3 +171,31 @@ Every month or two, delete old artifacts:
     jfrog rt del "jwst-pipeline-results/2021-02*"
 
 or whatever pattern deletes artifacts that are over a month old.  This can be done interactively via the web interface too, but it is tedious.
+
+## Upload new data to Artifactory
+
+For new regression tests, you may need to upload new data to the Artifactory server.  This can be done via the command line or the web interface.  New input data for instrument modes should be uploaded to the jwst-pipeline/dev/<instrument>/<mode> directories; the corresponding output truth data should be uploaded to jwst-pipeline/dev/truth/<test-name>.
+
+### Interactive upload
+
+To use the web interface, navigate to the jwst-pipeline project, under the dev folder:
+
+https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline/dev
+
+Make sure you are logged in with your AD credentials.
+
+Click on the folder to upload to, then click the "Deploy" button, at the top-right.  Select "Multiple Deploy" to add multiple files at once. Drag and drop the files you need, or use the "Select File" interface to browse for them.
+
+Make sure the "Target Path" is set to the directory to upload to.  If you need to make a new directory, edit the path to enter the new name.
+
+Click "Deploy" to upload the files.
+
+### Command line upload
+
+To upload a single file:
+
+    jfrog rt u <filename> jwst-pipeline/dev/<path on Artifactory>
+
+To recursively upload multiple files to the corresponding folder on Artifactory:
+
+    jfrog rt u "<top-level folder>/(*)" jwst-pipeline/dev/<top-level folder>/{1} --recursive=True
