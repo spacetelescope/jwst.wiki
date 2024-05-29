@@ -174,13 +174,13 @@ or whatever pattern deletes artifacts that are over a month old.  This can be do
 
 ## Upload new data to Artifactory
 
-For new regression tests, you may need to upload new data to the Artifactory server.  This can be done via the command line or the web interface.  New input data for instrument modes should be uploaded to the jwst-pipeline/dev/<instrument>/<mode> directories; the corresponding output truth data should be uploaded to jwst-pipeline/dev/truth/<test-name>.
+For new regression tests, you may need to upload new data to the Artifactory server.  This can be done via the command line or the web interface.  New input data for instrument modes should be uploaded to the ``jwst-pipeline/dev/<instrument>/<mode>`` directories; the corresponding output truth data should be uploaded to ``jwst-pipeline/dev/truth/<test-name>``.
 
 ### Interactive upload
 
 To use the web interface, navigate to the jwst-pipeline project, under the dev folder:
 
-https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline/dev
+    https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline/dev
 
 Make sure you are logged in with your AD credentials.
 
@@ -188,7 +188,7 @@ Click on the folder to upload to, then click the "Deploy" button, at the top-rig
 
 Make sure the "Target Path" is set to the directory to upload to.  If you need to make a new directory, edit the path to enter the new name.
 
-Click "Deploy" to upload the files.
+Click "Deploy" to upload the files. Note that there is sometimes no obvious visual indicator of progress when uploading multiple files.
 
 ### Command line upload
 
