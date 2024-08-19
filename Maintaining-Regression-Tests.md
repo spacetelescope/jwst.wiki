@@ -30,7 +30,11 @@ The following instructions are intended to assist in maintaining regression test
 
 ### Update jfrog password
 
-When you update your AD password, you will need to run `jfrog config edit https://bytesalad.stsci.edu/artifactory`, and go through the same menu options above to update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
+When you update your AD password, you will need to run 
+
+`jfrog config edit https://bytesalad.stsci.edu/artifactory`
+
+and go through the same menu options above to update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
 
 ## Running regression tests locally
