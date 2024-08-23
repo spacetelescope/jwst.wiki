@@ -47,8 +47,8 @@ If you experience issues with your JFrog configuration, ensure that `jfrog confi
     Xray URL:			https://bytesalad.stsci.edu/xray/
     Mission Control URL:		https://bytesalad.stsci.edu/mc/
     Pipelines URL:		        https://bytesalad.stsci.edu/pipelines/
-    User:	                        emolter
-    Password:			<your-username>
+    User:	                        <your-username>
+    Password:			***
     Default:			true
 
 If it doesn't, it should be fixed with `jfrog config edit` or `jfrog config rm` and re-trying `jfrog config add`.
