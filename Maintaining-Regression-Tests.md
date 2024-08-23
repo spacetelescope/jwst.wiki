@@ -18,8 +18,8 @@ The following instructions are intended to assist in maintaining regression test
 
     and it accepts your AD (Active Directory) credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
 
-       $ jfrog config add https://bytesalad.stsci.edu/artifactory --artifactory-url=https://bytesalad.stsci.edu/artifactory/
-       JFrog platform URL [https://bytesalad.stsci.edu/artifactory/]: 
+       $ jfrog config add https://bytesalad.stsci.edu --artifactory-url=https://bytesalad.stsci.edu/artifactory/
+       JFrog platform URL [https://bytesalad.stsci.edu/]: 
        JFrog Distribution URL (Optional): 
        Access token (Leave blank for username and password/API key): 
        User [<YOUR_USERNAME>]: 
