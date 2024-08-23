@@ -36,6 +36,22 @@ When you update your AD password, you will need to run
 
 and go through the same menu options above to update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
+### JFrog problems
+
+If you experience issues with your JFrog configuration, ensure that `jfrog config show` looks like
+
+    Server ID:			https://bytesalad.stsci.edu
+    JFrog platform URL:		https://bytesalad.stsci.edu/
+    Artifactory URL:		https://bytesalad.stsci.edu/artifactory/
+    Distribution URL:		https://bytesalad.stsci.edu/distribution/
+    Xray URL:			https://bytesalad.stsci.edu/xray/
+    Mission Control URL:		https://bytesalad.stsci.edu/mc/
+    Pipelines URL:		        https://bytesalad.stsci.edu/pipelines/
+    User:	                        emolter
+    Password:			<your-username>
+    Default:			true
+
+If it doesn't, it should be fixed with `jfrog config edit` or `jfrog config rm` and re-trying `jfrog config add`.
 
 ## Running regression tests locally
 
