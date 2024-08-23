@@ -51,7 +51,7 @@ If you experience issues with your JFrog configuration, ensure that `jfrog confi
     Password:			***
     Default:			true
 
-If it doesn't, it should be fixed with `jfrog config edit` or `jfrog config rm` and re-trying `jfrog config add`.
+If it doesn't, it should be fixed, either with `jfrog config edit`, or by running `jfrog config rm` and re-trying `jfrog config add`.
 
 ## Running regression tests locally
 
