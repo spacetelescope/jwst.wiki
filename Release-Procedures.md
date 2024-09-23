@@ -7,17 +7,12 @@ Before starting the release process, ensure that the latest [Jenkins regression 
 
 # 1. Update metadata in the `main` / `master` branch
 
-1. Edit the change log `CHANGES.rst`; in the entry corresponding to your intended release (`a.b.c (unreleased)`), change `unreleased` to the current date in `YYYY-MM-DD` format. Also add a new change log entry above, with the format `a.b.d (unreleased)`.
-   ```diff
-   +0.16.1 (unreleased)
-   +===================
-   +
-   +
-   +
-   -0.16.0 (unreleased)
-   +0.16.0 (2020-05-04)
-   ===================
-   ```
+1. Run `towncrier build` with the desired release version, to build the next changelog entry in `CHANGES.rst` from fragments in the `changes/` directory:
+
+    ```shell
+    pip install towncrier
+    towncrier build --version 0.16.1
+    ```
 
 2. Update the `Software vs DMS build version map` section of `README.md` to show the latest release version, date, and the `CRDS_CONTEXT` this release is being currently tested with (this is usually the current operational context: `crds list --operational-context`).
 
