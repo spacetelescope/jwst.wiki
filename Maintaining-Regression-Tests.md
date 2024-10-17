@@ -94,17 +94,13 @@ This is how we are currently updating truth files on our regression tests.
 
 The `okify_regtests` script prompts the user to okify or skip failed tests.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
 
-To OKify test(s) from a development branch, run the script like so:
+To OKify test(s) from a Github Actions process, run the script like so:
 
 ```bash
-$ okify_regtests <build number> --job-name JWST-Developers-Pull-Requests
+$ okify_regtests <build number> 
 ```
 
-To OKify from the nightly runs, e.g., when a parameter reference file got updated, the job-name should be changed:
-
-```bash
-$ okify_regtests <build number> --job-name JWST
-```
+where the build number is the number designation of the action shown on the run summary page.
 
 The script will provide the assertion error, traceback, and request a decision:
 
