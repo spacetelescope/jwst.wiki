@@ -97,10 +97,10 @@ The `okify_regtests` script prompts the user to okify or skip failed tests.  The
 To OKify test(s) from a Github Actions process, run the script like so:
 
 ```bash
-$ okify_regtests <build number> 
+$ okify_regtests jwst <build number> 
 ```
 
-where the build number is the number designation of the action shown on the run summary page.
+where the build number is the number designation of the action shown at the top of the run summary page.
 
 The script will provide the assertion error, traceback, and request a decision:
 
