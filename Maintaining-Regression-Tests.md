@@ -188,11 +188,11 @@ If the OKify script above does not work for you, then you may have to use the fo
 
 ### Keep Artifactory Tidy
 
-Every month or two, delete old artifacts:
+Following a release, delete any testing artifacts that are more than one build old:
 
     jfrog rt del "jwst-pipeline-results/2021-02*"
 
-or whatever pattern deletes artifacts that are over a month old.  This can be done interactively via the web interface too, but it is tedious.
+or whatever pattern deletes artifacts generated prior to the previous build release date.  This can be done interactively via the web interface too, but it is tedious.
 
 ## Upload new data to Artifactory
 
