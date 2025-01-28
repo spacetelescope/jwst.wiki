@@ -164,6 +164,7 @@ requires a slightly more involved workflow, as follows.
 #. Check out a new branch off of main.
 
 #. Remove the module you want to fix from the per-module ignore lists in **three** places: 
+
    - Inside the file ``.pre-commit-config.yaml`` under the ``numpydoc-validation`` section.
    - Inside the file ``.ruff.toml`` under the header ``[format]``.
    - Inside the file ``.ruff.toml`` under the header ``[lint.per-file-ignores]``.
