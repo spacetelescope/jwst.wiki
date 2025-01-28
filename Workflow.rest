@@ -1,131 +1,189 @@
 General Notes
 +++++++++++++
 
-All changes to the repository are made in branches on the developer's fork of this repository
-and submitted via a pull request (PR).
+* All changes to the repository are made in branches on the developer's fork of this repository and submitted via a pull request (PR).
 
-Each PR should be labeled with a step label (e.g. a PR to refpix should have a label ``refpix``)
-and any other relevant labels.
-Each PR should be assigned a milestone (a build number or a future release version number).
+* Each PR should be labeled with a step label (e.g. a PR to refpix should have a label ``refpix``) and any other relevant labels. These are auto-assigned, but make sure they look correct!
 
-A PR is merged after someone other than the submitter has reviewed and approved it. Usually this is one
-of the maintainers familiar with a particular step or pipeline. If nothing else, simply adding a 
-``LGTM`` comment should be present.
-Trivial changes can be merged by the submitter of the PR (use your best judgement).
-If the changes may affect another step, consider asking that step maintainer to review them.
+* Each PR should be assigned a milestone (a build number or a future release version number).
 
-CI tests will run on the repository and PRs performing as a minimum a PEP8 check and unit
-tests of all steps in the repo.
-Steps that depend on other steps should have some sanity unit tests if possible as well.
+* Each PR should have a changelog entry (or the ``no-changelog-entry-needed`` label as appropriate).
+
+* A PR is merged after someone other than the submitter has reviewed and approved it. Usually this is one of the maintainers familiar with a particular step or pipeline. Trivial changes can be merged by the submitter of the PR (use your best judgement). If the changes may affect another step, consider asking that step maintainer to review them.
+
+* A CI workflow will run on the PR branch, which attempts to make a clean install of the repository, run all the unit tests in several architectures and Python versions, and check for compliance to our code style rules.
+
+* There are additional details on the CONTRIBUTING.md page; please read that too!
 
 
-Example Workflow
-++++++++++++++++
+Setting up the Development Environment
+++++++++++++++++++++++++++++++++++++++
 
-- Fork the main jwst repository
-- Create a local copy ("clone") of the repository you just forked and let it know where the main repository is.
+#. (optional) Create a clean Conda environment (or similar, if you use a different environment manager).
 
-```
-git clone https://github.com/<your-git-user-name>/jwst.git
-cd jwst
-git remote add upstream https://github.com/spacetelescope/jwst.git
-```
+#. Fork the main jwst repository.
 
-An Aside About GitHub Authentication
-------------------------------------
+#. Create a local copy ("clone") of the repository you just forked and let it know where the main repository is.
 
-If you're cloning GitHub repositories using HTTPS, you can use a credential helper to tell Git to remember your GitHub username and password every time it talks to GitHub:
+   ```
+   git clone https://github.com/<your-git-user-name>/jwst.git
+   cd jwst
+   git remote add upstream https://github.com/spacetelescope/jwst.git
+   ```
 
-https://help.github.com/articles/caching-your-github-password-in-git/
+      **NOTE:** If you're cloning GitHub repositories using HTTPS, you can use a credential helper to tell Git to remember
+      your GitHub username and password every time it talks to GitHub:
 
-If you clone GitHub repositories using SSH, then you authenticate using SSH keys instead of a username and password:
+      https://help.github.com/articles/caching-your-github-password-in-git/
 
-https://help.github.com/articles/generating-an-ssh-key/
+      If you clone GitHub repositories using SSH, then you authenticate using SSH keys instead of a username and password:
 
-Back to the Workflow
-++++++++++++++++++++
+      https://help.github.com/articles/generating-an-ssh-key/
 
-You should be able to look at all remotes now and see something like
-```
-% git remote -v
-upstream   https://github.com/spacetelescope/jwst.git (fetch)
-upstream   https://github.com/spacetelescope/jwst.git (push)
-origin     https://github.com/<your-git-user-name>/jwst.git (fetch)
-origin     https://github.com/<your-git-user-name>/jwst.git (push)
-```
+   You should now be able to look at all remotes now and see something like
+   ```
+   % git remote -v
+   upstream   https://github.com/spacetelescope/jwst.git (fetch)
+   upstream   https://github.com/spacetelescope/jwst.git (push)
+   origin     https://github.com/<your-git-user-name>/jwst.git (fetch)
+   origin     https://github.com/<your-git-user-name>/jwst.git (push)
+   ```
 
-The above operations to fork and clone the repo are normally performed once
-(not necessary every time you want to create a new PR branch).
+   The above operations to fork and clone the repo are normally performed once
+   (not necessary every time you want to create a new PR branch).
 
-Now start work on a new feature/change by making a separate branch that tracks ``upstream/main``.
+#. Before making changes, it's useful to install the jwst package in "editable" mode with the contributor
+   (test, documentation, and code style) dependencies:
 
-First, always fetch the ``upstream`` branch to get the latest changes into your clone.
-```
-git fetch upstream
-```
+   ```
+   pip install -e .[contrib]
+   ```
 
-Make a new branch called ``feature1`` off of ``upstream/main``.
+   This configuration allows calls to the pipeline to pick up any changes you've made to the pipeline
+   without having to re-install `jwst` every time you make a change.
 
-```
-git checkout -b feature1 upstream/main
-```
+#. It's strongly recommended to add our pre-commit hook into the repository. ``pre-commit`` should have been installed
+   as part of the ``[contrib]`` dependencies, so just run
 
-You will see a message like the following:
+   ```
+   pre-commit install
+   ```
 
-```
-Branch feature1 set to track upstream/main
-```
+   from the top level of the ``jwst`` repository. This step ensures that all of our code style checks will run every time
+   you make a commit.
 
-Work on this branch until the new feature is ready.  Then commit the changes:
+Contribution Workflow
++++++++++++++++++++++
 
-```
-git add <file_names_to_commmit>
-git commit -m "JP-nnnn: Adding feature 1" file_names_to_commit
-```
+It's finally time to start work on a new feature/change by making a separate branch that tracks ``upstream/main``.
 
-Note that it's common (and encouraged) practice to include the Jira ticket number as a prefix
-in your commit message. This sets up an automatic link between the Jira ticket and the PR.
+#. First, always fetch the ``upstream`` branch to get the latest changes into your clone.
 
-You should test that the changes actually work.  It's easiest to do this by installing the jwst package in "editable" mode with the test and documentation dependencies:
+   ```
+   git fetch upstream
+   ```
 
-```
-pip install -e .[test,docs]
-```
+#. Make a new branch called ``feature1`` off of ``upstream/main``.
 
-Sometimes development of a new feature takes a while, and perhaps ``upstream/main`` has passed you by, or you need a bug fix in your feature branch that someone else committed to ``upstream/main``.  So to update your branch with the latest from ``upstream``:
+   ```
+   git checkout -b feature1 upstream/main
+   ```
 
-```
-git fetch upstream
-git rebase upstream/main
-```
+   You will see a message like the following:
 
-It is better to use ``rebase`` than ``merge``, because the commit log of ``upstream/main`` remains cleaner once your
-branch is merged back in.
+   ```
+   Branch feature1 set to track upstream/main
+   ```
 
-When all changes are made, push to your forked repository (note: you are pushing the new branch 
-to your own forked copy of the main repository):
+#. Work on this branch until the new feature is ready.  Then commit the changes:
 
-```
-git push origin feature1
-```
+   ```
+   git add <file_names_to_commmit>
+   git commit -m "JP-nnnn: Adding feature 1" file_names_to_commit
+   ```
+
+   Note that it's common (and encouraged) practice to include the Jira ticket number as a prefix
+   in your commit message. This sets up an automatic link between the Jira ticket and the PR.
+
+   Sometimes development of a new feature takes a while, and perhaps ``upstream/main`` has passed you by, 
+   or you need a bug fix in your feature branch that someone else committed to ``upstream/main``.
+   So to update your branch with the latest from ``upstream``:
+
+   ```
+   git fetch upstream
+   git rebase upstream/main
+   ```
+
+   It is better to use ``rebase`` than ``merge``, because the commit log of ``upstream/main`` remains cleaner once your
+   branch is merged back in.
+
+#. Run any relevant unit tests and regression tests to ensure the changes actually work.
+   If there are no tests that cover the changes, write one!
+
+#. When all changes are made, push to your forked repository (note: you are pushing the new branch 
+   to your own forked copy of the main repository):
+
+   ```
+   git push origin feature1
+   ```
+
+#. Now go to your forked copy (``http://github.com/<your_github_username>/jwst.git``) to find the branch you just pushed.
+   (There's a link to your github account in the upper right corner of any github page.
+   Clicking on it will take you to your github profile and you can find the repository under the tab ``repositories``.)
+
+   If it's a new branch you will see ``Compare and pull`` tab next to the branch name.
+
+   You can look at the changes online.  If everything looks good, 
+   create a PR against ``upstream/main`` by clicking on the ``Create pull request`` button.
+   This will take you to the main JWST repository on github.
+
+   - Add relevant descriptions, labels, milestones, and ask for a review.
   
-Now go to your forked copy (``http://github.com/<your_github_username>/jwst.git``) to find the branch you just pushed.
-(There's a link to your github account in the upper right corner of any github page. Clicking on it will take you to your github profile and you can find the repository under the tab ``repositories``.)
+   - After the review and when CI and regression tests pass, merge using the web interface.
 
-If it's a new branch you will see ``Compare and pull`` tab next to the branch name.
+Code style
+++++++++++
 
-You can look at the changes online.  If everything looks good, 
-create a PR against ``upstream/main`` by clicking on the ``Create pull request`` button.
-This will take you to the main JWST repository on github.
+We use several tools to help us maintain PEP8-compliant code style and Numpy-style docstrings.
+These tools are all run as part of our pre-commit hook and as part of the CI workflow that runs on every pull request.
+There is additional information about these tools on our CONTRIBUTING.md page.
 
-- Add relevant descriptions, labels, milestones, and ask for a review.
-  
-- After the review and when CI and regression tests pass, merge using the web interface.
+If you've set up ``pre-commit`` as described above, these should all be running automatically every time you make a commit,
+and they should be picking up our repository's custom configurations from the ``pre-commit-config.yaml``, ``pyproject.toml``,
+and ``.ruff.toml`` files.
 
-PEP8
-++++
+Updating a module for code style
+--------------------------------
 
-We use ``ruff`` to help us maintain PEP8 standards. Simply run ``ruff check <filename>`` to check style, and ``ruff check --fix <filename>`` to fix style (if you agree with the suggested changes). Custom ``ruff`` settings are defined in this repo's ``pyproject.toml``, but they should be automatically honored when running ``ruff`` locally within the repository.
+At time of writing (January 2025), new code style rules and checks have been added, but not all of the submodules in the repository
+have been updated with the requisite changes. Updating a module to align with the style rules 
+requires a slightly more involved workflow, as follows.
+
+#. Hopefully you're already set up as described above. If you're not using ``pre-commit`` yet, this might be a good time to start.
+
+#. Check out a new branch off of main.
+
+#. Remove the module you want to fix from the per-module ignore lists in **three** places: 
+   - Inside the file ``.pre-commit-config.yaml`` under the ``numpydoc-validation`` section.
+   - Inside the file ``.ruff.toml`` under the header ``[format]``.
+   - Inside the file ``.ruff.toml`` under the header ``[lint.per-file-ignores]``.
+
+#. From the top level of the JWST repository, run the command 
+
+   ```pre-commit run --all-files```
+
+   This should show all the failing checks for the module you just removed from the ignore lists, and will fix some of them.
+
+#. Fix the problems using a normal git workflow (make changes, ``git add``, ``git commit``.
+   Note that the pre-commit hook that runs every time you ``git commit`` checks ONLY any files that were modified,
+   so it may not pick up every failing style check in the module the way ``pre-commit run --all-files`` will.
+   Note also that if there were any failures, *even if they were auto-fixed*,
+   the commit will fail and you'll need to stage and commit the changes again.
+
+#. Submit the PR! 
+
+IDE-specific style tools
+------------------------
 
 Notes on how to configure Emacs_ and Vim_ to conform to PEP8.
 
