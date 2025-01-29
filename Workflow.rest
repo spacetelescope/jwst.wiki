@@ -181,7 +181,7 @@ requires a slightly more involved workflow, as follows.
    Note also that if there were any failures, *even if they were auto-fixed*,
    the commit will fail and you'll need to stage and commit the changes again.
 
-#. Submit the PR! 
+#. Submit the PR! The ``no-changelog-entry-needed`` tag can be applied, unless you found and fixed a bug while reviewing the code or something like that.
 
 IDE-specific style tools
 ------------------------
