@@ -123,9 +123,46 @@ Say a bug needs to be fixed in `0.16.0`, and is also present in `master`.
 The creation or update of the release branch should have triggered a CI job on GitHub actions. Find the latest build on the release branch in the `Actions` tab:
 https://github.com/spacetelescope/jwst/actions/workflows/ci.yml
 
-# 4. Tag the desired release commit with the release version
+# 4. Prepare `main` / `master` for further development
+
+1. Remove requirements from `requirements-sdp.txt`.
+
+2. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.1.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
+   ```
+   git fetch upstream
+   git checkout upstream/master
+   git tag -a a.b.c.dev -m "development tag after divergence"
+   git push upstream a.b.c.dev
+   ```
+
+# 5. Tag the desired release commit with a pre-release version
 
 At this point, you should have the release branch checked out and ready to tag.
+
+1. Create an annotated tag with a name that matches your intended release:
+   ```shell
+   git tag -a a.b.crc1 -m "JWST DMS Build x.y rc1"
+   ```
+
+2. Push the new tag to the upstream remote:
+   ```shell
+   git push upstream a.b.crc1
+   ```
+
+# 8. Deliver the pre-release RCs to DMS
+
+1. Create a new `stasis` delivery configuration (`.ini`) with a new revision number. See [the documentation](https://github.com/spacetelescope/stasis/blob/master/README.md#step-2-create-a-delivery-configuration) for instructions. Put it on the shared drive, or at a publicly accessible URL.
+2. Run the [`Publish Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml), pointing the `Delivery file` box either to the path on the shared drive, or to a publicly available URL.
+3. Run the [`Index Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) to update the website at https://ssb.stsci.edu/stasis/releases/roman/
+4. Check https://ssb.stsci.edu/stasis/releases/roman/ to see the newest delivered release.
+
+> [!TIP]
+> ## Delivering new revisions of the same version / build
+> To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`Publish Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml) and [`Index Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) workflows.
+
+# 9. Tag the final release commit with the final release version
+
+**Once DMS has identified a commit as suitable for a final release**, you can tag that commit with the final version.
 
 1. Create an annotated tag with a name that matches your intended release:
    ```shell
@@ -137,52 +174,7 @@ At this point, you should have the release branch checked out and ready to tag.
    git push upstream a.b.c
    ```
 
-# 5. Publish to `test.pypi.org`
-
-This step is optional, but it is a good smoke check, especially if there have been any changes to the install procedure (i.e. `setup.py`, `pyproject.toml`) since the last release, or any changes to `README.md` or anything else that gets included in `description` in `pyproject.toml`.
-
-This step requires permissions to write to `test.pypi.org` for `jwst`.
-
-Before proceeding, you will need the `twine` and `build` packages:
-```shell
-pip install twine build
-``` 
-
-1. Checkout the release tag, clean the directory, and make sure umask and permissions are set correctly:
-   ```shell
-   git checkout a.b.c
-   git clean -xdf
-   umask 0022
-   chmod -R a+Xr .
-   ```
-
-2. Check the package setup and create the package sdist and wheel:
-   ```shell
-   python -m build .
-   ```
-
-3. Upload the package to PyPi's test server (you need an account and be added as maintainer):
-   ```shell
-   twine check --strict dist/*
-   twine upload --repository testpypi dist/*
-   ```
-
-4. Check that it looks good on [the test server](https://test.pypi.org/project/jwst/). Make sure it installs without errors in a new environment:
-   ```shell
-   pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple jwst[test]==a.b.c
-   pip install pytest-xdist
-   ```
-
-5. Run the tests on the installed package. Change to a directory that does not contain the `jwst` source and confirm that tests pass on the installed package.
-   ```shell
-   pushd /
-   pytest -n auto --pyargs jwst
-   popd
-   ```
-
-6. If the package looks good on test.pypi.org and installs OK and the tests pass, then proceed.
-
-# 6. Make a GitHub release and publish the package to PyPI
+# 10. Make a GitHub release and publish the package to PyPI
 
 ## Create a new GitHub release
 
@@ -192,7 +184,7 @@ pip install twine build
 
 3. Select the existing tag that you just created and pushed, and title the release `JWST Build x.y rcN`, where `N` is the current release candidate for DMS (we can always remove the `rcN` part from the title later if this turns out to be the final release).
 
-5. `Publish` the release.
+4. `Publish` the release.
 
 ## Validate that the package did publish to PyPI
 
@@ -206,77 +198,7 @@ Additionally, you can test installing the new version with `pip`:
 pip install jwst==a.b.c
 ```
 
-# 7. Prepare `main` / `master` for further development
-
-1. Make sure `CHANGES.rst` has a section for the next release.
-
-2. Remove requirements from `requirements-sdp.txt`.
-
-3. **If the commit with the release tag is not on `main` / `master`**, you should tag the next commit on `main` / `master` with a development tag (i.e. if we just released version `1.2.1` on `release/1.2.x`, the development tag should be `1.2.1.dev` on the `main` / `master` commit directly after the divergence). This allows `setuptools-scm` to show the correct version when installing the package locally (`pip install .`).
-   ```
-   git fetch upstream
-   git checkout upstream/master
-   git tag -a a.b.c.dev -m "development tag after divergence"
-   git push upstream a.b.c.dev
-   ```
-
-# 8. Deliver the release to DMS
-
-If the tagged commit is on the `main` / `master` branch, skip the next section and go to **Run the `JWSTDP` Jenkins job**, below.
-
-### If the tagged commit is on the release branch (cherry-picked or pulled from `main` / `master`)
-
-If you are making a patch release that required cherry-picking onto the release branch, **run the regression tests on that release branch and make sure they pass** so that the build artifacts are created with the correct environment.
-
-1. Use the `Configure` button (the gear icon) on the [`RT / JWST` regression test job on `plwishmaster`](https://plwishmaster.stsci.edu:8081/job/RT/job/JWST), go to the `Pipeline` section, and change the target branch from
-
-   ```
-   Branch Specifier (blank for default): */master
-   ```
-
-   to the tag
-
-   ```
-   Branch Specifier (blank for default): tags/a.b.c
-   ```
-
-2. Automatic publication to Artifactory of the [build artifacts](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/*stable*.txt) only happens when running from the `RT / JWST` job on the `main` / `master` branch. To allow it to publish from a release branch, remove this line in `JenkinsfileRT` from the release branch:
-   ```
-   jobconfig.publish_env_filter = "spacetelescope/master"
-   ```
-
-3. Click the `Build with Parameters` button (the play icon) and set the following parameters:
-   - `env`: if the regression test suite for this patch has not diverged from master, use the default (`dev`). Otherwise, use the correct `a.b.c` snapshot on Artifactory.
-   - `PYTEST_ARGS`: this parameter can be used to target the build towards tests that need to be "okified", to quickly run them. 
-> [!WARNING]
-> If you use `-k some_test_pattern`, you should also add `--no-cov` to avoid uploading a coverage report.
-
-4. **Go back to `Configure` and switch the branch back to `*/master` for subsequent jobs.**
-
-### Run the `JWSTDP` Jenkins job
-
-1. Check the [Artifactory results directory](https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results) for build artifacts from the passing regression tests (`*stable*.txt`).
-
-2. If the regression tests have not passed, you will have to trawl `jwcalibdev` and `boyle` (currently) to get the linux and MacOS build artifacts. Current locations (which get wiped daily) are
-
-   ```
-   jwcalibdev:/data1/jenkins/workspace/RT/JWST/clone/*stable*.txt
-   boyle:/users/iraf/build/boyle/workspace/RT/JWST/clone/*stable*.txt
-   ```
-
-   And push these up to Artifactory at
-
-   ```
-   https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/
-   ```
-
-   The release job will edit the requirements files so that `jwst` will have the specified tag (instead of the git hash from the regression tests run), and it will populate the [new release here](https://github.com/astroconda/astroconda-releases/tree/master/jwstdp).
-
-3. Run the [Jenkins JWSTDP release job](https://plwishmaster.stsci.edu:8081/job/Releases/job/JWSTDP), adding yourself to the `notification_recipients`. Contact Nadia Dencheva if there are any problems.
-
-4. If this is the final release for a build, an announcement email should be sent that includes all of JWST DMS, INS, and Mission Office. This email should include the link to the SDN documentation and installations for how to install the specific build. 
-
-# 9. Update Artifactory regression test data
+# 11. Update Artifactory regression test data
 
 Go to the [Artifactory web interface](https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline) and copy the **passing** test input and truth data from
 
@@ -294,10 +216,13 @@ jwst-pipeline/a.b.c
 
 [[images/bytesalad_copy_dev2.png]]
 
-# 10. Update CRDS `CALVER` and `CRDSCFG`
+# 12. Update CRDS `CALVER` and `CRDSCFG`
 
 CRDS maintains a reference file, `CALVER`, and metadata that are tied to JWST software releases. Review the two substeps that are part of the [CRDS S/W Release Process](https://innerspace.stsci.edu/pages/viewpage.action?pageId=186183604). If either require updates due to a JWST release, file a CCD issue to update CRDS as needed. 
 
 The two subseps are:
 - [Update SYSTEM `CALVER` reference file / AUI web service](https://innerspace.stsci.edu/pages/viewpage.action?pageId=155585055)
 - [Update SYSTEM `CRDSCFG` CRDS repro metadata](https://innerspace.stsci.edu/display/CRDS/Updating+the+SYSTEM+CRDSCFG+repro+metadata)
+
+
+
