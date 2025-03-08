@@ -30,7 +30,7 @@ Before starting the release process, ensure that the latest [regression test run
 
 6. Commit your changes, make a PR, and merge to `main` / `master` on `spacetelescope/jwst`.
 
-If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch. Note that cherry-picked release branches may also need to change `JenkinsfileRT`, so artifact publication happens when then regression tests pass.
+If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch.
 
 # 2. Create or update the release branch
 
