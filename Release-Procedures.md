@@ -3,7 +3,7 @@ This guide assumes that you have cloned `jwst`, and added a remote named `upstre
 git remote add upstream https://github.com/spacetelescope/jwst.git
 ```
 
-Before starting the release process, ensure that the latest [Jenkins regression test run for the `main` / `master` branch](https://plwishmaster.stsci.edu:8081/blue/organizations/jenkins/RT%2FJWST/activity) has passed successfully.
+Before starting the release process, ensure that the latest [regression test run for the `main` / `master` branch](https://github.com/spacetelescope/RegressionTests/actions/workflows/jwst.yml) has passed successfully.
 
 # 1. Update metadata in the `main` / `master` branch
 
