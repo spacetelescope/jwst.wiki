@@ -183,6 +183,21 @@ requires a slightly more involved workflow, as follows.
 
 #. Submit the PR! The ``no-changelog-entry-needed`` tag can be applied, unless you found and fixed a bug while reviewing the code or something like that.
 
+Ignoring style fixes
+--------------------
+
+Sometimes the style checkers find issues that we would like to ignore for some reason. All of the checkers support ignoring specific lines using in-line comments, but these comments have different syntax for the different checkers. Here is a list for convenience:
+
+* **Ruff Linter:** Use ``# noqa: RULEID`` on the same line as the offending text, e.g. ``wcsinfo = datamodel.meta.wcsinfo._instance  # noqa: SLF001``
+
+* **Ruff Formatter:** For a single-line skip, use ``#fmt: skip`` on the same line as the offending text. For a multi-line skip, surround a block of text with ``# fmt: off`` and ``fmt: on``, each on their own lines.
+
+* **Numpydoc:** Use ``# numpydoc ignore=RULEID`` on the same line as the offending text, e.g. ``def tikho_mat(self):  # numpydoc ignore=RT01``
+
+* **Codespell:** Use ``# codespell:ignore varname`` on the same line as the varname it complained about, e.g. ``(!(err = ensure_array(erro, &free_err))) || // codespell:ignore erro`` (note this example is C code). You can also consider whether the word should be added to the "skip" list under ``[tool.codespell]`` in ``pyproject.toml``.
+
+* **Mypy:** Use ``type: ignore[rule-name]``on the same line as the offending text, e.g. ``from jwst.datamodels import ImageModel  # type: ignore[attr-defined]``
+
 IDE-specific style tools
 ------------------------
 
