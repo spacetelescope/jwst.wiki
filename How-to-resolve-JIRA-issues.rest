@@ -5,8 +5,8 @@ If the Pull Request has an JIRA issue associated with it (most should have), aft
 
 - In the pop-up window that appears, set the "Fix Version" number to the DMS build in which this will be released and add a comment mentioning  or linking to the PR number that fixed the issue. This will move the state of the Jira ticket to "Ready For Testing".
 
-- If the issue was created by INS or needs testing by INS leave it at that. (`Resolve Issue -> READY FOR TESTING`)
-- If the issue was created by a team member and has already passed internal testing, move the ticket to **Close**. (`Closed Issue -> CLOSED`)
+- If the issue was created by INS or needs testing by INS leave it at that. (**Resolve Issue -> READY FOR TESTING**)
+- If the issue was created by a team member and has already passed internal testing, move the ticket to **Close**. (**Closed Issue -> CLOSED**)
 
 When in doubt, ask Product Owner or Scrum Lead.
 
