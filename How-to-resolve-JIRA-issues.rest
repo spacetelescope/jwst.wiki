@@ -9,3 +9,5 @@ If the Pull Request has an JIRA issue associated with it (most should have), aft
 - If the issue was created by a team member and has already passed internal testing, move the ticket to **Close**.
 
 When in doubt, ask Product Owner or Scrum Lead.
+
+If JIRA has associated GitHub issue, when the GitHub issue is closed, JIRA would set it to the wrong status. Product Owner or Scrum Lead will clean this up, as needed.
