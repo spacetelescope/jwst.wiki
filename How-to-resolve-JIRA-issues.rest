@@ -11,4 +11,5 @@ If the Pull Request has an JIRA issue associated with it (most should have), aft
 When in doubt, ask Product Owner or Scrum Lead.
 
 Troubleshooting note:
+
 Sometimes, if a Jira ticket has an associated GitHub issue, when the GitHub issue is directly closed, the Jira ticket is set to "Ready for Testing" without setting an appropriate resolution status.  The resolution status cannot be directly set in this state, so in this case, the Jira ticket needs to be reopened, then resolved properly as above. The Product Owner or Scrum Lead will clean this up, as needed.
