@@ -152,13 +152,12 @@ At this point, you should have the release branch checked out and ready to tag.
 # 8. Deliver the pre-release RCs to DMS
 
 1. Create a new `stasis` delivery configuration (`.ini`) with a new revision number. See [the documentation](https://github.com/spacetelescope/stasis/blob/master/README.md#step-2-create-a-delivery-configuration) for instructions. Put it on the shared drive, or at a publicly accessible URL.
-2. Run the [`Publish Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml), pointing the `Delivery file` box either to the path on the shared drive, or to a publicly available URL.
-3. Run the [`Index Pipeline` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) to update the website at https://ssb.stsci.edu/stasis/releases/roman/
-4. Check https://ssb.stsci.edu/stasis/releases/roman/ to see the newest delivered release.
+2. Run the [`STASIS Delivery (Public)` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/stasis_public.yml), pointing the `Delivery file` box either to the path on the shared drive, or to a publicly available URL.
+3. Check https://ssb.stsci.edu/stasis/releases/jwst/ to see the newest delivered release.
 
 > [!TIP]
 > ## Delivering new revisions of the same version / build
-> To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`Publish Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_run.yml) and [`Index Pipeline`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/pipeline_index.yml) workflows.
+> To deliver another revision of the same version, increment the `meta.rc` number in the delivery configuration file (`.ini`), then re-run the [`STASIS Delivery (Public)`](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/stasis_public.yml) workflow.
 
 # 9. Tag the final release commit with the final release version
 
