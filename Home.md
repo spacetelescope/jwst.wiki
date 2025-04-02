@@ -13,4 +13,3 @@ These pages contain information about contributing to and maintaining the JWST c
 * [[Release procedures]]
 * [[Reviewing a Pull request]]
 * [[Running Regression Tests Against PR Branches]]
-* [[Maintainers]]
