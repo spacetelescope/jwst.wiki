@@ -53,15 +53,17 @@ If you experience issues with your JFrog configuration, ensure that `jfrog confi
 
 If it doesn't, it should be fixed, either with `jfrog config edit`, or by running `jfrog config rm` and re-trying `jfrog config add`.
 
+If your config shows a different Server ID (say, you set it up a looooong time ago and forgot about it), do an edit on that ID instead and put in your new credentials to fix authentication problem.
+
 ## Running regression tests locally
 
 It's good practice to run regression tests with your local repository before running them on the Jenkins server, but running the whole suite will need to download ~80GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
 
-Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  See above.
+Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  See above. If you do not have it in your PATH, you can still call it but you have to provide full path to the executable in every command line call.
 
 All interactions with https://bytesalad.stsci.edu/artifactory need to be done on VPN.  It is only available on the internal network.
 
-If you want to store the test suite in `$HOME` for example, make a directory and then do the sync:
+If you want to store the test suite in `$HOME` for example (important note for Linux users, do not use `$HOME`, set up the `test_bigdata` path on a disk close to the CPU, e.g., `/internal/1/`), make a directory and then do the sync:
 
 ```
 $ mkdir ~/test_bigdata
@@ -78,7 +80,7 @@ Then add
 export TEST_BIGDATA=$HOME/test_bigdata/
 ```
 
-to your `.bash_profile` and you're good to go.  Some of the files can change day-to-day, so just remember to do
+to your `.bash_profile` (or whatever shell script you source on login) and you're good to go.  Some of the files can change day-to-day, so just remember to do
 
 ```
 cd ~/test_bigdata/jwst-pipeline
@@ -87,6 +89,13 @@ jfrog rt dl "jwst-pipeline/dev/*" ./
 
 before you run the tests.
 
+Usually you do not want to run the full suite every time during development because it takes a very long time. If you want to target a particular test function do this at the root directory of your source checkout:
+
+```
+pytest jwst/regtest/test_module.py -k test_function_name --bigdata --slow --run-slow --basetemp=/path/to/pytest_tmp
+```
+
+where you replace `test_module.py` with actual test module filename, `test_function_name` with the actual test function name, and `/path/to/pytest_tmp` with a directory pytest should use to dump test output files. If `--basetemp` is not given, `/tmp` will be used by default and on Linux, you might get `OSError` when disk space quota runs out. For why you need both `--slow --run-show` to run a test marked as "slow", see https://github.com/spacetelescope/jwst/issues/9369
 
 ## Okify via interactive script
 
