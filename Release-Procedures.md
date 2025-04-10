@@ -26,9 +26,7 @@ Before starting the release process, ensure that the latest [regression test run
 > [!CAUTION]
 > **PyPI will reject any submission with Git dependencies in its metadata** (i.e. `git+https://github.com/spacetelescope/stcal.git@main`). Dependencies **must** be defined against a released version available on PyPI (i.e. `stcal>=1.5.0`).
 
-5. Update the `requirements-sdp.txt` file, as per its commented instructions.
-
-6. Commit your changes, make a PR, and merge to `main` / `master` on `spacetelescope/jwst`.
+5. Commit your changes, make a PR, and merge to `main` / `master` on `spacetelescope/jwst`.
 
 If this release is a cherry-picked patch to an release branch, make the changes on the `master` branch first, then cherry-pick and modify as needed over to the release branch.
 
