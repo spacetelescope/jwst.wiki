@@ -101,7 +101,7 @@ where you replace `test_module.py` with actual test module filename, `test_funct
 
 This is how we are currently updating truth files on our regression tests.
 
-The `okify_regtests` script prompts the user to okify or skip failed tests.  The script relies on JFrog CLI (see [below](#basic-test-inputtruth-updates) for instructions on installing and configuring JFrog CLI).
+The `okify_regtests` script prompts the user to okify or skip failed tests.  The script relies on JFrog CLI (see [above](#download-and-configure-jfrog) for instructions on installing and configuring JFrog CLI).
 
 To OKify test(s) from a Github Actions process, run the script like so:
 
