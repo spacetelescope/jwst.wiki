@@ -95,7 +95,7 @@ Usually you do not want to run the full suite every time during development beca
 pytest jwst/regtest/test_module.py -k test_function_name --bigdata --slow --run-slow --basetemp=/path/to/pytest_tmp
 ```
 
-where you replace `test_module.py` with actual test module filename, `test_function_name` with the actual test function name, and `/path/to/pytest_tmp` with a directory pytest should use to dump test output files. If `--basetemp` is not given, `/tmp` will be used by default and on Linux, you might get `OSError` when disk space quota runs out. For why you need both `--slow --run-show` to run a test marked as "slow", see https://github.com/spacetelescope/jwst/issues/9369
+where you replace `test_module.py` with actual test module filename, `test_function_name` with the actual test function name, and `/path/to/pytest_tmp` with a directory pytest should use to dump test output files. If `--basetemp` is not given, `/tmp` will be used by default and on Linux, you might get `OSError` when disk space quota runs out. For why you need both `--slow --run-slow` to run a test marked as "slow", see https://github.com/spacetelescope/jwst/issues/9369
 
 ## Okify via interactive script
 
