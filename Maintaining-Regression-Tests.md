@@ -117,7 +117,7 @@ The script will provide the assertion error, traceback, and request a decision:
 Downloading test okify artifacts to local directory /var/folders/jg/by5st33j7ps356dgb4kn8w900001n5/T/tmpd5rxjrx0
 24 failed tests to okify
 ----------------------------------------------------------------- test_name -----------------------------------------------------------------
-run_pipelines = {'input': '/data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/jw0072101...h_remote': 'jwst-pipeline/dev/truth/test_nircam_tsgrism_stages/jw00721012001_03103_00001-seg001_nrcalong_calints.fits'}
+run_pipelines = {'input': '.../test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/jw0072101...h_remote': 'jwst-pipeline/dev/truth/test_nircam_tsgrism_stages/jw00721012001_03103_00001-seg001_nrcalong_calints.fits'}
 fitsdiff_default_kwargs = {'atol': 1e-07, 'ignore_fields': ['DATE', 'CAL_VER', 'CAL_VCS', 'CRDS_VER', 'CRDS_CTX', 'NAXIS1', ...], 'ignore_hdus': ['ASDF'], 'ignore_keywords': ['DATE', 'CAL_VER', 'CAL_VCS', 'CRDS_VER', 'CRDS_CTX', 'NAXIS1', ...], ...}
 suffix = 'calints'
 
@@ -137,8 +137,8 @@ suffix = 'calints'
 >       assert diff.identical, diff.report()
 E       AssertionError: 
 E          fitsdiff: 4.0
-E          a: /data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
-E          b: /data1/jenkins/workspace/RT/JWST/clone/test_outputs/popen-gw28/test_nircam_tsgrism_run_pipelines0/truth/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+E          a: .../jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+E          b: .../truth/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
 E          HDU(s) not to be compared:
 E           ASDF
 E          Keyword(s) not to be compared:
@@ -159,45 +159,28 @@ E
 E       assert False
 E        +  where False = <astropy.io.fits.diff.FITSDiff object at 0x7fb1d9ed2950>.identical
 
-../../../jwst/regtest/test_nircam_tsgrism.py:48: AssertionError
+jwst/regtest/test_nircam_tsgrism.py:48: AssertionError
 ---------------------------------------------------------------------------------------------------------------------------------------------
-OK: jwst-pipeline-results/2020-02-11_jenkins-RT-JWST-540_0/test_nircam_tsgrism_stage2/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
+OK: jwst-pipeline-results/.../test_nircam_tsgrism_stage2/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
 --> jwst-pipeline/dev/truth/test_nircam_tsgrism_stages/jw00721012001_03103_00001-seg001_nrcalong_calints.fits
 ---------------------------------------------------------------------------------------------------------------------------------------------
 Enter 'o' to okify, 's' to skip:
 ```
 
-Choosing 'o' will cause the script to overwrite the artifactory truth file with the result file from the failed test run.  's' will ignore this diff output and move on to the next.
+Choosing 'o' will cause the script to overwrite the artifactory truth file with the result file from the failed test run, while 's' will ignore this diff output and move on to the next.
 
 ### Okify by hand on Artifactory
 
-If the OKify script above does not work for you, then you may have to use the following method.
+If the OKify script above does not work for you, then you may have to use the following method:
 
-1) You need JFROG CLI to talk to Artifactory.  See above.
+1. You need JFROG CLI to talk to Artifactory.  See above.
+2. Find out what truth files need updating by looking at the test results.
+3. Find the results for the failed tests at https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/ , where there is a directory with test results for each build ordered by date. Old builds are retained until they are purged manually, usually before a new JWST delivery (see below).
+4. Copy these files from ``jwst-pipeline-results`` to ``jwst-pipeline/dev/truth``, using the dropdown menu in the upper right, making sure the the correct path and file names are used.
 
-2) Find out what truth files need updating by looking at the test results.  So this failed result:
+### Keep Artifactory tidy
 
-       https://plwishmaster.stsci.edu:8081/job/RT/job/JWST/9/testReport/jwst.tests_nightly.general.miri.test_miri_lrs_bkgnod/TestSpec2Pipeline/test_mrs2pipeline1/
-
-    I look at the Standard Output to find
-
-       Renamed jw80500018001_02101_00002_MIRIFUSHORT_s3d.fits as new 'truth' file: jw80500018001_02101_00002_MIRIFUSHORT_s3d_ref.fits
-
-    And then if I look further up at the start of the error message I can find where this has been dumped in jwcalibdev:
-
-       /data1/jenkins/workspace/RT/JWST/test_outputs/test_mrs2pipeline10/jw80500018001_02101_00002_MIRIFUSHORT_x1d_ref.fits
-
-3) Find the results for the failed tests here
-
-       https://bytesalad.stsci.edu/artifactory/jwst-pipeline-results/
-
-   There is a directory with test results for each build ordered by date.  Only the most recent builds are retained.
-
-4) Copy these files from ``jwst-pipeline-results`` to ``jwst-pipeline/dev``, using the dropdown menu in the upper right, making sure the the correct path and file names are used.
-
-### Keep Artifactory Tidy
-
-Following a release, delete any testing artifacts that are more than one build old:
+Following a release, delete any testing artifacts that are more than one build old; e.g.:
 
     jfrog rt del "jwst-pipeline-results/2021-02*"
 
@@ -209,13 +192,13 @@ For new regression tests, you may need to upload new data to the Artifactory ser
 
 ### Interactive upload
 
-To use the web interface, navigate to the jwst-pipeline project, under the dev folder:
+To use the web interface, navigate to the ``jwst-pipeline`` project, under the ``dev`` folder:
 
     https://bytesalad.stsci.edu/ui/repos/tree/General/jwst-pipeline/dev
 
 Make sure you are logged in with your AD credentials.
 
-Click on the folder to upload to, then click the "Deploy" button, at the top-right.  Select "Multiple Deploy" to add multiple files at once. Drag and drop the files you need, or use the "Select File" interface to browse for them.
+Click on the folder to upload to, then click the "Deploy" button at the top-right.  Select "Multiple Deploy" to add multiple files at once. Drag and drop the files you need, or use the "Select File" interface to browse for them.
 
 Make sure the "Target Path" is set to the directory to upload to.  If you need to make a new directory, edit the path to enter the new name.
 
@@ -229,4 +212,4 @@ To upload a single file:
 
 To recursively upload multiple files to the corresponding folder on Artifactory:
 
-    jfrog rt u "<top-level folder>/(*)" jwst-pipeline/dev/<top-level folder>/{1} --recursive=True
+    jfrog rt u '<top-level folder>/(**)' 'jwst-pipeline/dev/<top-level folder>/{1}'
