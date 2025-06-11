@@ -225,7 +225,7 @@ test_script =
     python -m pip freeze
     mamba info
 ```
-</summary>
+</details>
 
 2. Run the [`STASIS Delivery (Public)` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/stasis_public.yml), pointing the `Delivery file` box either to the path on the shared drive, or to a publicly available URL.
 3. Check https://ssb.stsci.edu/stasis/releases/jwst/ to see the newest delivered release.
