@@ -150,6 +150,83 @@ At this point, you should have the release branch checked out and ready to tag.
 # 8. Deliver the pre-release RCs to DMS
 
 1. Create a new `stasis` delivery configuration (`.ini`) with a new revision number. See [the documentation](https://github.com/spacetelescope/stasis/blob/master/README.md#step-2-create-a-delivery-configuration) for instructions. Put it on the shared drive, or at a publicly accessible URL.
+
+<details><summary>example of a delivery configuration...</summary>
+
+```ini
+[default]
+
+[meta]
+mission = jwst
+name = JWSTDP
+version = 1.18.1
+rc = 1
+final = false
+python = 3.11
+
+[conda]
+installer_name = Miniforge3
+installer_version = 24.9.0-0
+installer_platform = {{env:STASIS_CONDA_PLATFORM}}
+installer_arch = {{env:STASIS_CONDA_ARCH}}
+installer_baseurl = https://github.com/conda-forge/miniforge/releases/download/{{conda.installer_version}}
+pip_packages =
+    jwst[sdp]==1.18.1
+
+[runtime]
+PYTHONUNBUFFERED = 1
+TEST_BIGDATA = https://bytesalad.stsci.edu/artifactory
+CRDS_CONTEXT = jwst_1364.pmap
+CRDS_CACHE = ./crds_cache
+CRDS_SERVER_URL = https://jwst-crds.stsci.edu
+CRDS_CLIENT_RETRY_COUNT = 3
+CRDS_CLIENT_RETRY_DELAY_SECONDS = 20
+
+[test:jwst]
+repository = https://github.com/spacetelescope/jwst
+script_setup =
+    pip install --force-reinstall -U certifi
+    pip install -e ".[test]"
+    pip install -r requirements-sdp.txt
+    pip install pytest-xdist
+script =
+    pytest -s \
+        -v \
+        -r=fEsx \
+        --bigdata \
+        --env="1.18.0" \
+        --slow \
+        -n $(( $CPU_COUNT )) \
+        --dist=loadscope \
+        --basetemp="{{ func:basetemp_dir() }}" \
+        --junitxml="{{ func:junitxml_file() }}"
+
+[deploy:artifactory:test results]
+files =
+    {{ storage.results_dir }}/results-*.xml
+dest = {{ meta.mission }}/{{ info.build_name }}/results/
+
+[deploy:artifactory:delivery]
+files =
+    {{ storage.output_dir }}/**
+dest = {{ meta.mission }}/{{ info.build_name }}/
+
+[deploy:docker]
+registry = bytesalad.stsci.edu
+image_compression = zstd -v -9 -c
+build_args =
+    SNAPSHOT_INPUT={{ info.release_name }}.yml
+    SNAPSHOT_PKGDIR=packages
+tags =
+    {{ meta.name }}:{{ info.build_number }}-py{{ meta.python_compact }}
+    {{ deploy.docker.registry }}/{{ meta.name }}:{{ info.build_number }}-py{{ meta.python_compact }}
+test_script =
+    source /etc/profile
+    python -m pip freeze
+    mamba info
+```
+</summary>
+
 2. Run the [`STASIS Delivery (Public)` workflow](https://github.com/spacetelescope/datapipeline-workflows/actions/workflows/stasis_public.yml), pointing the `Delivery file` box either to the path on the shared drive, or to a publicly available URL.
 3. Check https://ssb.stsci.edu/stasis/releases/jwst/ to see the newest delivered release.
 
