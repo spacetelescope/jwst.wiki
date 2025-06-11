@@ -87,6 +87,12 @@ cd ~/test_bigdata/jwst-pipeline
 jfrog rt dl "jwst-pipeline/dev/*" ./
 ```
 
+or if you want to make sure deletions are also sync-ed
+
+```
+jfrog rt dl "jwst-pipeline/dev/*" ./ --sync-deletes dev
+```
+
 before you run the tests.
 
 Usually you do not want to run the full suite every time during development because it takes a very long time. If you want to target a particular test function do this at the root directory of your source checkout:
