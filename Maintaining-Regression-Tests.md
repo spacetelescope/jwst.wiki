@@ -57,7 +57,7 @@ If your config shows a different Server ID (say, you set it up a looooong time a
 
 ## Running regression tests locally
 
-It's good practice to run regression tests with your local repository before running them on the Jenkins server, but running the whole suite will need to download ~80GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
+It's good practice to run regression tests with your local repository before running them on GitHub Actions, but running the whole suite will need to download ~80GB of data.  And even single tests can spend more time downloading the data files than running the test.  So to make this a bit quicker to iterate, you can cache the whole test suite input and truth data locally.  Here's how:
 
 Make sure you have `jfrog cli` installed and in your path, say `~/bin/`.  See above. If you do not have it in your PATH, you can still call it but you have to provide full path to the executable in every command line call.
 
