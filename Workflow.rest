@@ -171,7 +171,9 @@ requires a slightly more involved workflow, as follows.
 
 #. From the top level of the JWST repository, run the command 
 
-   ```pre-commit run --all-files```
+   ```
+   pre-commit run --all-files
+   ```
 
    This should show all the failing checks for the module you just removed from the ignore lists, and will fix some of them.
 
