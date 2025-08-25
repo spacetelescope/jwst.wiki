@@ -197,7 +197,7 @@ Use JP-4099_ for reference and obtain the ``clang-format`` file, a configuration
 Once you have saved the configuration file, format C code according to ``clang-format`` do the following:
 
    - Create a conda environment.
-   - Activate the conda environment run ``pip install clang-format``.
+   - Activate the conda environment, then run ``pip install clang-format``.
    - To format a C file, run ``clang-format --style='file:<configuration file>' -i <C file>``
 
 Ignoring style fixes
