@@ -185,6 +185,15 @@ requires a slightly more involved workflow, as follows.
 
 #. Submit the PR! The ``no-changelog-entry-needed`` tag can be applied, unless you found and fixed a bug while reviewing the code or something like that.
 
+Updating C code style
+--------------------------------
+
+Use JP-4099 (https://jira.stsci.edu/browse/JP-4099) for reference and obtain the ``clang-format`` file, a configuration file, attached to this ticket and save it to a convenient location on your computer; typically it is saved as a ``.`` file in the home directory.  Once you have saved this co format C code according to ``clang-format`` do the following:
+
+   - Create a conda environment.
+   - Activate the conda environment run ``pip install clang-format``.
+   - To format a C file, run ``clang-format --style='file:<configuration file>' -i <C file>``
+
 Ignoring style fixes
 --------------------
 
