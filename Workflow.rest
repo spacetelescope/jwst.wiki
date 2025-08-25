@@ -188,7 +188,7 @@ requires a slightly more involved workflow, as follows.
 Updating C code style
 --------------------------------
 
-Use JP-4099 (https://jira.stsci.edu/browse/JP-4099) for reference and obtain the ``clang-format`` file, a configuration file, attached to this ticket and save it to a convenient location on your computer; typically it is saved as a ``.`` file in the home directory.  Once you have saved this co format C code according to ``clang-format`` do the following:
+Use JP-4099 (https://jira.stsci.edu/browse/JP-4099) for reference and obtain the ``clang-format`` file, a configuration file, attached to this ticket and save it to a convenient location on your computer; typically it is saved as a ``.`` file in the home directory.  A complete list of the configuration options for the configuration file is at https://clang.llvm.org/docs/ClangFormatStyleOptions.html.  Once you have saved the configuration file, format C code according to ``clang-format`` do the following:
 
    - Create a conda environment.
    - Activate the conda environment run ``pip install clang-format``.
