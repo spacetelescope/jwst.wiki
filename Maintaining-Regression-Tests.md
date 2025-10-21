@@ -16,7 +16,7 @@ The following instructions are intended to assist in maintaining regression test
 
     https://bytesalad.stsci.edu/artifactory/
 
-    and it accepts your AD (Active Directory) credentials. It will save these to a profile in `$HOME/.jfrog/` so you don't have to enter them every time you use it.  To configure:
+    and it accepts your AD (Active Directory) credentials. On your Artifactory profile page, generate a personal access token and copy it to clipboard. Then add it to your local jfrog profile using the config command:
 
        $ jfrog config add https://bytesalad.stsci.edu --artifactory-url=https://bytesalad.stsci.edu/artifactory/
        JFrog platform URL [https://bytesalad.stsci.edu/]: 
@@ -28,7 +28,7 @@ The following instructions are intended to assist in maintaining regression test
        [Info] Encrypting password...
 
 
-### Update jfrog password
+### Update jfrog password (No longer necessary?)
 
 When you update your AD password, you will need to run 
 
