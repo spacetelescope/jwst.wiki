@@ -38,7 +38,7 @@ and go through the same menu options above to update the password, which it will
 
 #### Token versus AD credentials
 
-Some developers have had issues with the AD credential system while using the jfrog CLI. An alternative approach is to generate an identity token from your Artifactory profile page. Then, rather than enter your AD credentials in the config update command above, enter the access token.
+Some developers have had issues with the AD credential system while using the jfrog CLI. An alternative approach is to generate an identity token from your Artifactory profile page (once logged in, this URL should take you to your profile: https://bytesalad.stsci.edu/ui/user_profile .) Then, rather than enter your AD credentials in the config update command above, enter the access token.
 
 
 ### JFrog problems
