@@ -36,6 +36,11 @@ When you update your AD password, you will need to run
 
 and go through the same menu options above to update the password, which it will cache (encrypted).  Be sure to leave "Access Token" blank at the prompt, so it instead gets your AD username and password.
 
+#### Token versus AD credentials
+
+Some developers have had issues with the AD credential system while using the jfrog CLI. An alternative approach is to generate an identity token from your Artifactory profile page. Then, rather than enter your AD credentials in the config update command above, enter the access token.
+
+
 ### JFrog problems
 
 If you experience issues with your JFrog configuration, ensure that `jfrog config show` looks like
