@@ -9,6 +9,7 @@ These pages contain information about contributing to and maintaining the JWST c
   * [[Writing regression tests]]
 
 ## Maintainers
+* [Expertise list](https://innerspace.stsci.edu/spaces/SCSB/pages/575348606/JWST+calibration+pipeline+maintainers)
 * [[Maintaining Regression Tests]]
 * [[Release procedures]]
 * [[Reviewing a Pull request]]
