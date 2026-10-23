@@ -1,71 +1,73 @@
 Overview
 ++++++++
 
-* The workflow is as follows: every test file requires a dictionary called `INPUT_DATA` that contains all RT used in the file and all pertinent information about each data file is contained in the object as defiled by the `RTFile` dataclass in `regtestdata`. E.g. this is an excerpt from the dictionary in the `miri_lrs_slitless` test:
+* The workflow is as follows: every test file requires a dictionary called ``INPUT_DATA`` that contains all RT used in the file and all pertinent information about each data file is contained in the object as defiled by the ``RTFile`` dataclass in ``regtestdata``. E.g. this is an excerpt from the dictionary in the ``miri_lrs_slitless`` test:
     
-    ```
-    INPUT_DATA_PATH = "rtdata/miri/lrs"
-    INPUT_DATA = {
-        "tso3_calints": RTFile(
-            file_name="jw01536028001_03103_00001-seg002_mirimage_calints.fits",
-            path=INPUT_DATA_PATH,
-        ),
-        "det1_uncal": RTFile(
-            file_name="jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits",
-            path=INPUT_DATA_PATH,
-            from_mast=True,
-            callback_function="trim_uncal",
-        ),
-       "tso3_asn": RTFile(
-            file_name="jw01536-o028_mod_tso3_00001_asn.json",
-            path=INPUT_DATA_PATH,
-            from_mast=True,
-            asn_files=[
-                "jw01536028001_03103_00001-seg001_mirimage_calints.fits",
-                "jw01536028001_03103_00001-seg002_mirimage_calints.fits",
-            ],
-            asn_files_from_mast=True,
-            callback_function="N/A",
-            comment="N/A",
-    }
-    ```
+```
+INPUT_DATA_PATH = "rtdata/miri/lrs"
+INPUT_DATA = {
+    "tso3_calints": RTFile(
+        file_name="jw01536028001_03103_00001-seg002_mirimage_calints.fits",
+        path=INPUT_DATA_PATH,
+    ),
+    "det1_uncal": RTFile(
+        file_name="jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits",
+        path=INPUT_DATA_PATH,
+        from_mast=True,
+        callback_function="trim_uncal",
+    ),
+   "tso3_asn": RTFile(
+        file_name="jw01536-o028_mod_tso3_00001_asn.json",
+        path=INPUT_DATA_PATH,
+        from_mast=True,
+        asn_files=[
+            "jw01536028001_03103_00001-seg001_mirimage_calints.fits",
+            "jw01536028001_03103_00001-seg002_mirimage_calints.fits",
+        ],
+        asn_files_from_mast=True,
+        callback_function="N/A",
+        comment="N/A",
+}
+```
 
 * The motive of this workflow is to easily see all data used in a test file and immediately know if it comes from MAST and is modified and see how, or if it was created for the test and see how this was done.
 
-* The `rtdtu` tool in `grit`, uses the structures defined here to search MAST for updates, apply the modifications as necessary, or re-create the made-up data.
+* The ``rtdtu`` tool in ``grit``, uses the structures defined here to search MAST for updates, apply the modifications as necessary, or re-create the made-up data.
 
 
-The `RTFile` dataclass
+The ``RTFile`` dataclass
 ++++++++++++++++++++++
 
 The dataclass contains the following attributes:
 
-* `file_name` = string, the file basename.
+* ``file_name`` = string, the file basename.
 
-* `path` = string, the Artifactory path (do not include `dev/`).
+* ``path`` = string, the Artifactory path (do not include ``dev/``).
 
-* `from_mast` = boolean, True if the file comes from MAST, even if it is later modified. Default is False.
+* ``from_mast`` = boolean, True if the file comes from MAST, even if it is later modified. Default is False.
 
-* `callback_funcion` = string, the name of the function that modified the file, if applicable. Default is "N/A".
+* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A".
 
-* `comment` = string, any notes specific to the data file. Default is "N/A".
+* ``comment`` = string, any notes specific to the data file. Default is "N/A".
 
-* `asn_files` = list, all asn members in the asn file given in `file_name`. Default is an empty list. If an asn file is provided in `file_name` and `asn_files` is empty, the dataclass will raise a `ValueError`.
+* ``asn_files`` = list, all asn members in the asn file given in ``file_name``. Default is an empty list. If an asn file is provided in ``file_name`` and ``asn_files`` is empty, the dataclass will raise a ``ValueError``.
 
-* `asn_files_from_mast` = boolean, True if all the member files come from MAST. Default is True.
-
-
-The `RTFile` dataclass has a couple of useful properties:
-
-* `root_name` will return a string of the root of the base name without the pipeline suffix. E.g. in the dictionary above, `INPUT_DATA["det1_uncal"].root_name` will return `jw01281001001_04103_00001-seg002_mirimage_mod`.
-
-* `full_path` will return a string of the full path for the file, e.g. `INPUT_DATA["det1_uncal"].full_path` will return `rtdata/miri/lrs/jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits`.
+* ``asn_files_from_mast`` = boolean, True if all the member files come from MAST. Default is True.
 
 
-Interaction of `RTFile` with `rtdtu`
-++++++++++++++++++++++++++++++++++++
+The ``RTFile`` dataclass has a couple of useful properties:
 
-The `rtdtu` tool uses the attributes of the `RTFile` dataclass in the function `rtdtu_utils.get_rt_files` to create a list of all data files used under `jwst.regtest`. If this list is empty, `rtdtu` will exit with `Exception: Modules not yet updated with INPUT_DATA and RTFile.` If the list is not empty, then the tool will search MAST for updates for all data that have the flag `from_mast=True`. The tool can be run for a list of specific test names or a list of  Artifactory paths, and it can also be told to recreate the files with the flag `from_mast=False`. The `rtdtu` tool will use the function name in `callback_funcion` to either modify the MAST files or recreate the non-MAST files.
+* ``root_name`` will return a string of the root of the base name without the pipeline suffix. E.g. in the dictionary above, ``INPUT_DATA["det1_uncal"].root_name`` will return ``jw01281001001_04103_00001-seg002_mirimage_mod``.
+
+* ``full_path`` will return a string of the full path for the file, e.g. ``INPUT_DATA["det1_uncal"].full_path`` will return ``rtdata/miri/lrs/jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``.
+
+For an example in a regression test see: [[Writing regression tests]]
+
+
+Interaction of ``RTFile`` with ``rtdtu``
++++++++++++++++++++++++++++++++++++++++
+
+The ``rtdtu`` tool uses the attributes of the ``RTFile`` dataclass in the function ``rtdtu_utils.get_rt_files`` to create a list of all data files used under ``jwst.regtest``. If this list is empty, ``rtdtu`` will exit with ``Exception: Modules not yet updated with INPUT_DATA and RTFile.`` If the list is not empty, then the tool will search MAST for updates for all data that have the flag ``from_mast=True``. The tool can be run for a list of specific test names or a list of  Artifactory paths, and it can also be told to recreate the files with the flag ``from_mast=False``. The ``rtdtu`` tool will use the function name in ``callback_funcion`` to either modify the MAST files or recreate the non-MAST files.
 
 
 
