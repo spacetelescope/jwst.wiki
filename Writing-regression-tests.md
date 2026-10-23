@@ -53,7 +53,7 @@ def test_miri_image2_cal(rtdata, fitsdiff_default_kwargs):
     collect_pipeline_cfgs("config")
     args = ["config/calwebb_image2.cfg", rtdata.input]
     Step.from_cmdline(args)
-    rtdata.output = INPUT_DATA[image2_rate].root_name + "_cal.fits"
+    rtdata.output = INPUT_DATA["image2_rate"].root_name + "_cal.fits"
 
     rtdata.get_truth("truth/test_miri_image2_cal/jw00001001001_01101_00001_mirimage_cal.fits")
 
