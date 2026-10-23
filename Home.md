@@ -6,6 +6,7 @@ These pages contain information about contributing to and maintaining the JWST c
 ## Contributors
 * How to make a contribution
   * [[Workflow for contributors| https://github.com/spacetelescope/jwst/wiki/Workflow]]
+  * [[How to set the regression test data in a test]]
   * [[Writing regression tests]]
 
 ## Maintainers
