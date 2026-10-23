@@ -57,11 +57,9 @@ The dataclass contains the following attributes:
 
 The ``RTFile`` dataclass has a couple of useful properties:
 
-* ``root_name`` will return a string of the root of the base name without the pipeline suffix. E.g. in the dictionary above, ``INPUT_DATA["det1_uncal"].root_name`` will return 
-``jw01281001001_04103_00001-seg002_mirimage_mod``.
+* ``root_name`` will return a string of the root of the base name without the pipeline suffix. E.g. in the dictionary above, ``INPUT_DATA["det1_uncal"].root_name`` will return ``jw01281001001_04103_00001-seg002_mirimage_mod``.
 
-* ``full_path`` will return a string of the full path for the file, e.g. ``INPUT_DATA["det1_uncal"].full_path`` will return 
-``rtdata/miri/lrs/jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``.
+* ``full_path`` will return a string of the full path for the file, e.g. ``INPUT_DATA["det1_uncal"].full_path`` will return ``rtdata/miri/lrs/jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``.
 
 For an example in a regression test see: [[Writing regression tests]]
 
