@@ -36,14 +36,22 @@ from astropy.io.fits.diff import FITSDiff
 from jwst.pipeline.collect_pipeline_cfgs import collect_pipeline_cfgs
 from jwst.stpipe import Step
 
+INPUT_DATA_PATH = "miri/image"
+INPUT_DATA = {
+    "image2_rate": RTFile(
+        file_name="jw00001001001_01101_00001_mirimage_rate.fits",
+        path=INPUT_DATA_PATH,
+    )
+}
+
 @pytest.mark.bigdata
 def test_miri_image2_cal(rtdata, fitsdiff_default_kwargs):
-    rtdata.get_data("miri/image/jw00001001001_01101_00001_mirimage_rate.fits")
+    rtdata.get_data(INPUT_DATA[image2_rate].full_path)
 
     collect_pipeline_cfgs("config")
     args = ["config/calwebb_image2.cfg", rtdata.input]
     Step.from_cmdline(args)
-    rtdata.output = "jw00001001001_01101_00001_mirimage_cal.fits"
+    rtdata.output = INPUT_DATA[image2_rate].root_name + "_cal.fits"
 
     rtdata.get_truth("truth/test_miri_image2_cal/jw00001001001_01101_00001_mirimage_cal.fits")
 
