@@ -32,7 +32,7 @@ INPUT_DATA = {
 
 * This dictionary allows us to see all data used in a test file and whether/how it maps onto a default data product available on MAST, making it easier to keep our test data up-to-date with upstream changes.
 
-* The ``rtdtu`` tool, available at https://grit.stsci.edu/scsb/rtdtu for internal STScI users, reads the dictionary and its component ``RTFile`` instances to search MAST for updates, apply the modifications as necessary, or re-create the made-up data.
+* The ``rtdtu`` tool, available at https://grit.stsci.edu/scsb/rtdtu for internal STScI users, reads the dictionary and its component ``RTFile`` instances to search MAST for updates, apply the modifications as necessary, and/or re-create the synthetic data.
 
 
 The ``RTFile`` dataclass
