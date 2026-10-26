@@ -1,7 +1,7 @@
 Overview
 ++++++++
 
-* The workflow is as follows: every test file requires a dictionary called ``INPUT_DATA`` that contains all RT used in the file and all pertinent information about each data file is contained in the object as defiled by the ``RTFile`` dataclass in ``regtestdata``. E.g. this is an excerpt from the dictionary in the ``miri_lrs_slitless`` test:
+* Every regression test .py file requires a dictionary called ``INPUT_DATA``, whose keys map to all the data used as input to those tests, and whose values are instances of the ``RTFile`` dataclass.  That dataclass contains pertinent information about the origin of the each data file, including whether, where, and how to retrieve it from MAST. This is an excerpt from the dictionary in the ``miri_lrs_slitless`` test:
     
 ```
 INPUT_DATA_PATH = "rtdata/miri/lrs"
@@ -30,9 +30,9 @@ INPUT_DATA = {
 }
 ```
 
-* The motive of this workflow is to easily see all data used in a test file and immediately know if it comes from MAST and is modified and see how, or if it was created for the test and see how this was done.
+* This dictionary allows us to see all data used in a test file and whether/how it maps onto a default data product available on MAST, making it easier to keep our test data up-to-date with upstream changes.
 
-* The ``rtdtu`` tool in ``grit``, uses the structures defined here to search MAST for updates, apply the modifications as necessary, or re-create the made-up data.
+* The ``rtdtu`` tool, available at https://grit.stsci.edu/scsb/rtdtu for internal STScI users, reads the dictionary and its component ``RTFile`` instances to search MAST for updates, apply the modifications as necessary, or re-create the made-up data.
 
 
 The ``RTFile`` dataclass
