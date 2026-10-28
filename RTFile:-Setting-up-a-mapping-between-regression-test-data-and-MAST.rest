@@ -46,7 +46,8 @@ The dataclass contains the following attributes:
 
 * ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True`.
 
-* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". This functions should have no arguments, and should do everything to the file it modifies, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows
+* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". This functions should have no arguments, and should do everything to the file it modifies, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows:
+
 ```
 def trim_uncal():
     trim_tso_data("jw01281001001_04103_00001-seg002_mirimage_uncal.fits", 20, 133, 14)
