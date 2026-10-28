@@ -3,31 +3,32 @@ Overview
 
 * Every regression test .py file requires a dictionary called ``INPUT_DATA``, whose keys map to all the data used as input to those tests, and whose values are instances of the ``RTFile`` dataclass.  That dataclass contains pertinent information about the origin of the each data file, including whether, where, and how to retrieve it from MAST. This is an excerpt from the dictionary in the ``miri_lrs_slitless`` test:
     
-```
-INPUT_DATA_PATH = "rtdata/miri/lrs"
-INPUT_DATA = {
-    "tso3_calints": RTFile(
-        file_name="jw01536028001_03103_00001-seg002_mirimage_calints.fits",
-        path=INPUT_DATA_PATH,
-    ),
-    "det1_uncal": RTFile(
-        file_name="jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits",
-        path=INPUT_DATA_PATH,
-        from_mast=True,
-        callback_function="trim_uncal",
-    ),
-   "tso3_asn": RTFile(
-        file_name="jw01536-o028_mod_tso3_00001_asn.json",
-        path=INPUT_DATA_PATH,
-        from_mast=True,
-        asn_files=[
-            "jw01536028001_03103_00001-seg001_mirimage_calints.fits",
-            "jw01536028001_03103_00001-seg002_mirimage_calints.fits",
-        ],
-        asn_files_from_mast=True,
-        callback_function="N/A",
-        comment="N/A",
-}
+.. code:: bash
+
+    INPUT_DATA_PATH = "rtdata/miri/lrs"
+    INPUT_DATA = {
+        "tso3_calints": RTFile(
+            file_name="jw01536028001_03103_00001-seg002_mirimage_calints.fits",
+            path=INPUT_DATA_PATH,
+        ),
+        "det1_uncal": RTFile(
+            file_name="jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits",
+            path=INPUT_DATA_PATH,
+            from_mast=True,
+            callback_function="trim_uncal",
+        ),
+       "tso3_asn": RTFile(
+            file_name="jw01536-o028_mod_tso3_00001_asn.json",
+            path=INPUT_DATA_PATH,
+            from_mast=True,
+            asn_files=[
+                "jw01536028001_03103_00001-seg001_mirimage_calints.fits",
+                "jw01536028001_03103_00001-seg002_mirimage_calints.fits",
+            ],
+            asn_files_from_mast=True,
+            callback_function="N/A",
+            comment="N/A",
+    }
 ```
 
 * This dictionary allows us to see all data used in a test file and whether/how it maps onto a default data product available on MAST, making it easier to keep our test data up-to-date with upstream changes.
