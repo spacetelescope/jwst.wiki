@@ -29,7 +29,7 @@ RegtestData.get_asn()
 
 #### An example test using the `rtdata` fixture:
 
-For more information on the `RTFile` dataclass, see [[How to set the regression test data in a test]].
+For more information on the `RTFile` dataclass, see [[RTFile: Setting up a mapping between regression test data and MAST]].
 
 ```python
 import pytest
