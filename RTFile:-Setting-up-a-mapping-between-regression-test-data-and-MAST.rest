@@ -40,13 +40,17 @@ The ``RTFile`` dataclass
 
 The dataclass contains the following attributes:
 
-* ``file_name`` = string, the file basename.
+* ``file_name`` = string, the file basename. If the file is modified, it should have the suffix ``mod`` right before the pipeline suffix, e.g. ``jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``
 
 * ``path`` = string, the Artifactory path (do not include ``dev/``).
 
-* ``from_mast`` = boolean, True if the file comes from MAST, even if it is later modified. Default is False.
+* ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True`.
 
-* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A".
+* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". This functions should have no arguments, and should do everything to the file it modifies, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows
+```
+def trim_uncal():
+    trim_tso_data("jw01281001001_04103_00001-seg002_mirimage_uncal.fits", 20, 133, 14)
+```  
 
 * ``comment`` = string, any notes specific to the data file. Default is "N/A".
 
