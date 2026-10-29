@@ -41,13 +41,13 @@ The ``RTFile`` dataclass
 
 The dataclass contains the following attributes:
 
-* ``file_name`` = string, the file basename. If the file is modified, it should have the suffix ``mod`` right before the pipeline suffix, e.g. ``jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``
+* ``file_name`` = string, the file basename. If the file is modified, it should have the suffix ``mod`` right before the pipeline suffix, e.g. ``jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``, any other modification to the original MAST name would make it impossible for the ``rtdtu`` tool to look for updates in MAST. For synthetic data, the name can be anything but then``from_mast=True`` and the ``callback_function`` needs to be able to re-create the file in its entirety. For ``asn`` files, they should be like the example for ``tso3_asn`` in the dictionary above. This naming convention is discussed in https://github.com/spacetelescope/jwst/issues/10868.
 
 * ``path`` = string, the Artifactory path (do not include ``dev/``).
 
-* ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True`.
+* ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True`. In other words, this parameter should only be ``False`` for synthetic data.
 
-* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". This functions should have no arguments, and should do everything to the file it modifies, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows: 
+* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". These functions should have no arguments and should include every modification to re-create the input file, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows: 
 
 .. code:: bash
 
@@ -55,7 +55,7 @@ The dataclass contains the following attributes:
         trim_tso_data("jw01281001001_04103_00001-seg002_mirimage_uncal.fits", 20, 133, 14)
       
 
-* ``comment`` = string, any notes specific to the data file. Default is "N/A".
+* ``comment`` = string, any notes specific to the data file. Default is "N/A". E.g. the reasoning for creating synthetic data could be provided here.
 
 * ``asn_files`` = list, all asn members in the asn file given in ``file_name``. Default is an empty list. If an asn file is provided in ``file_name`` and ``asn_files`` is empty, the dataclass will raise a ``ValueError``.
 
