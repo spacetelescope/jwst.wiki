@@ -74,7 +74,9 @@ For an example in a regression test see: [[Writing regression tests]]
 Interaction of ``RTFile`` with ``rtdtu``
 +++++++++++++++++++++++++++++++++++++++
 
-The ``rtdtu`` tool uses the attributes of the ``RTFile`` dataclass in the function ``rtdtu_utils.get_rt_files`` to create a list of all data files used under ``jwst.regtest``. If this list is empty, ``rtdtu`` will exit with ``Exception: Modules not yet updated with INPUT_DATA and RTFile.`` If the list is not empty, then the tool will search MAST for updates for all data that have the flag ``from_mast=True``. The tool can be run for a list of specific test names or a list of  Artifactory paths, and it can also be told to recreate the files with the flag ``from_mast=False``. The ``rtdtu`` tool will use the function name in ``callback_funcion`` to either modify the MAST files or recreate the non-MAST files.
+The ``rtdtu`` package is for internal STScI use and can be found at: https://grit.stsci.edu/scsb/rtdtu. The tool uses the attributes of the ``RTFile`` dataclass in the function ``rtdtu_utils.get_rt_files`` to create a list of all data files used under ``jwst.regtest``. If this list is empty, ``rtdtu`` will exit with ``Exception: Modules not yet updated with INPUT_DATA and RTFile.`` If the list is not empty, then the tool will search MAST for updates for all data that have the flag ``from_mast=True``. 
+
+``rtdtu`` can be run for a list of specific test names or a list of  Artifactory paths, and it can also be told to recreate the files with the flag ``from_mast=False``. The tool will use the function name in ``callback_funcion`` to either modify the MAST files or recreate the non-MAST files. Note that the function is not expected to have arguments - see description of ``callback_function`` above.
 
 
 
