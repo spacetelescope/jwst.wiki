@@ -41,7 +41,7 @@ The ``RTFile`` dataclass
 
 The dataclass contains the following attributes:
 
-* ``file_name`` = string, the file basename. If the file is modified, it should have the suffix ``mod`` right before the pipeline suffix, e.g. ``jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``, any other modification to the original MAST name would make it impossible for the ``rtdtu`` tool to look for updates in MAST. For synthetic data, the name can be anything but then``from_mast=True`` and the ``callback_function`` needs to be able to re-create the file in its entirety. For ``asn`` files, they should be like the example for ``tso3_asn`` in the dictionary above. This naming convention is discussed in https://github.com/spacetelescope/jwst/issues/10868.
+* ``file_name`` = string, the file basename. If the file is modified, it should have the suffix ``mod`` right before the pipeline suffix, e.g. ``jw01281001001_04103_00001-seg002_mirimage_mod_uncal.fits``, any other modification to the original MAST name would make it impossible for the ``rtdtu`` tool to look for updates in MAST. For synthetic data, the name can be anything but then ``from_mast=True`` and ``callback_function`` needs to be able to re-create the file in its entirety. For ``asn`` files, they should be like the example for ``tso3_asn`` in the dictionary above. This naming convention is discussed in https://github.com/spacetelescope/jwst/issues/10868.
 
 * ``path`` = string, the Artifactory path (do not include ``dev/``).
 
