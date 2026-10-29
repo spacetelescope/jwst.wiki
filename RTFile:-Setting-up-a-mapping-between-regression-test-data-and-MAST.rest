@@ -45,7 +45,7 @@ The dataclass contains the following attributes:
 
 * ``path`` = string, the Artifactory path (do not include ``dev/``).
 
-* ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True`. In other words, this parameter should only be ``False`` for synthetic data.
+* ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True``. In other words, this parameter should only be ``False`` for synthetic data.
 
 * ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". These functions should have no arguments and should include every modification to re-create the input file, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows: 
 
