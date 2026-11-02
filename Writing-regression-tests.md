@@ -1,3 +1,6 @@
+Regression tests require the use of two distinct and important classes: `RegtestData` and `RTFile`. The first, `RegtestData`, is a class that handles paths to retrieve data and truth files from Artifactory; the second, `RTFile`, is a dataclass that contains information about the origin of a file and if it had modifications done to it (e.g. reduce the number of integrations so that a test is completed faster). Each data file will have its own instance of `RTFile` and a dictionary called `INPUT_DATA` will map the files as shown in the example below.
+
+
 #### `RegtestData`
 A class that holds state information that allows a test to communicate with bytesalad (Artifactory).  Attributes point to where input and truth data files live locally and on Artifactory, and where outputs from the test live locally.
 
