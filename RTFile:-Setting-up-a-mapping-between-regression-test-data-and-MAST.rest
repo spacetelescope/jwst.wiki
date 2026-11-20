@@ -45,10 +45,9 @@ The dataclass contains the following attributes:
 
 .. code:: bash
 
-    original MAST name = jw01029-o001_20240716t172128_image3_00001_asn.json
-    new name when the file is exactly as MAST = jw01029-o001_mast_image3_asn.json
-    new name when the file has been modified = jw01029-o001_mod_image3_asn.json
-
+    original MAST name............................ jw01029-o001_20240716t172128_image3_00001_asn.json
+    new name when the file is exactly as in MAST.. jw01029-o001_mast_image3_asn.json
+    new name when the file has been modified...... jw01029-o001_mod_image3_asn.json
 
 * ``path`` = string, the Artifactory path (do not include ``dev/``).
 
