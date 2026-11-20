@@ -47,7 +47,7 @@ The dataclass contains the following attributes:
 
 * ``from_mast`` = boolean, True if the file comes from MAST. Default is False. A file from MAST that was modified by the ``callback_function`` should have ``from_mast=True``. In other words, this parameter should only be ``False`` for synthetic data.
 
-* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". These functions should have no arguments and should include every modification to re-create the input file, including changing its name. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows: 
+* ``callback_funcion`` = string, the name of the function that modified the file, if applicable. Default is "N/A". These functions should have no arguments, no returns, and should include every modification to re-create the input file, including changing its name, if applicable. E.g. the function ``trim_uncal`` referenced in the dictionary above, is as follows: 
 
 .. code:: bash
 
